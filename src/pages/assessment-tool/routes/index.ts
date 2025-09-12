@@ -1,0 +1,1 @@
+export { AssessmentRoutes } from "./routes";

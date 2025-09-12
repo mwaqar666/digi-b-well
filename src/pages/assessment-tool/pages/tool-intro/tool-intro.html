@@ -1,0 +1,86 @@
+<section class="flex flex-col gap-12 items-center p-8 md:p-12 tool-intro">
+	<div class="flex flex-col lg:flex-row justify-between gap-4 w-full">
+		<p class="font-heading font-bold text-2xl lg:text-4xl">Digital Well-being Assessment Tool for Individuals</p>
+		<select class="border-2 rounded px-2 font-body" name="assessment_lang">
+			<option value="en">🇺🇸 English</option>
+			<option value="de">🇩🇪 Deutsch</option>
+			<option value="es">🇪🇸 Español</option>
+			<option value="fr">🇫🇷 Français</option>
+			<option value="it">🇮🇹 Italiano</option>
+			<option value="pt">🇵🇹 Português</option>
+			<option value="nl">🇳🇱 Nederlands</option>
+			<option value="pl">🇵🇱 Polski</option>
+			<option value="ru">🇷🇺 Русский</option>
+			<option value="sv">🇸🇪 Svenska</option>
+			<option value="el">🇬🇷 Ελληνικά</option>
+			<option value="tr">🇹🇷 Türkçe</option>
+		</select>
+	</div>
+
+	<p class="font-body lg:text-xl text-justify">This digital well-being assessment tool is intended to help you better understand how technology, digital aspects of your work, impact your personal well-being and job performance. Once submitted, you can easily download the results and recommendations.</p>
+
+	<div class="flex flex-col w-full gap-1">
+		<label class="font-body text-xl lg:text-2xl" for="assessment_name">What would you like to be called?</label>
+		<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_name" name="assessment_name" type="text">
+	</div>
+
+	<!--	<div class="flex flex-col gap-8 w-full">-->
+	<!--		<div class="flex flex-col lg:flex-row gap-8">-->
+	<!--			<div class="flex flex-col w-full gap-1">-->
+	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_first_name">First Name</label>-->
+	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_first_name" name="assessment_first_name" type="text">-->
+	<!--			</div>-->
+
+	<!--			<div class="flex flex-col w-full gap-1">-->
+	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_last_name">Last Name</label>-->
+	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_last_name" name="assessment_last_name" type="text">-->
+	<!--			</div>-->
+	<!--		</div>-->
+
+	<!--		<div class="flex flex-col lg:flex-row gap-8">-->
+	<!--			<div class="flex flex-col w-full gap-1">-->
+	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_dept_name">Department/Team Name</label>-->
+	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_dept_name" name="assessment_dept_name" type="text">-->
+	<!--			</div>-->
+
+	<!--			<div class="flex flex-col w-full gap-1">-->
+	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_email">Email</label>-->
+	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_email" name="assessment_email" type="email">-->
+	<!--			</div>-->
+	<!--		</div>-->
+
+	<!--		<div class="flex flex-col lg:flex-row gap-8">-->
+	<!--			<div class="flex flex-col w-full gap-1">-->
+	<!--				<p class="font-body text-xl lg:text-2xl">Gender</p>-->
+	<!--				<div class="flex justify-between min-h-[3rem]">-->
+	<!--					<div class="flex items-center gap-1 cursor-pointer">-->
+	<!--						<input #m [class.check-mark]="m.checked" checked class="font-body lg:text-xl appearance-none w-[3rem] aspect-square bg-[#D9E3DC] cursor-[inherit] bg-contain" id="assessment_gender_m" name="assessment_gender" type="radio" value="m">-->
+	<!--						<label class="font-body text-lg cursor-[inherit]" for="assessment_gender_m">Male</label>-->
+	<!--					</div>-->
+
+	<!--					<div class="flex items-center gap-1 cursor-pointer">-->
+	<!--						<input #f [class.check-mark]="f.checked" class="font-body lg:text-xl appearance-none w-[3rem] aspect-square bg-[#D9E3DC] cursor-[inherit] bg-contain" id="assessment_gender_f" name="assessment_gender" type="radio" value="f">-->
+	<!--						<label class="font-body text-lg cursor-[inherit]" for="assessment_gender_f">Female</label>-->
+	<!--					</div>-->
+
+	<!--					<div class="flex items-center gap-1 cursor-pointer">-->
+	<!--						<input #d [class.check-mark]="d.checked" class="font-body lg:text-xl appearance-none w-[3rem] aspect-square bg-[#D9E3DC] cursor-[inherit] bg-contain" id="assessment_gender_d" name="assessment_gender" type="radio" value="d">-->
+	<!--						<label class="font-body text-lg cursor-[inherit]" for="assessment_gender_d">Diverse</label>-->
+	<!--					</div>-->
+	<!--				</div>-->
+	<!--			</div>-->
+
+	<!--			<div class="flex flex-col w-full gap-1">-->
+	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_age">Age</label>-->
+	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_age" name="assessment_age" type="number">-->
+	<!--			</div>-->
+	<!--		</div>-->
+	<!--	</div>-->
+
+	<div class="flex justify-end w-full">
+		<button class="flex items-center rounded-lg border-2 py-2 px-6 font-body font-bold bg-[#D9E3DC] cursor-pointer" routerLink="/assessment-tool/section/digital-maturity-and-readiness">
+			<span>Next</span>
+			<mat-icon fontIcon="chevron_right"/>
+		</button>
+	</div>
+</section>
