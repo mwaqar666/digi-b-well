@@ -53,10 +53,10 @@ export class AssessmentSection {
 
 	private navigateToNextSection(): void {
 		const nextSectionId: Nullable<string> = this.getNextSectionId();
-		if (!nextSectionId) return;
+		const nextNavigationUrl: string[] = nextSectionId ? ["section", nextSectionId] : ["result"];
 
 		// noinspection JSIgnoredPromiseFromCall
-		this.router.navigate(["/assessment-tool", "section", nextSectionId]);
+		this.router.navigate(["/assessment-tool", ...nextNavigationUrl]);
 	}
 
 	private getNextSectionId(): Nullable<string> {
