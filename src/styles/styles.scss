@@ -18,6 +18,7 @@ html {
     // typography: Roboto,
           density: 0,
   ));
+  height: 100%;
 }
 
 body {
@@ -35,6 +36,12 @@ body {
 
   // Reset the user agent margin.
   margin: 0;
+  height: 100%;
+}
+
+:root {
+  --app-icon-size: 24px;
+  --app-icon-weight: 400;
 }
 
 @theme {
@@ -42,13 +49,29 @@ body {
   --font-body: "Poppins", sans-serif;
 }
 
-html, body {
-  height: 100%;
+//noinspection CssOverwrittenProperties
+@utility app-icon-size-* {
+  --app-icon-size: calc(--value(integer) * var(--spacing));
+  --app-icon-size: --value([length]);
 }
 
-body {
-  margin: 0;
-  // font-family: Roboto, "Helvetica Neue", sans-serif;
+@utility app-icon-color-* {
+  --mat-icon-color: --value([color]);
+}
+
+@utility app-icon-weight-* {
+  --app-icon-weight: --value(integer);
+}
+
+.material-icons {
+  font-size: unset;
+}
+
+mat-icon.mat-icon {
+  height: var(--app-icon-size);
+  width: var(--app-icon-size);
+  font-size: var(--app-icon-size);
+  font-weight: var(--app-icon-weight);
 }
 
 .assessment-section {
