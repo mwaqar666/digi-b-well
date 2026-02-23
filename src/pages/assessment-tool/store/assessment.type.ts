@@ -1,28 +1,18 @@
-export enum QuestionType {
-	SingleChoice = 0,
-	MultiChoice = 1,
-}
+import type { QuestionType } from "@/pages/assessment-tool/store/assessment.enum";
 
-export interface IChoice {
-	choiceId: string;
-	choiceText: string;
-}
+export type TQuestionId<TQuestionType extends QuestionType> = `S${number}-${TQuestionType}-Q${number}`;
 
-export interface ISubQuestion {
-	subQuestionId: string;
-	subQuestionTitle: string;
-	subQuestionType: QuestionType;
-	subQuestionChoices: IChoice[];
-}
-
-export interface IQuestion {
-	questionId: string;
+export interface IQuestion<TQuestionType extends QuestionType> {
+	questionId: TQuestionId<TQuestionType>;
 	questionTitle: string;
-	questionSubQuestions: ISubQuestion[];
 }
+
+export type TQuestionGroup = {
+	[QT in QuestionType]: IQuestion<QT>[];
+};
 
 export interface ISection {
 	sectionId: string;
 	sectionTitle: string;
-	sectionQuestions: IQuestion[];
+	sectionQuestionGroups: TQuestionGroup;
 }

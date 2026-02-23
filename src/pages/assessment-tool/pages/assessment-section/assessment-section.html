@@ -4,32 +4,41 @@
 
 	<mat-stepper #stepper [disableRipple]="true">
 		<div class="flex flex-col gap-8">
-			@for (sectionQuestion of currentSection.sectionQuestions; track sectionQuestion.questionId) {
+			@for (questionGroup of currentSection.sectionQuestionGroups; track `question-group-${ questionGroupIndex }`; let questionGroupIndex = $index) {
 				<mat-step>
 					<div class="flex flex-col gap-8">
-						<p class="font-body lg:text-xl text-justify" [innerHTML]="domSanitizer.bypassSecurityTrustHtml(sectionQuestion.questionTitle)"></p>
-
-						<div class="flex flex-col gap-8">
-							@for (subQuestion of sectionQuestion.questionSubQuestions; track subQuestion.subQuestionId) {
+						@for (question of questionGroup; track question.questionId) {
+							<div class="flex flex-col gap-4">
 								<div class="flex flex-col gap-4">
-									<div class="flex flex-col gap-4">
-										<p class="font-body text-xl lg:text-2xl font-semibold">Question</p>
-										<p class="font-body text-lg lg:text-xl border-2 border-[#8E8F8F] p-2 lg:p-4">{{ subQuestion.subQuestionTitle }}</p>
-									</div>
-
-									<div class="flex flex-col gap-4">
-										<p class="font-body text-xl lg:text-2xl font-semibold">Select one of the options</p>
-										<div [class.lg:flex-row]="sectionQuestion.questionSubQuestions.length > 1" class="flex flex-col gap-4">
-											@for (questionChoice of subQuestion.subQuestionChoices; track questionChoice.choiceId) {
-												<div class="flex items-center border-2 border-[#8E8F8F] p-2 lg:p-4 w-full">
-													<p class="font-body lg:text-xl">{{ questionChoice.choiceText }}</p>
-												</div>
-											}
-										</div>
-									</div>
+									<p class="font-body text-xl lg:text-2xl font-semibold">{{ question.questionType | questionType }}</p>
+									<p class="font-body text-lg lg:text-xl border-2 border-[#8E8F8F] p-2 lg:p-4">{{ question.questionTitle }}</p>
 								</div>
-							}
-						</div>
+
+								<mat-slider [displayWith]="formatSliderLabel.bind(this)" [max]="answerOptions.length - 1" [min]="0" [showTickMarks]="true" [step]="1">
+									<input [(ngModel)]="selectedAnswerIndex" matSliderThumb>
+								</mat-slider>
+
+								<div style="margin-top: 10px; text-align: center;">
+									<strong>{{ formatSliderLabel(selectedAnswerIndex) }}</strong>
+								</div>
+
+								<!--								<div class="flex flex-col gap-4">-->
+								<!--									<p class="font-body text-xl lg:text-2xl font-semibold">Question</p>-->
+								<!--									<p class="font-body text-lg lg:text-xl border-2 border-[#8E8F8F] p-2 lg:p-4">{{ question.value.questionTitle }}</p>-->
+								<!--								</div>-->
+
+								<!--								<div class="flex flex-col gap-4">-->
+								<!--									<p class="font-body text-xl lg:text-2xl font-semibold">Select one of the options</p>-->
+								<!--									<div [class.lg:flex-row]="questionGroup.questionSubQuestions.length > 1" class="flex flex-col gap-4">-->
+								<!--										@for (questionChoice of question.subQuestionChoices; track questionChoice.choiceId) {-->
+								<!--											<div class="flex items-center border-2 border-[#8E8F8F] p-2 lg:p-4 w-full">-->
+								<!--												<p class="font-body lg:text-xl">{{ questionChoice.choiceText }}</p>-->
+								<!--											</div>-->
+								<!--										}-->
+								<!--									</div>-->
+								<!--								</div>-->
+							</div>
+						}
 					</div>
 				</mat-step>
 			}
@@ -37,12 +46,10 @@
 	</mat-stepper>
 
 	<div class="flex justify-center gap-4">
-		@if (stepper.selectedIndex > 0) {
-			<button (click)="showPreviousQuestion()" class="flex justify-center items-center rounded-lg border-2 h-[3rem] lg:h-[4rem] w-[9rem] lg:w-[10rem] bg-[#D9E3DC] cursor-pointer">
-				<mat-icon class="lg:scale-125" fontIcon="chevron_left"></mat-icon>
-				<span class="font-body text-xl lg:text-2xl font-semibold">Previous</span>
-			</button>
-		}
+		<button (click)="showPreviousQuestion()" class="flex justify-center items-center rounded-lg border-2 h-[3rem] lg:h-[4rem] w-[9rem] lg:w-[10rem] bg-[#D9E3DC] cursor-pointer">
+			<mat-icon class="lg:scale-125" fontIcon="chevron_left"></mat-icon>
+			<span class="font-body text-xl lg:text-2xl font-semibold">Previous</span>
+		</button>
 
 		<button (click)="showNextQuestion()" class="flex justify-center items-center rounded-lg border-2 h-[3rem] lg:h-[4rem] w-[9rem] lg:w-[10rem] bg-[#D9E3DC] cursor-pointer">
 			<span class="font-body text-xl lg:text-2xl font-semibold">Next</span>

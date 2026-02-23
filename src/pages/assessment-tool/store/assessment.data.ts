@@ -1,362 +1,114 @@
-import { QuestionType } from "@/pages/assessment-tool/store/assessment.type";
+import { QuestionType } from "@/pages/assessment-tool/store/assessment.enum";
 
-import type { ISection} from "@/pages/assessment-tool/store/assessment.type";
+import type { IQuestion, ISection, TQuestionId } from "@/pages/assessment-tool/store/assessment.type";
+
+const generateQuestions = <QT extends QuestionType>(sectionId: `S${number}`, questionType: QT, questionTitles: string[]): IQuestion<QT>[] => {
+	return questionTitles.map((questionTitle: string, index: number): IQuestion<QT> => {
+		const questionId: TQuestionId<QT> = `${sectionId}-${questionType}-Q${index + 1}`;
+
+		return { questionId, questionTitle };
+	});
+};
 
 export const AssessmentData: ISection[] = [
 	{
-		sectionId: "digital-maturity-and-readiness",
-		sectionTitle: "Section 1: Digital Maturity & Readiness",
-		sectionQuestions: [
-			{
-				questionId: "s01-q01",
-				questionTitle: "Please indicate how much you agree or disagree with the following statements about your digital confidence and your organization’s readiness for digital transformation. On a scale of 1 to 5 (1 being strongly disagree and 5 being strongly agree).",
-				questionSubQuestions: [
-					{
-						subQuestionId: "s01-q01-sq01",
-						subQuestionTitle: "I feel confident in my ability to use digital tools required to do the job.",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s01-q01-sq01-c01",
-								choiceText: "Strongly disagree",
-							},
-							{
-								choiceId: "s01-q01-sq01-c02",
-								choiceText: "Disagree",
-							},
-							{
-								choiceId: "s01-q01-sq01-c03",
-								choiceText: "Neutral",
-							},
-							{
-								choiceId: "s01-q01-sq01-c04",
-								choiceText: "Agree",
-							},
-							{
-								choiceId: "s01-q01-sq01-c05",
-								choiceText: "Strongly agree",
-							},
-						],
-					},
-					{
-						subQuestionId: "s01-q01-sq02",
-						subQuestionTitle: "I receive adequate support and training to keep up with digital transformation.",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s01-q01-sq02-c01",
-								choiceText: "Strongly disagree",
-							},
-							{
-								choiceId: "s01-q01-sq02-c02",
-								choiceText: "Disagree",
-							},
-							{
-								choiceId: "s01-q01-sq02-c03",
-								choiceText: "Neutral",
-							},
-							{
-								choiceId: "s01-q01-sq02-c04",
-								choiceText: "Agree",
-							},
-							{
-								choiceId: "s01-q01-sq02-c05",
-								choiceText: "Strongly agree",
-							},
-						],
-					},
-				],
-			},
-			{
-				questionId: "s01-q02",
-				questionTitle: "Please evaluate how well your organization assesses its digital capabilities and needs for the employees.",
-				questionSubQuestions: [
-					{
-						subQuestionId: "s01-q02-sq01",
-						subQuestionTitle: "How often does your organization evaluate your digital capabilities and needs?",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s01-q02-sq01-c01",
-								choiceText: "Regularly and systematically (e.g., through scheduled assessments or reviews)",
-							},
-							{
-								choiceId: "s01-q02-sq01-c02",
-								choiceText: "Occasionally, when issues arise or new tools are needed",
-							},
-							{
-								choiceId: "s01-q02-sq01-c03",
-								choiceText: "Rarely, with no structured evaluation process",
-							},
-							{
-								choiceId: "s01-q02-sq01-c04",
-								choiceText: "I’m not sure / I don’t know",
-							},
-						],
-					},
-				],
-			},
-			{
-				questionId: "s01-q03",
-				questionTitle: "Please evaluate the digital tools provided by your organization",
-				questionSubQuestions: [
-					{
-						subQuestionId: "s01-q03-sq01",
-						subQuestionTitle: "How would you evaluate the digital tools provided by your organization in terms of usability and updates?",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s01-q03-sq01-c01",
-								choiceText: "Excellent – Tools are regularly updated and very user-friendly",
-							},
-							{
-								choiceId: "s01-q03-sq01-c02",
-								choiceText: "Fair – Tools are usable but could be more intuitive or updated more often",
-							},
-							{
-								choiceId: "s01-q03-sq01-c03",
-								choiceText: "Poor – Tools are outdated or difficult to use",
-							},
-							{
-								choiceId: "s01-q03-sq01-c04",
-								choiceText: "Very Poor – Tools are rarely updated and often frustrating to use",
-							},
-						],
-					},
-				],
-			},
-			{
-				questionId: "s01-q04",
-				questionTitle: "Please evaluate how prepared your team or department is when it comes to adopting new digital systems or processes",
-				questionSubQuestions: [
-					{
-						subQuestionId: "s01-q04-sq01",
-						subQuestionTitle: "How would you describe your team’s readiness to adapt to new digital tools or workflows?",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s01-q04-sq01-c01",
-								choiceText: "Highly prepared – We adapt quickly and support one another during digital transformation",
-							},
-							{
-								choiceId: "s01-q04-sq01-c02",
-								choiceText: "Generally prepared – We manage well, though some adjustments take time",
-							},
-							{
-								choiceId: "s01-q04-sq01-c03",
-								choiceText: "Somewhat prepared – We adapt, but often need additional support or time",
-							},
-							{
-								choiceId: "s01-q04-sq01-c04",
-								choiceText: "Not very prepared – Changes are challenging and disrupt our workflow",
-							},
-							{
-								choiceId: "s01-q04-sq01-c05",
-								choiceText: "Unprepared – We struggle significantly with digital transformation",
-							},
-						],
-					},
-				],
-			},
-		],
+		sectionId: "technological-level",
+		sectionTitle: "Section 01: Technological level",
+		sectionQuestionGroups: {
+			[QuestionType.DemandQuestion]: generateQuestions("S01", QuestionType.DemandQuestion, [
+				"I need to use multiple IT systems and software programs daily to complete my work.",
+				"Because of the nature of my work, I need access to the most effective and up-to-date digital tools (e.g., software, online platforms, data analytics tools) to perform well.",
+				"My work places high demands on the use of AI and automation systems.",
+				"My work requires powerful and modern hardware (e.g., computer, laptop, monitor, processor, or other physical devices) as it cannot be done effectively on older or slower equipment.",
+				"The digital tools we use make my work more complex and skill-demanding.",
+			]),
+			[QuestionType.ResourceQuestion]: generateQuestions("S01", QuestionType.ResourceQuestion, [
+				"My team has created clear digital workflows so that everyone knows how tasks should be carried out and in what format they should be delivered.",
+				"Digital systems in my organisation are well integrated, allowing me to switch between them seamlessly without re-entering data, duplicating work, or creating workarounds.",
+				"We use high-quality, up-to-date software that meets professional standards.",
+				"A good portion of my manual tasks is effectively automated and streamlined through AI.",
+				"New digital tools enable me to accomplish tasks I couldn't do before and move my work forward.",
+			]),
+		},
 	},
 	{
-		sectionId: "digital-stress-burnout-and-upskilling-needs",
-		sectionTitle: "Section 2: Digital Stress, Burnout & Upskilling Needs",
-		sectionQuestions: [
-			{
-				questionId: "s02-q01",
-				questionTitle: "Please consider how the number of digital tools and platforms you use affects your sense of overwhelm in daily tasks.",
-				questionSubQuestions: [
-					{
-						subQuestionId: "s02-q01-sq01",
-						subQuestionTitle: "How often do you feel overwhelmed by the number of digital tools and platforms you are expected to use?",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s02-q01-sq01-c01",
-								choiceText: "Very often",
-							},
-							{
-								choiceId: "s02-q01-sq01-c02",
-								choiceText: "Often",
-							},
-							{
-								choiceId: "s02-q01-sq01-c03",
-								choiceText: "Sometimes",
-							},
-							{
-								choiceId: "s02-q01-sq01-c04",
-								choiceText: "Rarely",
-							},
-							{
-								choiceId: "s02-q01-sq01-c05",
-								choiceText: "Never",
-							},
-						],
-					},
-				],
-			},
-			{
-				questionId: "s02-q02",
-				questionTitle: "Please evaluate how the flow of digital communication affects your ability to concentrate and be productive. Select the one answer that best reflects your experience.",
-				questionSubQuestions: [
-					{
-						subQuestionId: "s02-q02-sq01",
-						subQuestionTitle: "The constant flow of digital communication affects my focus and productivity.",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s02-q02-sq01-c01",
-								choiceText: "Strongly agree – It significantly disrupts my focus and lowers my productivity",
-							},
-							{
-								choiceId: "s02-q02-sq01-c02",
-								choiceText: "Agree – It often affects my ability to concentrate or stay productive",
-							},
-							{
-								choiceId: "s02-q02-sq01-c03",
-								choiceText: "Neutral – I notice it sometimes, but it doesn’t impact me much",
-							},
-							{
-								choiceId: "s02-q02-sq01-c04",
-								choiceText: "Disagree – It rarely interferes with my focus or productivity",
-							},
-							{
-								choiceId: "s02-q02-sq01-c05",
-								choiceText: "Strongly disagree – I manage digital communication well without losing focus or productivity",
-							},
-						],
-					},
-				],
-			},
-			{
-				questionId: "s02-q03",
-				questionTitle: "Please rate your current level of digital stress based on your overall experience with technology use in your work.",
-				questionSubQuestions: [
-					{
-						subQuestionId: "s02-q03-sq01",
-						subQuestionTitle: "How would you rate your digital stress level?",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s02-q03-sq01-c01",
-								choiceText: "Low",
-							},
-							{
-								choiceId: "s02-q03-sq01-c02",
-								choiceText: "Moderate",
-							},
-							{
-								choiceId: "s02-q03-sq01-c03",
-								choiceText: "High",
-							},
-							{
-								choiceId: "s02-q03-sq01-c04",
-								choiceText: "Very High",
-							},
-							{
-								choiceId: "s02-q03-sq01-c05",
-								choiceText: "None",
-							},
-						],
-					},
-				],
-			},
-			{
-				questionId: "s02-q04",
-				questionTitle: "Please select the statement that best reflects your experience",
-				questionSubQuestions: [
-					{
-						subQuestionId: "s02-q04-sq01",
-						subQuestionTitle: "I have experienced digital burnout or stress due to remote work or online collaboration tools.",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s02-q04-sq01-c01",
-								choiceText: "I regularly feel mentally drained or stressed by remote work tools",
-							},
-							{
-								choiceId: "s02-q04-sq01-c02",
-								choiceText: "I experience digital burnout frequently while working remotely",
-							},
-							{
-								choiceId: "s02-q04-sq01-c03",
-								choiceText: "It happens occasionally, but I can manage",
-							},
-							{
-								choiceId: "s02-q04-sq01-c04",
-								choiceText: "I experience it only in specific situations",
-							},
-							{
-								choiceId: "s02-q04-sq01-c05",
-								choiceText: "Remote work and online tools do not cause me any digital burnout or stress",
-							},
-						],
-					},
-				],
-			},
-		],
+		sectionId: "individual-level",
+		sectionTitle: "Section 02: Individual Level",
+		sectionQuestionGroups: {
+			[QuestionType.DemandQuestion]: generateQuestions("S02", QuestionType.DemandQuestion, [
+				"The rapid pace of digitalisation and AI adoption makes me feel anxious.",
+				"Learning to use new digital tools takes a lot of my personal time and energy.",
+				"I struggle to maintain focus and concentration because of frequent digital interruptions and notifications.",
+				"I feel mentally tired or overwhelmed from processing large amounts of information through digital screens and interfaces.",
+				"I fear that my role will become less important as more tasks are automated.",
+			]),
+			[QuestionType.ResourceQuestion]: generateQuestions("S02", QuestionType.ResourceQuestion, [
+				"I really enjoy learning about new technologies, even when I'm not working.",
+				"I actively look for new ideas or technologies that could make my work more effective.",
+				"I feel comfortable experimenting with new digital tools, even if I might make mistakes.",
+				"I see digital technologies as opportunities to make my work more effective.",
+				"I am enthusiastic about the learning opportunities created by new technologies.",
+			]),
+		},
 	},
 	{
-		sectionId: "strategic-upskilling-and-digital-well-being",
-		sectionTitle: "Section 3: Strategic Upskilling & Digital Well-Being",
-		sectionQuestions: [
-			{
-				questionId: "s03-q01",
-				questionTitle: `
-					<div class="flex flex-col gap-2">
-						<p class="font-body lg:text-xl">Please evaluate the potential impact of this statement on your work and your organisation's future.</p>
-						<p class="font-body text-xl lg:text-2xl">Use the following scale</p>
-						<ul>
-							<li>
-								<p class="font-body lg:text-xl"><span class="font-bold">Minimal Impact (irrelevant):</span> The statement is irrelevant to your role or organization; it has little or no influence on your work or outcomes.</p>
-							</li>
-							<li>
-								<p class="font-body lg:text-xl"><span class="font-bold">Limited Impact:</span> The statement has some relevance, but it only slightly affects your work or your organization's functioning.</p>
-							</li>
-							<li>
-								<p class="font-body lg:text-xl"><span class="font-bold">Moderate Impact:</span> The strategy moderately influences your work or organizational effectiveness, with some noticeable benefits.</p>
-							</li>
-							<li>
-								<p class="font-body lg:text-xl"><span class="font-bold">Significant Impact:</span> The strategy strongly affects your work or organization, contributing to clear improvements in productivity or well-being.</p>
-							</li>
-							<li>
-								<p class="font-body lg:text-xl"><span class="font-bold">Transformational Impact:</span> The strategy fundamentally changes how you or your organization operate, leading to major, long-term positive outcomes.</p>
-							</li>
-						</ul>					
-					</div>
-				`,
-				questionSubQuestions: [
-					{
-						subQuestionId: "s03-q01-sq01",
-						subQuestionTitle: "My organization has a clear and well-thought-out strategy for using digital tools to not only increase productivity and work efficiency but also to support employee well-being and mental health.",
-						subQuestionType: QuestionType.SingleChoice,
-						subQuestionChoices: [
-							{
-								choiceId: "s03-q01-sq01-c01",
-								choiceText: "Minimal Impact (irrelevant)",
-							},
-							{
-								choiceId: "s03-q01-sq01-c02",
-								choiceText: "Limited Impact",
-							},
-							{
-								choiceId: "s03-q01-sq01-c03",
-								choiceText: "Moderate Impact",
-							},
-							{
-								choiceId: "s03-q01-sq01-c04",
-								choiceText: "Significant Impact",
-							},
-							{
-								choiceId: "s03-q01-sq01-c05",
-								choiceText: "Transformational Impact",
-							},
-						],
-					},
-				],
-			},
-		],
+		sectionId: "group-level",
+		sectionTitle: "Section 03: Group Level",
+		sectionQuestionGroups: {
+			[QuestionType.DemandQuestion]: generateQuestions("S03", QuestionType.DemandQuestion, [
+				"Team members have very different levels of digital skills, making collaboration on digital tasks challenging.",
+				"My colleagues show impatience when someone has technical issues or struggles to use corporate digital tools quickly.",
+				"My colleagues get frustrated if I don't respond to work messages within a few minutes.",
+				"Digital tools make it easy for some people to offload tasks onto others without clear accountability.",
+				"Cultural or generational differences within my team create tension around digital work expectations and communication styles.",
+			]),
+			[QuestionType.ResourceQuestion]: generateQuestions("S03", QuestionType.ResourceQuestion, [
+				"We have regular team check-ins to keep everyone updated and to solve problems or misunderstandings.",
+				"We have shared online repositories or knowledge bases where important information and documents are easy to find.",
+				"Team members support each other in learning and using digital technologies.",
+				"The team fosters members to ask for help with digital tools without judgment.",
+				"The digital tools we use for collaboration and task management are well designed and make teamwork efficient.",
+			]),
+		},
+	},
+	{
+		sectionId: "leadership-level",
+		sectionTitle: "Section 04: Leadership Level",
+		sectionQuestionGroups: {
+			[QuestionType.DemandQuestion]: generateQuestions("S04", QuestionType.DemandQuestion, [
+				"My supervisor frequently introduces new digital tools and processes and expects me to learn and use them quickly.",
+				"My supervisor criticises me or other team members for mistaken or unreliable use of digital tools.",
+				"My supervisor expects me to take initiative in using new technologies without providing detailed direction.",
+				"My supervisor uses digital dashboards and task-tracking systems to closely monitor my progress and requires frequent updates or reports.",
+				"Unsuccessful attempts to automate or apply new digital tools can negatively affect my performance review with my supervisor.",
+			]),
+			[QuestionType.ResourceQuestion]: generateQuestions("S04", QuestionType.ResourceQuestion, [
+				"My supervisor ensures that training and support are available when new digital tools are introduced.",
+				"My supervisor has strong digital competencies and leads by example in using new technologies.",
+				"My supervisor sets aside time to communicate with me, offer support, and provide feedback during digital change.",
+				"My supervisor provides employees with up-to-date information about digital changes and initiatives.",
+				"My supervisor encourages team collaboration and knowledge sharing when learning new digital tools.",
+			]),
+		},
+	},
+	{
+		sectionId: "organisational-level",
+		sectionTitle: "Section 05: Organisational Level",
+		sectionQuestionGroups: {
+			[QuestionType.DemandQuestion]: generateQuestions("S05", QuestionType.DemandQuestion, [
+				"My organisation often changes its digital tools or strategic priorities (e.g., switching platforms or redefining key digital projects), which makes it difficult to plan work effectively.",
+				"My organisation has strict departmental boundaries and/or a rigid hierarchy, which slows down decision-making.",
+				"In my organisation, when new digital projects are launched, my regular duties are not reduced, so my overall workload increases.",
+				"My organisation introduces new digital projects without providing additional staff to handle the extra work.",
+				"Digitalisation in my organisation has resulted in restructuring, where some departments have been downsized or merged.",
+			]),
+			[QuestionType.ResourceQuestion]: generateQuestions("S05", QuestionType.ResourceQuestion, [
+				"My organisation clearly communicates its strategy, goals, and decisions related to the implementation of new digital tools and processes.",
+				"Our organisation provides sufficient administrative or technical support to help employees manage digital reporting tasks.",
+				"My organisation has policies that enable employees to participate in decision-making about the implementation of new digital tools and processes.",
+				"My organisation offers employees regular training and development programmes on how to use new digital tools and technologies.",
+				"My organisation's IT and data security teams are well resourced and provide reliable, timely support to employees using digital tools.",
+			]),
+		},
 	},
 ];

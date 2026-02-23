@@ -1,0 +1,29 @@
+.assessment-result {
+  --graph-width: 40rem;
+  --graph-height: 40rem;
+
+  --quadrant-spacing: 2px;
+  --quadrant-width: calc(var(--graph-width) / 2);
+  --quadrant-height: calc(var(--graph-height) / 2);
+
+  --cell-spacing: 1px;
+  --cell-width: calc(var(--quadrant-width) / 5);
+  --cell-height: calc(var(--quadrant-height) / 5);
+
+  .graph {
+    gap: var(--quadrant-spacing);
+    width: calc(var(--graph-width) + var(--quadrant-spacing) + calc(var(--cell-spacing) * 8));
+    height: calc(var(--graph-height) + var(--quadrant-spacing) + calc(var(--cell-spacing) * 8));
+  }
+
+  .quadrant {
+    gap: var(--cell-spacing);
+    width: calc(var(--quadrant-width) + calc(var(--cell-spacing) * 4));
+    height: calc(var(--quadrant-height) + calc(var(--cell-spacing) * 4));
+  }
+
+  .cell {
+    width: var(--cell-width);
+    height: var(--cell-height);
+  }
+}

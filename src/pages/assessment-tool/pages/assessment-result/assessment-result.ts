@@ -8,4 +8,6 @@ import { RouterLink } from "@angular/router";
 	styleUrl: "./assessment-result.scss",
 	imports: [MatIconModule, RouterLink],
 })
-export class AssessmentResult {}
+export class AssessmentResult {
+	public quadrants: unknown[][] = Array.from<unknown[]>({ length: 4 }).fill(Array.from({ length: 25 }));
+}
