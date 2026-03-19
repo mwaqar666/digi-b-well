@@ -1,0 +1,11 @@
+{
+    "configurations": [
+        {
+            "command": ". $env:LOCALAPPDATA\\nvs\\nvs.ps1 ; nvs use latest ; pnpm run start",
+            "cwd": "${workspaceFolder}",
+            "name": "Run Script: start",
+            "request": "launch",
+            "type": "node-terminal"
+        }
+    ]
+}

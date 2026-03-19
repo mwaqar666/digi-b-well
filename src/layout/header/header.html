@@ -4,15 +4,15 @@
 			<mat-icon fontIcon="menu"></mat-icon>
 		</button>
 
-		<div #navMenuFade="fade" [appScroll]="[navMenuFade]" [class.hidden]="!showMenu()" appFadeAnimation class="flex lg:hidden flex-col justify-between items-center fixed top-0 left-0 h-full w-full z-20 p-8 bg-white">
-			<img alt="" height="133" ngSrc="images/logo-project.webp" width="200">
+		<div fadeAnimation #fade="fade" [inViewTrigger]="fade" [class.hidden]="!showMenu()" class="flex lg:hidden flex-col justify-between items-center fixed top-0 left-0 h-full w-full z-20 p-8 bg-white">
+			<img alt="" height="133" ngSrc="images/logo-project.webp" width="200" />
 
 			<nav class="flex flex-col items-center gap-8">
 				<p class="text-xl font-medium font-body text-[#146FA7]">Home</p>
 				<p class="text-xl font-medium font-body text-[#146FA7]">About the Toolkit</p>
 				<p class="text-xl font-medium font-body text-[#146FA7]">Digital Well-being Tool</p>
 				<p class="text-xl font-medium font-body text-[#146FA7]">The Project</p>
-				<mat-icon class="app-icon-color-[#146FA7]" fontIcon="search"/>
+				<mat-icon class="app-icon-color-[#146FA7]" fontIcon="search" />
 			</nav>
 
 			<button (click)="showMenu.set(false)" class="flex justify-center items-center justify-self-end">
@@ -25,11 +25,11 @@
 			<p class="text-xl font-medium font-body text-[#146FA7]">About the Toolkit</p>
 			<p class="text-xl font-medium font-body text-[#146FA7]">Digital Well-being Tool</p>
 			<p class="text-xl font-medium font-body text-[#146FA7]">The Project</p>
-			<mat-icon class="app-icon-color-[#146FA7]" fontIcon="search"/>
+			<mat-icon class="app-icon-color-[#146FA7]" fontIcon="search" />
 		</nav>
 	}
 
 	<div class="flex justify-center items-center h-[6rem] lg:h-auto w-[9rem] lg:w-auto ml-auto">
-		<img alt="" class="h-full object-contain" height="133" ngSrc="images/logo-project.webp" width="200">
+		<img alt="" class="h-full object-contain" height="133" ngSrc="images/logo-project.webp" width="200" />
 	</div>
 </header>

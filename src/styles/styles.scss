@@ -6,86 +6,90 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 
-@use '@angular/material' as mat;
+@use "@angular/material" as mat;
 @use "tailwindcss";
 
 html {
-  @include mat.theme((
-          color: (
-                  primary: mat.$azure-palette,
-                  tertiary: mat.$blue-palette,
-          ),
-    // typography: Roboto,
-          density: 0,
-  ));
-  height: 100%;
+	@include mat.theme(
+		(
+			color: (
+				primary: mat.$azure-palette,
+				tertiary: mat.$blue-palette,
+			),
+			// typography: Roboto,
+			density: 0,
+		)
+	);
+	height: 100%;
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
+	// Default the application to a light color theme. This can be changed to
+	// `dark` to enable the dark color theme, or to `light dark` to defer to the
+	// user's system settings.
+	color-scheme: light;
 
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  // font: var(--mat-sys-body-medium);
+	// Set a default background, font and text colors for the application using
+	// Angular Material's system-level CSS variables. Learn more about these
+	// variables at https://material.angular.dev/guide/system-variables
+	background-color: var(--mat-sys-surface);
+	color: var(--mat-sys-on-surface);
+	// font: var(--mat-sys-body-medium);
 
-  // Reset the user agent margin.
-  margin: 0;
-  height: 100%;
+	// Reset the user agent margin.
+	margin: 0;
+	height: 100%;
 }
 
 :root {
-  --app-icon-size: 24px;
-  --app-icon-weight: 400;
+	--app-icon-size: 24px;
+	--app-icon-weight: 400;
 }
 
 @theme {
-  --font-heading: "Archivo", sans-serif;
-  --font-body: "Poppins", sans-serif;
+	--font-heading: "Archivo", sans-serif;
+	--font-body: "Poppins", sans-serif;
 }
 
 //noinspection CssOverwrittenProperties
 @utility app-icon-size-* {
-  --app-icon-size: calc(--value(integer) * var(--spacing));
-  --app-icon-size: --value([length]);
+	--app-icon-size: calc(--value(integer) * var(--spacing));
+	--app-icon-size: --value([length]);
 }
 
 @utility app-icon-color-* {
-  --mat-icon-color: --value([color]);
+	--mat-icon-color: --value([color]);
 }
 
 @utility app-icon-weight-* {
-  --app-icon-weight: --value(integer);
+	--app-icon-weight: --value(integer);
 }
 
 .material-icons {
-  font-size: unset;
+	font-size: unset;
 }
 
 mat-icon.mat-icon {
-  height: var(--app-icon-size);
-  width: var(--app-icon-size);
-  font-size: var(--app-icon-size);
-  font-weight: var(--app-icon-weight);
+	height: var(--app-icon-size);
+	width: var(--app-icon-size);
+	font-size: var(--app-icon-size);
+	font-weight: var(--app-icon-weight);
 }
 
 .assessment-section {
-  @include mat.stepper-overrides((
-          line-color: #8E8F8F,
-          header-hover-state-layer-color: transparent,
-          header-hover-state-layer-shape: none,
-          header-focus-state-layer-color: transparent,
-          header-focus-state-layer-shape: none,
-          header-icon-background-color: #EBF1F2,
-          header-icon-foreground-color: black,
-          header-edit-state-icon-background-color: #EBF1F2,
-          header-edit-state-icon-foreground-color: black,
-          header-selected-state-icon-background-color: #D9E3DC,
-          header-selected-state-icon-foreground-color: black,
-  ));
+	@include mat.stepper-overrides(
+		(
+			line-color: #8e8f8f,
+			header-hover-state-layer-color: transparent,
+			header-hover-state-layer-shape: none,
+			header-focus-state-layer-color: transparent,
+			header-focus-state-layer-shape: none,
+			header-icon-background-color: #ebf1f2,
+			header-icon-foreground-color: black,
+			header-edit-state-icon-background-color: #ebf1f2,
+			header-edit-state-icon-foreground-color: black,
+			header-selected-state-icon-background-color: #d9e3dc,
+			header-selected-state-icon-foreground-color: black,
+		)
+	);
 }

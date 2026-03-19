@@ -10,10 +10,11 @@ import type { Nullable } from "@/types";
 
 export const sectionResolver: ResolveFn<ISection> = (route: ActivatedRouteSnapshot): RedirectCommand | ISection => {
 	const router: Router = inject(Router);
-	const sectionId: Nullable<string> = route.params["sectionId"] ?? AssessmentData[0]?.sectionId ?? null;
 
-	if (!sectionId) return new RedirectCommand(router.createUrlTree(["/assessment-tool"]));
+	let sectionId: Nullable<string> = route.params["sectionId"] ?? null;
+	sectionId = sectionId ?? AssessmentData[0]?.sectionId ?? null;
 
 	const section: Nullable<ISection> = AssessmentData.find((section: ISection): boolean => section.sectionId === sectionId) ?? null;
+
 	return section ?? new RedirectCommand(router.createUrlTree(["/assessment-tool"]));
 };

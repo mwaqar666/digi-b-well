@@ -1,50 +1,67 @@
 /* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
 /* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
+	"angularCompilerOptions": {
+		"enableI18nLegacyMessageIdFormat": false,
+		"strictInjectionParameters": true,
+		"strictInputAccessModifiers": true,
+		"strictTemplates": true,
+		"typeCheckHostBindings": true
+	},
 	"compileOnSave": false,
 	"compilerOptions": {
+		"alwaysStrict": true,
 		"baseUrl": "./src",
-		"strict": true,
-		"noImplicitOverride": true,
-		"noPropertyAccessFromIndexSignature": true,
-		"noImplicitReturns": true,
+		"experimentalDecorators": true,
+		"importHelpers": true,
+		"isolatedModules": true,
+		"module": "preserve",
 		"noFallthroughCasesInSwitch": true,
+		"noImplicitAny": true,
+		"noImplicitOverride": true,
+		"noImplicitReturns": true,
+		"noImplicitThis": true,
+		"noPropertyAccessFromIndexSignature": true,
+		"noUncheckedIndexedAccess": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"paths": {
+			"@/animations/*": [
+				"animations/*"
+			],
+			"@/common/*": [
+				"common/*"
+			],
+			"@/layout": [
+				"layout/index.ts"
+			],
+			"@/layout/*": [
+				"layout/*"
+			],
+			"@/pages": [
+				"pages/index.ts"
+			],
+			"@/pages/*": [
+				"pages/*"
+			],
+			"@/root": [
+				"root/index.ts"
+			],
+			"@/root/*": [
+				"root/*"
+			],
+			"@/types": [
+				"types/index.ts"
+			]
+		},
+		"skipLibCheck": true,
+		"strict": true,
 		"strictBindCallApply": true,
 		"strictBuiltinIteratorReturn": true,
 		"strictFunctionTypes": true,
 		"strictNullChecks": true,
 		"strictPropertyInitialization": true,
-		"alwaysStrict": true,
-		"noImplicitAny": true,
-		"noImplicitThis": true,
-		"noUncheckedIndexedAccess": true,
-		"noUnusedLocals": true,
-		"noUnusedParameters": true,
-		"skipLibCheck": true,
-		"isolatedModules": true,
-		"experimentalDecorators": true,
-		"importHelpers": true,
-		"target": "ES2022",
-		"module": "preserve",
-		"paths": {
-			"@/common/*": ["common/*"],
-			"@/root": ["root/index.ts"],
-			"@/root/*": ["root/*"],
-			"@/layout": ["layout/index.ts"],
-			"@/layout/*": ["layout/*"],
-			"@/pages": ["pages/index.ts"],
-			"@/pages/*": ["pages/*"],
-			"@/styles": ["styles/index.ts"],
-			"@/styles/*": ["styles/*"],
-			"@/types": ["types/index.ts"]
-		}
-	},
-	"angularCompilerOptions": {
-		"enableI18nLegacyMessageIdFormat": false,
-		"strictInjectionParameters": true,
-		"strictInputAccessModifiers": true,
-		"typeCheckHostBindings": true,
-		"strictTemplates": true
+		"target": "ES2022"
 	},
 	"files": [],
 	"references": [

@@ -5,13 +5,13 @@ import type { Subscription } from "rxjs";
 
 @Injectable()
 export class ComponentService implements OnDestroy {
-	private readonly __subscriptions: Subscription[] = [];
+	private readonly subscriptions: Subscription[] = [];
 
 	public ngOnDestroy(): void {
-		this.__subscriptions.forEach((subscription: Subscription): void => subscription.unsubscribe());
+		this.subscriptions.forEach((subscription: Subscription): void => subscription.unsubscribe());
 	}
 
 	public unsubscribeWhenDone(subscription: Subscription): void {
-		this.__subscriptions.push(subscription);
+		this.subscriptions.push(subscription);
 	}
 }

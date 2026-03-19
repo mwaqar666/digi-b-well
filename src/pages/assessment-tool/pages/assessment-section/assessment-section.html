@@ -1,51 +1,37 @@
-<section class="flex flex-col gap-12 p-8 md:p-12 assessment-section">
-	@let currentSection = section();
-	<p class="font-heading text-xl lg:text-3xl font-bold">{{ currentSection.sectionTitle }}</p>
-
-	<mat-stepper #stepper [disableRipple]="true">
-		<div class="flex flex-col gap-8">
-			@for (questionGroup of currentSection.sectionQuestionGroups; track `question-group-${ questionGroupIndex }`; let questionGroupIndex = $index) {
-				<mat-step>
-					<div class="flex flex-col gap-8">
-						@for (question of questionGroup; track question.questionId) {
-							<div class="flex flex-col gap-4">
-								<div class="flex flex-col gap-4">
-									<p class="font-body text-xl lg:text-2xl font-semibold">{{ question.questionType | questionType }}</p>
-									<p class="font-body text-lg lg:text-xl border-2 border-[#8E8F8F] p-2 lg:p-4">{{ question.questionTitle }}</p>
-								</div>
-
-								<mat-slider [displayWith]="formatSliderLabel.bind(this)" [max]="answerOptions.length - 1" [min]="0" [showTickMarks]="true" [step]="1">
-									<input [(ngModel)]="selectedAnswerIndex" matSliderThumb>
-								</mat-slider>
-
-								<div style="margin-top: 10px; text-align: center;">
-									<strong>{{ formatSliderLabel(selectedAnswerIndex) }}</strong>
-								</div>
-
-								<!--								<div class="flex flex-col gap-4">-->
-								<!--									<p class="font-body text-xl lg:text-2xl font-semibold">Question</p>-->
-								<!--									<p class="font-body text-lg lg:text-xl border-2 border-[#8E8F8F] p-2 lg:p-4">{{ question.value.questionTitle }}</p>-->
-								<!--								</div>-->
-
-								<!--								<div class="flex flex-col gap-4">-->
-								<!--									<p class="font-body text-xl lg:text-2xl font-semibold">Select one of the options</p>-->
-								<!--									<div [class.lg:flex-row]="questionGroup.questionSubQuestions.length > 1" class="flex flex-col gap-4">-->
-								<!--										@for (questionChoice of question.subQuestionChoices; track questionChoice.choiceId) {-->
-								<!--											<div class="flex items-center border-2 border-[#8E8F8F] p-2 lg:p-4 w-full">-->
-								<!--												<p class="font-body lg:text-xl">{{ questionChoice.choiceText }}</p>-->
-								<!--											</div>-->
-								<!--										}-->
-								<!--									</div>-->
-								<!--								</div>-->
-							</div>
-						}
-					</div>
-				</mat-step>
-			}
+<section class="flex flex-col gap-12 p-8 md:p-12 h-screen assessment-section">
+	<!-- Outer: trigger -->
+	<div [inViewTrigger]="sequence" triggerOnce [animationSequence]="[revealHeading, slideAndScaleHeading, revealQuestions]" #sequence="sequence" class="flex justify-center">
+		<!-- Slide wrapper -->
+		<div slideAnimation slideDirection="slideVertical" slideDistance="calc(50vh - 50%)" #slideHeading="slide">
+			<!-- Scale wrapper -->
+			<div scaleAnimation #scaleHeading="scale" [animationGroup]="[slideHeading, scaleHeading]" #slideAndScaleHeading="group">
+				<!-- Content -->
+				<p revealAnimation #revealHeading="reveal" [duration]="1000" class="font-heading text-xl lg:text-3xl font-bold w-fit">{{ section().sectionTitle }}</p>
+			</div>
 		</div>
-	</mat-stepper>
+	</div>
 
-	<div class="flex justify-center gap-4">
+	<div revealAnimation #revealQuestions="reveal" [duration]="1000" class="flex flex-col gap-8">
+		@for (question of section().sectionQuestionGroups[questionType.DemandQuestion]; track question.questionId) {
+			<div class="flex flex-col gap-4">
+				<div class="flex flex-col gap-4">
+					<p class="font-body text-xl lg:text-2xl font-semibold">Question</p>
+					<p class="font-body text-lg lg:text-xl border-2 border-[#8E8F8F] p-2 lg:p-4">{{ question.questionTitle }}</p>
+				</div>
+
+				<div class="flex flex-col gap-4">
+					<p class="font-body text-xl lg:text-2xl font-semibold">Select one of the options</p>
+					@for (answerOption of answerOptions; track answerOptionIndex; let answerOptionIndex = $index) {
+						<div class="flex items-center border-2 border-[#8E8F8F] p-2 lg:p-4 w-full">
+							<p class="font-body lg:text-xl">{{ answerOptionIndex + 1 }}. {{ answerOption }}</p>
+						</div>
+					}
+				</div>
+			</div>
+		}
+	</div>
+
+	<!-- <div class="flex justify-center gap-4">
 		<button (click)="showPreviousQuestion()" class="flex justify-center items-center rounded-lg border-2 h-[3rem] lg:h-[4rem] w-[9rem] lg:w-[10rem] bg-[#D9E3DC] cursor-pointer">
 			<mat-icon class="lg:scale-125" fontIcon="chevron_left"></mat-icon>
 			<span class="font-body text-xl lg:text-2xl font-semibold">Previous</span>
@@ -55,5 +41,5 @@
 			<span class="font-body text-xl lg:text-2xl font-semibold">Next</span>
 			<mat-icon class="lg:scale-125" fontIcon="chevron_right"></mat-icon>
 		</button>
-	</div>
+	</div> -->
 </section>
