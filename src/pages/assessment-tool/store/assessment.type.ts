@@ -5,6 +5,7 @@ export type TQuestionId<TQuestionType extends QuestionType> = `S${number}-${TQue
 export interface IQuestion<TQuestionType extends QuestionType> {
 	questionId: TQuestionId<TQuestionType>;
 	questionTitle: string;
+	questionType: TQuestionType;
 }
 
 export type TQuestionGroup = {

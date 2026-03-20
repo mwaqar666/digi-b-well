@@ -1,43 +1,47 @@
 <section class="flex flex-col gap-12 p-8 md:p-12 h-screen assessment-section">
-	<!-- Outer: trigger -->
-	<div [inViewTrigger]="sequence" triggerOnce [animationSequence]="[revealHeading, slideAndScaleHeading, revealQuestions]" #sequence="sequence" class="flex justify-center">
-		<!-- Slide wrapper -->
-		<div slideAnimation slideDirection="slideVertical" slideDistance="calc(50vh - 50%)" #slideHeading="slide">
-			<!-- Scale wrapper -->
-			<div scaleAnimation #scaleHeading="scale" [animationGroup]="[slideHeading, scaleHeading]" #slideAndScaleHeading="group">
-				<!-- Content -->
-				<p revealAnimation #revealHeading="reveal" [duration]="1000" class="font-heading text-xl lg:text-3xl font-bold w-fit">{{ section().sectionTitle }}</p>
+	@if (sectionTitle()) {
+		<div [animationSequence]="[revealTitle, slideScaleTitle]" #titleAnimation="sequence" class="flex justify-center shrink-0">
+			<div slideAnimation slideDirection="slideVertical" slideDistance="calc(50vh - 50%)" #slideTitle="slide">
+				<div scaleAnimation #scaleTitle="scale" [animationGroup]="[slideTitle, scaleTitle]" #slideScaleTitle="group">
+					<p revealAnimation #revealTitle="reveal" [duration]="1000" class="font-heading text-xl lg:text-3xl font-bold w-fit">{{ sectionTitle() }}</p>
+				</div>
 			</div>
 		</div>
-	</div>
+	}
 
-	<div revealAnimation #revealQuestions="reveal" [duration]="1000" class="flex flex-col gap-8">
-		@for (question of section().sectionQuestionGroups[questionType.DemandQuestion]; track question.questionId) {
-			<div class="flex flex-col gap-4">
-				<div class="flex flex-col gap-4">
-					<p class="font-body text-xl lg:text-2xl font-semibold">Question</p>
-					<p class="font-body text-lg lg:text-xl border-2 border-[#8E8F8F] p-2 lg:p-4">{{ question.questionTitle }}</p>
-				</div>
+	@let demandQuestion = sectionDemandQuestions().at(questionIndex());
+	@let resourceQuestion = sectionResourceQuestions().at(questionIndex());
 
-				<div class="flex flex-col gap-4">
-					<p class="font-body text-xl lg:text-2xl font-semibold">Select one of the options</p>
-					@for (answerOption of answerOptions; track answerOptionIndex; let answerOptionIndex = $index) {
-						<div class="flex items-center border-2 border-[#8E8F8F] p-2 lg:p-4 w-full">
-							<p class="font-body lg:text-xl">{{ answerOptionIndex + 1 }}. {{ answerOption }}</p>
+	<div pauseAnimation pauseDirection="forward" #pauseForward="pause"></div>
+
+	@if (demandQuestion && resourceQuestion) {
+		<div [animationGroup]="[questionCurtain, questionPair]" #questionAnimation="group">
+			<div fadeAnimation #questionCurtain="fade">
+				<div #questionPair="sequence" [animationSequence]="[revealDemand, pauseForward, slideDemand, slideFadeResource]" class="flex flex-col gap-20 items-center">
+					<div slideAnimation slideDirection="slideVertical" slideDistance="calc(100% + 2.5rem)" #slideDemand="slide" class="w-2/3 z-10">
+						<div revealAnimation revealDirection="bottom-right" #revealDemand="reveal">
+							<app-question-box [question]="demandQuestion" [questionIndex]="questionNumber" [questionCount]="sectionDemandQuestions().length" (onAnswerSelected)="pauseForward.resume()" />
 						</div>
-					}
+					</div>
+
+					<div slideAnimation slideDirection="slideHorizontal" slideDistance="-25%" #slideResource="slide" class="w-2/3">
+						<div fadeAnimation #fadeResource="fade" [animationGroup]="[slideResource, fadeResource]" #slideFadeResource="group">
+							<app-question-box [question]="resourceQuestion" [questionIndex]="questionNumber" [questionCount]="sectionResourceQuestions().length" (onAnswerSelected)="nextQuestion()" />
+						</div>
+					</div>
 				</div>
 			</div>
-		}
-	</div>
+		</div>
+	}
 
+	<!-- Navigation -->
 	<!-- <div class="flex justify-center gap-4">
-		<button (click)="showPreviousQuestion()" class="flex justify-center items-center rounded-lg border-2 h-[3rem] lg:h-[4rem] w-[9rem] lg:w-[10rem] bg-[#D9E3DC] cursor-pointer">
+		<button (click)="previousQuestion()" [disabled]="isFirstQuestion" class="flex justify-center items-center rounded-lg border-2 h-[3rem] lg:h-[4rem] w-[9rem] lg:w-[10rem] bg-[#D9E3DC] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-opacity duration-200">
 			<mat-icon class="lg:scale-125" fontIcon="chevron_left"></mat-icon>
 			<span class="font-body text-xl lg:text-2xl font-semibold">Previous</span>
 		</button>
 
-		<button (click)="showNextQuestion()" class="flex justify-center items-center rounded-lg border-2 h-[3rem] lg:h-[4rem] w-[9rem] lg:w-[10rem] bg-[#D9E3DC] cursor-pointer">
+		<button (click)="nextQuestion()" [disabled]="isLastQuestion" class="flex justify-center items-center rounded-lg border-2 h-[3rem] lg:h-[4rem] w-[9rem] lg:w-[10rem] bg-[#D9E3DC] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-opacity duration-200">
 			<span class="font-body text-xl lg:text-2xl font-semibold">Next</span>
 			<mat-icon class="lg:scale-125" fontIcon="chevron_right"></mat-icon>
 		</button>

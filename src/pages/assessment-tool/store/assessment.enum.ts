@@ -4,9 +4,9 @@ export enum QuestionType {
 }
 
 export enum AnswerOption {
-	ExtremelyDisagree = "Extremely Disagree",
-	Disagree = "Disagree",
-	Neutral = "Neutral",
-	Agree = "Agree",
-	ExtremelyAgree = "Extremely Agree",
+	NotTrueAtAll = 1,
+	RatherFalse = 2,
+	SomewhatTrue = 3,
+	True = 4,
+	CompletelyTrue = 5,
 }

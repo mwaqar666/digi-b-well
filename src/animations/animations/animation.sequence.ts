@@ -1,8 +1,8 @@
 import { Directive, input, InputSignal, output, OutputEmitterRef } from "@angular/core";
 import { outputToObservable } from "@angular/core/rxjs-interop";
-import { take } from "rxjs";
+import { Observable, take } from "rxjs";
 
-import type { IAnimation, TAnimationDirection } from "@/animations/types";
+import type { IAnimation } from "@/animations/types";
 
 @Directive({
 	selector: "[animationSequence]",
@@ -14,28 +14,68 @@ export class AnimationSequence implements IAnimation {
 	public readonly onAnimationStart: OutputEmitterRef<void> = output<void>();
 	public readonly onAnimationFinish: OutputEmitterRef<void> = output<void>();
 
-	public animate(direction: TAnimationDirection): void {
-		const animations = this.animationSequence();
+	public animateForward(): void {
 		this.onAnimationStart.emit();
 
-		const index = direction === "forward" ? 0 : animations.length - 1;
-		this.playAnimation(index, direction);
+		this.playForwardAnimation();
 	}
 
-	private playAnimation(index: number, direction: TAnimationDirection): void {
-		const list = this.animationSequence();
-		if (index < 0 || index >= list.length) {
+	public animateBackward(): void {
+		this.onAnimationStart.emit();
+
+		this.playBackwardAnimation();
+	}
+
+	private playForwardAnimation(index: number = 0): void {
+		const animations = this.getAnimations();
+
+		const animationFinished = this.handleAnimationFinish(index, animations);
+		if (animationFinished) return;
+
+		const currentAnimation = this.getCurrentAnimation(index, animations);
+
+		this.afterAnimationFinish(currentAnimation).subscribe(() => this.playForwardAnimation(index + 1));
+
+		currentAnimation.animateForward();
+	}
+
+	private playBackwardAnimation(index: number = 0): void {
+		const animations = this.getAnimations(true);
+
+		const animationFinished = this.handleAnimationFinish(index, animations);
+		if (animationFinished) return;
+
+		const currentAnimation = this.getCurrentAnimation(index, animations);
+
+		this.afterAnimationFinish(currentAnimation).subscribe(() => this.playBackwardAnimation(index + 1));
+
+		currentAnimation.animateBackward();
+	}
+
+	private getAnimations(reverse: boolean = false): IAnimation[] {
+		const animations = this.animationSequence();
+
+		return reverse ? [...animations].reverse() : animations;
+	}
+
+	private handleAnimationFinish(index: number, animations: IAnimation[]): boolean {
+		if (index < 0 || index >= animations.length) {
 			this.onAnimationFinish.emit();
-			return;
+			return true;
 		}
 
-		const current = list[index];
-		if (!current) return;
+		return false;
+	}
 
-		outputToObservable(current.onAnimationFinish)
-			.pipe(take(1))
-			.subscribe(() => this.playAnimation(direction === "forward" ? ++index : --index, direction));
+	private getCurrentAnimation(index: number, animations: IAnimation[]): IAnimation {
+		const currentAnimation = animations[index];
 
-		current.animate(direction);
+		if (currentAnimation) return currentAnimation;
+
+		throw new Error(`Animation at index ${index} not found`);
+	}
+
+	private afterAnimationFinish(currentAnimation: IAnimation): Observable<void> {
+		return outputToObservable(currentAnimation.onAnimationFinish).pipe(take(1));
 	}
 }

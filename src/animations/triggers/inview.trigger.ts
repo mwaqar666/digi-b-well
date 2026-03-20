@@ -38,13 +38,12 @@ export class InViewTrigger implements OnInit, OnDestroy {
 		if (this.isAnimating) return;
 
 		const animation = this.inViewTrigger();
-		const direction = entry.isIntersecting ? "forward" : "backward";
 
 		this.isAnimating = true;
 
 		this.handleOnEachAnimationFinish(animation);
 
-		animation.animate(direction);
+		entry.isIntersecting ? animation.animateForward() : animation.animateBackward();
 	}
 
 	private handleOnEachAnimationFinish(animation: IAnimation): void {

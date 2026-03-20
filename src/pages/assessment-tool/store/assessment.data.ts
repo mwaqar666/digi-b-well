@@ -6,7 +6,7 @@ const generateQuestions = <QT extends QuestionType>(sectionId: `S${number}`, que
 	return questionTitles.map((questionTitle: string, index: number): IQuestion<QT> => {
 		const questionId: TQuestionId<QT> = `${sectionId}-${questionType}-Q${index + 1}`;
 
-		return { questionId, questionTitle };
+		return { questionId, questionTitle, questionType };
 	});
 };
 
