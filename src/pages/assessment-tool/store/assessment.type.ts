@@ -1,19 +1,22 @@
 import type { QuestionType } from "@/pages/assessment-tool/store/assessment.enum";
 
-export type TQuestionId<TQuestionType extends QuestionType> = `S${number}-${TQuestionType}-Q${number}`;
+export type TQuestionGroupId = `${string}-${QuestionType}`;
+export type TQuestionId = `${TQuestionGroupId}-Q${number}`;
 
-export interface IQuestion<TQuestionType extends QuestionType> {
-	questionId: TQuestionId<TQuestionType>;
+export interface IQuestion {
+	questionId: TQuestionId;
 	questionTitle: string;
-	questionType: TQuestionType;
 }
 
-export type TQuestionGroup = {
-	[QT in QuestionType]: IQuestion<QT>[];
-};
+export interface IQuestionGroup {
+	questionGroupId: TQuestionGroupId;
+	questionGroupTitle: string;
+	questionGroupType: QuestionType;
+	questionGroupQuestions: IQuestion[];
+}
 
 export interface ISection {
 	sectionId: string;
 	sectionTitle: string;
-	sectionQuestionGroups: TQuestionGroup;
+	sectionQuestionGroups: IQuestionGroup[];
 }

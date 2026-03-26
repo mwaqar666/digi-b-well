@@ -10,6 +10,7 @@ export interface IAnimationKeyframes {
 
 export interface IAnimation {
 	readonly onAnimationStart: OutputEmitterRef<void>;
+
 	readonly onAnimationFinish: OutputEmitterRef<void>;
 
 	animateForward(): void;

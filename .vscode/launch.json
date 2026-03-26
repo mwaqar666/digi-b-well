@@ -1,7 +1,7 @@
 {
     "configurations": [
         {
-            "command": ". $env:LOCALAPPDATA\\nvs\\nvs.ps1 ; nvs use latest ; pnpm run start",
+            "command": ". $env:LOCALAPPDATA\\nvs\\nvs.ps1 ; pnpm run start",
             "cwd": "${workspaceFolder}",
             "name": "Run Script: start",
             "request": "launch",

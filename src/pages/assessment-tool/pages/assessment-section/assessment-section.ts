@@ -1,118 +1,192 @@
-import { Component, effect, inject, OnInit, Signal, signal, viewChild, WritableSignal } from "@angular/core";
+import { Component, computed, effect, inject, OnInit, Signal, signal, viewChild, WritableSignal } from "@angular/core";
 import { outputToObservable } from "@angular/core/rxjs-interop";
-import { FormsModule } from "@angular/forms";
 import { MatIconModule } from "@angular/material/icon";
-import { MatSliderModule } from "@angular/material/slider";
 import { ActivatedRoute, Params, Router } from "@angular/router";
-import { EMPTY, map, Observable, take } from "rxjs";
+import { concat, defer, EMPTY, filter, map, Observable, switchMap, take, tap } from "rxjs";
 
-import { AnimationGroup, AnimationSequence, FadeAnimation, PauseAnimation, RevealAnimation, ScaleAnimation, SlideAnimation } from "@/animations/animations";
-import { QuestionBoxComponent } from "@/pages/assessment-tool/pages/assessment-section/components";
-import { AssessmentData, QuestionType } from "@/pages/assessment-tool/store";
+import { AnimationGroup, AnimationSequence, RevealAnimation, RevealDirection, ScaleAnimation, SlideAnimation } from "@/animations/animations";
+import { QuestionBoxComponent } from "@/pages/assessment-tool/components";
+import { AssessmentService, ScoringService } from "@/pages/assessment-tool/services";
+import { AnswerOption, AssessmentData } from "@/pages/assessment-tool/store";
 
 import type { IAnimation } from "@/animations/types";
-import type { IQuestion, ISection } from "@/pages/assessment-tool/store";
+import type { IQuestionGroup, ISection } from "@/pages/assessment-tool/store";
 import type { Nullable, Optional } from "@/types";
 
 @Component({
 	selector: "app-assessment-section",
 	templateUrl: "./assessment-section.html",
 	styleUrl: "./assessment-section.scss",
-	imports: [QuestionBoxComponent, MatIconModule, FormsModule, MatSliderModule, AnimationGroup, AnimationSequence, FadeAnimation, PauseAnimation, RevealAnimation, ScaleAnimation, SlideAnimation],
+	imports: [QuestionBoxComponent, MatIconModule, AnimationGroup, AnimationSequence, RevealAnimation, ScaleAnimation, SlideAnimation],
 })
 export class AssessmentSection implements OnInit {
-	public questionIndex: WritableSignal<number> = signal<number>(0);
+	private readonly router = inject(Router);
+	private readonly activatedRoute = inject(ActivatedRoute);
+	private readonly scoringService = inject(ScoringService);
+	private readonly assessmentService = inject(AssessmentService);
 
-	public sectionId: WritableSignal<string> = signal<string>("");
-	public sectionTitle: WritableSignal<string> = signal<string>("");
-	public sectionDemandQuestions: WritableSignal<IQuestion<QuestionType>[]> = signal<IQuestion<QuestionType>[]>([]);
-	public sectionResourceQuestions: WritableSignal<IQuestion<QuestionType>[]> = signal<IQuestion<QuestionType>[]>([]);
+	public readonly questionIndex: WritableSignal<number> = signal<number>(0);
+	public readonly questionGroupIndex: WritableSignal<number> = signal<number>(0);
+	public readonly questionNumber: Signal<number> = computed(() => this.questionIndex() + 1);
 
-	public readonly router: Router = inject(Router);
-	public readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+	public readonly questionRevealDirection = signal<RevealDirection>("bottom-right");
 
-	public readonly titleAnimation: Signal<Optional<IAnimation>> = viewChild<IAnimation>("titleAnimation");
-	public readonly questionAnimation: Signal<Optional<IAnimation>> = viewChild<IAnimation>("questionAnimation");
+	public readonly sectionId: WritableSignal<string> = signal<string>("");
+	public readonly sectionTitle: WritableSignal<string> = signal<string>("");
+	public readonly questionGroups: WritableSignal<IQuestionGroup[]> = signal<IQuestionGroup[]>([]);
+	public readonly questionAnswers = this.assessmentService.questionAnswers;
 
-	public get questionNumber(): number {
-		return this.questionIndex() + 1;
-	}
+	public readonly isFirstQuestion: Signal<boolean> = computed(() => {
+		const sectionId = this.sectionId();
+		const questionIndex = this.questionIndex();
+		const questionGroupIndex = this.questionGroupIndex();
+
+		return this.assessmentService.checkIfIsFirstQuestion(sectionId, questionGroupIndex, questionIndex);
+	});
+
+	public readonly isLastQuestion: Signal<boolean> = computed(() => {
+		const sectionId = this.sectionId();
+		const questionIndex = this.questionIndex();
+		const questionGroupIndex = this.questionGroupIndex();
+		const questionGroups = this.questionGroups();
+
+		return this.assessmentService.checkIfIsLastQuestion(sectionId, questionGroupIndex, questionIndex, questionGroups);
+	});
+
+	public readonly sectionProgress: Signal<number> = computed(() => {
+		const questionGroups = this.questionGroups();
+		const currentGroupIndex = this.questionGroupIndex();
+		const currentQuestionIndex = this.questionIndex();
+
+		return this.assessmentService.calculateSectionProgress(questionGroups, currentGroupIndex, currentQuestionIndex);
+	});
+
+	public readonly questionGroupScores: Signal<Record<string, number>> = computed(() => {
+		const questionGroups = this.questionGroups();
+		const questionAnswers = this.questionAnswers();
+
+		return this.assessmentService.calculateSectionScore(questionGroups, questionAnswers);
+	});
+
+	private readonly sectionTitleAnimation: Signal<Optional<IAnimation>> = viewChild<IAnimation>("sectionTitleAnimation");
+	private readonly questionGroupTitleAnimation: Signal<Optional<IAnimation>> = viewChild<IAnimation>("questionGroupTitleAnimation");
+	private readonly questionAnimation: Signal<Optional<IAnimation>> = viewChild<IAnimation>("questionAnimation");
 
 	public constructor() {
-		this.runAnimationOnSectionChanges();
+		this.animateOnSectionChange();
 	}
 
 	public ngOnInit(): void {
 		this.observeSectionNavigation();
 	}
 
-	public nextQuestion(): void {
-		this.hideQuestions().subscribe(() => {
-			if (this.questionIndex() === this.sectionDemandQuestions().length - 1) {
-				this.hideTitle().subscribe(() => this.navigateToSection(1));
-				return;
-			}
+	public onAnswerSelected(answer: AnswerOption): void {
+		const currentGroup = this.questionGroups().at(this.questionGroupIndex());
+		if (!currentGroup) return;
 
-			this.questionIndex.update((index) => ++index);
-			this.showQuestions();
-		});
+		const currentQuestion = currentGroup.questionGroupQuestions.at(this.questionIndex());
+		if (!currentQuestion) return;
+
+		this.questionAnswers.update((answers) => ({
+			...answers,
+			[currentQuestion.questionId]: answer,
+		}));
+
+		this.nextQuestion();
+	}
+
+	public nextQuestion(): void {
+		const questionIndex = this.questionIndex();
+		const questionGroupIndex = this.questionGroupIndex();
+		const questionGroups = this.questionGroups();
+
+		this.hideQuestion()
+			.pipe(
+				tap(() => this.setRandomQuestionRevealDirection()),
+				map(() => questionGroups.at(questionGroupIndex)),
+				filter((currentGroup): currentGroup is IQuestionGroup => !!currentGroup),
+				switchMap((currentGroup) => {
+					// If there are more questions to go forward to in the current question group
+					if (questionIndex < currentGroup.questionGroupQuestions.length - 1) {
+						this.questionIndex.update((index) => ++index);
+						return this.showQuestion();
+					}
+
+					// If we are at the last question group and there are no more questions to go forward to
+					if (questionGroupIndex === questionGroups.length - 1) {
+						return concat(
+							defer(() => this.hideQuestionGroupTitle()),
+							defer(() => this.hideSectionTitle()).pipe(tap(() => this.navigateToSection(1))),
+						);
+					}
+
+					// If there are more question groups to go forward to
+					return concat(
+						defer(() => this.hideQuestionGroupTitle()).pipe(
+							tap(() => {
+								this.questionGroupIndex.update((index) => ++index);
+								this.questionIndex.set(0);
+							}),
+						),
+						defer(() => this.showQuestionGroupTitle()),
+						defer(() => this.showQuestion()),
+					);
+				}),
+			)
+			.subscribe();
 	}
 
 	public previousQuestion(): void {
-		this.hideQuestions().subscribe(() => {
-			if (this.questionIndex() === 0) {
-				this.hideTitle().subscribe(() => this.navigateToSection(-1));
-				return;
-			}
+		const questionIndex = this.questionIndex();
+		const questionGroupIndex = this.questionGroupIndex();
+		const questionGroups = this.questionGroups();
 
-			this.questionIndex.update((index) => --index);
-			this.showQuestions();
+		this.hideQuestion()
+			.pipe(
+				tap(() => this.setRandomQuestionRevealDirection()),
+				switchMap(() => {
+					// If there are more questions to go back to in the current question group
+					if (questionIndex > 0) {
+						this.questionIndex.update((index) => --index);
+						return this.showQuestion();
+					}
+
+					// If we are at the first question group and there are no more questions to go back to
+					if (questionGroupIndex === 0) {
+						return concat(
+							defer(() => this.hideQuestionGroupTitle()),
+							defer(() => this.hideSectionTitle()).pipe(tap(() => this.navigateToSection(-1))),
+						);
+					}
+
+					// If there are more question groups to go back to
+					return concat(
+						defer(() => this.hideQuestionGroupTitle()).pipe(
+							tap(() => {
+								this.questionGroupIndex.update((index) => --index);
+								const previousGroup = questionGroups.at(questionGroupIndex - 1);
+								if (!previousGroup) return;
+								this.questionIndex.set(previousGroup.questionGroupQuestions.length - 1);
+							}),
+						),
+						defer(() => this.showQuestionGroupTitle()),
+						defer(() => this.showQuestion()),
+					);
+				}),
+			)
+			.subscribe();
+	}
+
+	private animateOnSectionChange(): void {
+		effect(() => {
+			this.sectionTitle();
+			this.showSectionTitle()
+				.pipe(
+					switchMap(() => this.showQuestionGroupTitle()),
+					switchMap(() => this.showQuestion()),
+				)
+				.subscribe();
 		});
-	}
-
-	private showQuestions(): Observable<void> {
-		const questionAnimation = this.questionAnimation();
-		if (!questionAnimation) return EMPTY;
-
-		const onShow = outputToObservable(questionAnimation.onAnimationFinish).pipe(take(1));
-		questionAnimation.animateForward();
-		return onShow;
-	}
-
-	private hideQuestions(): Observable<void> {
-		const questionAnimation = this.questionAnimation();
-		if (!questionAnimation) return EMPTY;
-
-		const onHide = outputToObservable(questionAnimation.onAnimationFinish).pipe(take(1));
-		questionAnimation.animateBackward();
-		return onHide;
-	}
-
-	private showTitle(): Observable<void> {
-		const titleAnimation = this.titleAnimation();
-		if (!titleAnimation) return EMPTY;
-
-		const onShow = outputToObservable(titleAnimation.onAnimationFinish).pipe(take(1));
-		titleAnimation.animateForward();
-		return onShow;
-	}
-
-	private hideTitle(): Observable<void> {
-		const titleAnimation = this.titleAnimation();
-		if (!titleAnimation) return EMPTY;
-
-		const onHide = outputToObservable(titleAnimation.onAnimationFinish).pipe(take(1));
-		titleAnimation.animateBackward();
-		return onHide;
-	}
-
-	private navigateToSection(delta: -1 | 1): void {
-		const sectionIndex = AssessmentData.findIndex((s) => s.sectionId === this.sectionId());
-
-		const newSection = AssessmentData[sectionIndex + delta];
-		if (!newSection) return;
-
-		this.router.navigate(["/assessment-tool/section", newSection.sectionId]);
 	}
 
 	private observeSectionNavigation(): void {
@@ -128,17 +202,61 @@ export class AssessmentSection implements OnInit {
 		if (!section) return;
 
 		this.questionIndex.set(0);
+		this.questionGroupIndex.set(0);
 		this.sectionId.set(section.sectionId);
 		this.sectionTitle.set(section.sectionTitle);
-		this.sectionDemandQuestions.set(section.sectionQuestionGroups[QuestionType.DemandQuestion]);
-		this.sectionResourceQuestions.set(section.sectionQuestionGroups[QuestionType.ResourceQuestion]);
+		this.questionGroups.set(section.sectionQuestionGroups);
 	}
 
-	private runAnimationOnSectionChanges(): void {
-		effect(() => {
-			this.sectionTitle();
+	private navigateToSection(delta: -1 | 1): void {
+		const questionAnswers = this.questionAnswers();
+		const sectionIndex = AssessmentData.findIndex((section) => section.sectionId === this.sectionId());
 
-			this.showTitle().subscribe(() => this.showQuestions());
-		});
+		const newSection = AssessmentData[sectionIndex + delta];
+		if (newSection) {
+			this.router.navigate(["/assessment-tool/section", newSection.sectionId]);
+			return;
+		}
+
+		const allGroups = AssessmentData.flatMap((section) => section.sectionQuestionGroups);
+		const finalScores = this.assessmentService.calculateSectionScore(allGroups, questionAnswers);
+		this.scoringService.scores.set(finalScores);
+		this.router.navigate(["/assessment-tool/result"]);
+	}
+
+	private setRandomQuestionRevealDirection(): void {
+		this.questionRevealDirection.set(this.assessmentService.getRandomQuestionRevealDirection());
+	}
+
+	private showQuestion(): Observable<void> {
+		return this.animate(this.questionAnimation(), "forward");
+	}
+
+	private hideQuestion(): Observable<void> {
+		return this.animate(this.questionAnimation(), "backward");
+	}
+
+	private showSectionTitle(): Observable<void> {
+		return this.animate(this.sectionTitleAnimation(), "forward");
+	}
+
+	private hideSectionTitle(): Observable<void> {
+		return this.animate(this.sectionTitleAnimation(), "backward");
+	}
+
+	private showQuestionGroupTitle(): Observable<void> {
+		return this.animate(this.questionGroupTitleAnimation(), "forward");
+	}
+
+	private hideQuestionGroupTitle(): Observable<void> {
+		return this.animate(this.questionGroupTitleAnimation(), "backward");
+	}
+
+	private animate(animation: Optional<IAnimation>, direction: "forward" | "backward"): Observable<void> {
+		if (!animation) return EMPTY;
+
+		const onFinish = outputToObservable(animation.onAnimationFinish).pipe(take(1));
+		direction === "forward" ? animation.animateForward() : animation.animateBackward();
+		return onFinish;
 	}
 }

@@ -1,0 +1,15 @@
+<div class="flex flex-col">
+	<!-- <p class="font-body text-xl lg:text-2xl font-semibold text-center">{{ question().questionType | questionType }}</p> -->
+
+	<div class="flex flex-col">
+		<p class="font-body text-xl text-white border-[#FFFFFF] border-2 border-b-0 p-2 lg:p-4">{{ question().questionTitle }}</p>
+
+		<div class="flex">
+			@for (answerOption of answerOptions; track answerOptionIndex; let answerOptionIndex = $index) {
+				<div (click)="onAnswerSelected.emit(answerOption)" class="flex justify-center items-center border-[#FFFFFF] border-2 p-2 lg:p-4 w-full cursor-pointer hover:bg-white hover:text-[#20B5A4] transition-colors duration-200" [class.border-l-0]="answerOptionIndex > 0" [class.text-white]="selectedAnswer() !== answerOption" [class.bg-white]="selectedAnswer() === answerOption" [class.text-[#20B5A4]]="selectedAnswer() === answerOption">
+					<p class="font-body text-xl transition-colors duration-200">{{ answerOption | answerOption }}</p>
+				</div>
+			}
+		</div>
+	</div>
+</div>

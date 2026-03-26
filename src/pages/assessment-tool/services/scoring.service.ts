@@ -1,39 +1,63 @@
-export class ScoringService {}
+import { AnswerOption } from "@/pages/assessment-tool/store";
+import { Injectable, signal, WritableSignal } from "@angular/core";
 
-export class Ratio {
-	// Maximum Question Score (1-5)
-	private readonly qMax: number = 5;
+@Injectable({
+	providedIn: "root",
+})
+export class ScoringService {
+	public readonly scores: WritableSignal<Record<string, number>> = signal({});
 
-	// Number of Questions per Section
-	private readonly n: number = 10;
+	private readonly minQuestionScore: number = AnswerOption.NotTrueAtAll;
+	private readonly maxQuestionScore: number = AnswerOption.CompletelyTrue;
+	private readonly minTargetScale: number = 1;
+	private readonly maxTargetScale: number = 9;
 
-	// Minimum Target Scale
-	private readonly minTargetScale: number = 9;
+	public calculateSectionScore(questionScores: number[]): number {
+		const numberOfQuestions: number = questionScores.length;
+		const minTotalScore: number = numberOfQuestions;
 
-	// Maximum Target Scale
-	private readonly maxTargetScale: number = 1;
+		const scaleRatio: ScaleRatio = new ScaleRatio(numberOfQuestions, this.maxQuestionScore, this.minTargetScale, this.maxTargetScale);
+		const totalScore: TotalScore = new TotalScore(this.minQuestionScore, this.maxQuestionScore);
+		questionScores.forEach((score: number) => totalScore.add(score));
 
-	public valueOf(): number {
-		return (this.maxTargetScale - this.minTargetScale) / (this.n * (this.qMax - 1));
+		return (+totalScore - minTotalScore) * +scaleRatio + this.minTargetScale;
 	}
 }
 
-export class TotalScore {
+class ScaleRatio {
 	public constructor(
-		public readonly qMax: number = 5,
-		public totalScore: number = 0,
+		private readonly numberOfQuestions: number,
+		private readonly maxQuestionScore: number,
+		private readonly minTargetScale: number,
+		private readonly maxTargetScale: number,
 	) {}
 
-	public add(score: number): void {
-		if (score >= 1 && score <= this.qMax) {
-			this.totalScore += score;
-			return;
+	public [Symbol.toPrimitive](hint: "number" | "string" | "default"): number | string {
+		const ratio = (this.maxTargetScale - this.minTargetScale) / (this.numberOfQuestions * (this.maxQuestionScore - 1));
+
+		return ["default", "number"].includes(hint) ? ratio : ratio.toString();
+	}
+}
+
+class TotalScore {
+	private totalScore: number = 0;
+
+	public constructor(
+		private readonly minQuestionScore: number,
+		private readonly maxQuestionScore: number,
+	) {}
+
+	public add(score: number): this {
+		if (score < this.minQuestionScore || score > this.maxQuestionScore) {
+			throw new Error(`Score must be between ${this.minQuestionScore} and ${this.maxQuestionScore}`);
 		}
 
-		throw new Error(`Score must be between 1 and ${this.qMax}`);
+		this.totalScore += score;
+
+		return this;
 	}
 
-	public valueOf(): number {
-		return this.totalScore;
+	public [Symbol.toPrimitive](hint: "number" | "string" | "default"): number | string {
+		return ["default", "number"].includes(hint) ? this.totalScore : this.totalScore.toString();
 	}
 }

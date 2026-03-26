@@ -2,7 +2,7 @@ import { computed, Directive, input, InputSignal } from "@angular/core";
 
 import { AbstractAnimation } from "@/animations/abstract.animation";
 
-type RevealDirection = "left" | "right" | "top" | "bottom" | "top-left" | "top-right" | "bottom-left" | "bottom-right";
+export type RevealDirection = "left" | "right" | "top" | "bottom" | "top-left" | "top-right" | "bottom-left" | "bottom-right";
 
 @Directive({
 	selector: "[revealAnimation]",

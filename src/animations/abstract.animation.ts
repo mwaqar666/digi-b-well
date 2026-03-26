@@ -1,32 +1,46 @@
-import { Directive, ElementRef, inject, input, InputSignal, output, OutputEmitterRef, Signal } from "@angular/core";
+import { computed, DestroyRef, Directive, ElementRef, inject, input, InputSignal, OnInit, output, OutputEmitterRef, signal, Signal, WritableSignal } from "@angular/core";
 
 import type { IAnimation, IAnimationKeyframes, TTimingFunction } from "@/animations/types";
 import type { Dictionary } from "@/types";
 
 @Directive({
-	host: { "[style]": "initialElementStyles" },
+	host: { "[style]": "elementStyles()" },
 })
-export abstract class AbstractAnimation implements IAnimation {
-	public readonly duration: InputSignal<number> = input<number>(500);
+export abstract class AbstractAnimation implements OnInit, IAnimation {
+	public readonly duration: InputSignal<number> = input<number>(750);
 	public readonly easing: InputSignal<TTimingFunction> = input<TTimingFunction>("ease-out");
 	public readonly initialState: InputSignal<"in" | "out"> = input<"in" | "out">("in");
 
 	public readonly onAnimationStart: OutputEmitterRef<void> = output<void>();
 	public readonly onAnimationFinish: OutputEmitterRef<void> = output<void>();
 
-	protected readonly el: ElementRef<HTMLElement> = inject(ElementRef<HTMLElement>);
-
 	protected abstract readonly keyframes: Signal<IAnimationKeyframes>;
 
-	private currentState: "in" | "out" = this.initialState();
-
-	protected get initialElementStyles(): Dictionary<string, string> {
+	protected readonly elementStyles: Signal<Dictionary<string, string>> = computed(() => {
 		const keyframes = this.keyframes();
+		const currentState = this.currentState();
 
 		const inStateKeyframes = keyframes.in[0] ?? {};
 		const outStateKeyframes = keyframes.out[0] ?? {};
 
-		return this.currentState === "in" ? inStateKeyframes : outStateKeyframes;
+		return currentState === "in" ? inStateKeyframes : outStateKeyframes;
+	});
+
+	private readonly destroyRef: DestroyRef = inject(DestroyRef);
+	private readonly elementRef: ElementRef<HTMLElement> = inject(ElementRef<HTMLElement>);
+
+	private readonly isDestroyed: WritableSignal<boolean> = signal(false);
+	private readonly currentState: WritableSignal<"in" | "out"> = signal("in");
+
+	public constructor() {
+		this.destroyRef.onDestroy(() => {
+			this.isDestroyed.set(true);
+			this.elementRef.nativeElement.getAnimations().forEach((animation) => animation.cancel());
+		});
+	}
+
+	public ngOnInit(): void {
+		this.currentState.set(this.initialState());
 	}
 
 	public animateForward(): void {
@@ -41,25 +55,23 @@ export abstract class AbstractAnimation implements IAnimation {
 		this.animateElement(frames, "in");
 	}
 
+	private animateElement(frames: Dictionary<string, string>[], finalState: "in" | "out"): void {
+		this.onAnimationStart.emit();
+
+		this.elementRef.nativeElement.animate(frames, this.getAnimationOptions()).finished.then(() => {
+			if (this.isDestroyed()) return;
+
+			this.currentState.set(finalState);
+
+			this.onAnimationFinish.emit();
+		});
+	}
+
 	private getAnimationOptions(): KeyframeAnimationOptions {
 		return {
 			duration: this.duration(),
 			easing: this.easing(),
 			fill: "forwards",
 		};
-	}
-
-	private animateElement(frames: Dictionary<string, string>[], finalState: "in" | "out"): void {
-		const animationOptions: KeyframeAnimationOptions = this.getAnimationOptions();
-
-		this.onAnimationStart.emit();
-
-		const animation: Animation = this.el.nativeElement.animate(frames, animationOptions);
-
-		animation.finished.then(() => {
-			this.currentState = finalState;
-
-			this.onAnimationFinish.emit();
-		});
 	}
 }

@@ -1,4 +1,4 @@
-import { AboutAssessment, AssessmentRecommendation, AssessmentResult, AssessmentSection, ToolIntro } from "@/pages/assessment-tool/pages";
+import { ToolIntro } from "@/pages/assessment-tool/pages";
 
 import type { Routes } from "@angular/router";
 
@@ -9,18 +9,18 @@ export const AssessmentRoutes: Routes = [
 	},
 	{
 		path: "section/:sectionId",
-		component: AssessmentSection,
+		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AssessmentSection),
 	},
 	{
 		path: "result",
-		component: AssessmentResult,
+		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AssessmentResult),
 	},
 	{
 		path: "recommendation",
-		component: AssessmentRecommendation,
+		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AssessmentRecommendation),
 	},
 	{
 		path: "about-assessment",
-		component: AboutAssessment,
+		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AboutAssessment),
 	},
 ];
