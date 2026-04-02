@@ -1,0 +1,5 @@
+{
+    "require-dev": {
+        "axepress/wp-graphql-stubs": "^2.6"
+    }
+}
