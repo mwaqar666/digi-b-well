@@ -32,6 +32,8 @@ export abstract class AbstractAnimation implements OnInit, IAnimation {
 	private readonly isDestroyed: WritableSignal<boolean> = signal(false);
 	private readonly currentState: WritableSignal<"in" | "out"> = signal("in");
 
+	private activeAnimation: Animation | null = null;
+
 	public constructor() {
 		this.destroyRef.onDestroy(() => {
 			this.isDestroyed.set(true);
@@ -56,15 +58,26 @@ export abstract class AbstractAnimation implements OnInit, IAnimation {
 	}
 
 	private animateElement(frames: Dictionary<string, string>[], finalState: "in" | "out"): void {
+		if (this.activeAnimation) {
+			this.activeAnimation.cancel();
+		}
+
 		this.onAnimationStart.emit();
 
-		this.elementRef.nativeElement.animate(frames, this.getAnimationOptions()).finished.then(() => {
-			if (this.isDestroyed()) return;
+		this.activeAnimation = this.elementRef.nativeElement.animate(frames, this.getAnimationOptions());
 
-			this.currentState.set(finalState);
+		this.activeAnimation.finished
+			.then(() => {
+				if (this.isDestroyed()) return;
 
-			this.onAnimationFinish.emit();
-		});
+				this.activeAnimation = null;
+				this.currentState.set(finalState);
+
+				this.onAnimationFinish.emit();
+			})
+			.catch(() => {
+				// Gracefully catch the AbortError naturally thrown when .cancel() is explicitly called!
+			});
 	}
 
 	private getAnimationOptions(): KeyframeAnimationOptions {

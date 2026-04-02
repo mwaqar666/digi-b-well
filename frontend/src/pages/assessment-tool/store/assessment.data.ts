@@ -65,9 +65,9 @@ export const AssessmentData: ISection[] = generateSections(
 				groupType: QuestionType.ResourceQuestion,
 				questions: [
 					// Force Line-Break
-					"My team has created clear digital workflows so that everyone knows how tasks should be carried out and in what format they should be delivered.",
+					"My team has created clear digital workflows so that I knows how tasks should be carried out and in what format they should be delivered.",
 					"Digital systems in my organisation are well integrated, allowing me to switch between them seamlessly without re-entering data, duplicating work, or creating workarounds.",
-					"We use high-quality, up-to-date software that meets professional standards.",
+					"I use high-quality, up-to-date software that meets professional standards.",
 					"A good portion of my manual tasks is effectively automated and streamlined through AI.",
 					"New digital tools enable me to accomplish tasks I couldn't do before and move my work forward.",
 				],

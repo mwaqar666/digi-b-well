@@ -1,15 +1,24 @@
 import { ToolIntro } from "@/pages/assessment-tool/pages";
 
+import { noSectionRedirect, resetAssessmentResolver, sectionResolver } from "./resolvers";
+
 import type { Routes } from "@angular/router";
 
 export const AssessmentRoutes: Routes = [
 	{
 		path: "",
 		component: ToolIntro,
+		resolve: { reset: resetAssessmentResolver },
+	},
+	{
+		path: "section",
+		redirectTo: noSectionRedirect,
+		pathMatch: "full",
 	},
 	{
 		path: "section/:sectionId",
 		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AssessmentSection),
+		resolve: { section: sectionResolver },
 	},
 	{
 		path: "result",

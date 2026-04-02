@@ -1,17 +1,14 @@
-import { Injectable, WritableSignal, effect, inject, signal } from "@angular/core";
+import { Injectable, effect, signal } from "@angular/core";
 
-import { ScoringService } from "@/pages/assessment-tool/services/scoring.service";
 import { AnswerOption, AssessmentData, IQuestionGroup } from "@/pages/assessment-tool/store";
 
-import type { RevealDirection } from "@/animations/animations";
+import type { Signal, WritableSignal } from "@angular/core";
 
 @Injectable({
 	providedIn: "root",
 })
 export class AssessmentService {
-	public readonly questionAnswers: WritableSignal<Record<string, AnswerOption>> = signal<Record<string, AnswerOption>>({});
-
-	private readonly scoringService = inject(ScoringService);
+	private readonly _questionAnswers: WritableSignal<Record<string, AnswerOption>> = signal<Record<string, AnswerOption>>({});
 
 	public constructor() {
 		this.syncQuestionAnswersWithLocalStorage();
@@ -50,31 +47,27 @@ export class AssessmentService {
 		return totalQuestions === 0 ? 0 : (completedQuestions / totalQuestions) * 100;
 	}
 
-	public calculateSectionScore(questionGroups: IQuestionGroup[], questionAnswers: Record<string, AnswerOption>): Record<string, number> {
-		return questionGroups.reduce((scores: Record<string, number>, group) => {
-			const groupAnswers = group.questionGroupQuestions.map((question) => questionAnswers[question.questionId]).filter((answer): answer is number => answer !== undefined);
-
-			if (groupAnswers.length !== group.questionGroupQuestions.length || groupAnswers.length === 0) return scores;
-
-			scores[group.questionGroupId] = this.scoringService.calculateSectionScore(groupAnswers);
-
-			return scores;
-		}, {});
+	public getQuestionAnswers(): Signal<Record<string, AnswerOption>> {
+		return this._questionAnswers.asReadonly();
 	}
 
-	public getRandomQuestionRevealDirection(): RevealDirection {
-		const directions: RevealDirection[] = ["left", "right", "top", "bottom", "top-left", "top-right", "bottom-left", "bottom-right"];
-		const randomDirectionIndex = Math.floor(Math.random() * directions.length);
-		const randomRevealDirection = directions.at(randomDirectionIndex);
-		return randomRevealDirection ?? "bottom-right";
+	public setQuestionAnswer(questionId: string, answer: AnswerOption): void {
+		this._questionAnswers.update((answers) => ({
+			...answers,
+			[questionId]: answer,
+		}));
+	}
+
+	public resetQuestionAnswers(): void {
+		this._questionAnswers.set({});
 	}
 
 	private syncQuestionAnswersWithLocalStorage(): void {
 		const savedAnswers = localStorage.getItem("digiBAssessmentAnswers");
-		if (savedAnswers) this.questionAnswers.set(JSON.parse(savedAnswers));
+		if (savedAnswers) this._questionAnswers.set(JSON.parse(savedAnswers));
 
 		effect(() => {
-			const questionAnswers = this.questionAnswers();
+			const questionAnswers = this._questionAnswers();
 			localStorage.setItem("digiBAssessmentAnswers", JSON.stringify(questionAnswers));
 		});
 	}

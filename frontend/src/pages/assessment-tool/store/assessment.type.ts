@@ -20,3 +20,12 @@ export interface ISection {
 	sectionTitle: string;
 	sectionQuestionGroups: IQuestionGroup[];
 }
+
+export interface IResult {
+	questionGroups: {
+		questionGroupId: TQuestionGroupId;
+		questionGroupType: QuestionType;
+		questionGroupQuestions: IQuestion[];
+	};
+	
+}
