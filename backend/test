@@ -1,0 +1,68 @@
+create tabl participants
+p_id (primary_key)
+p_name (varchar)
+p_created_at (timestamp) (default current_timestamp())
+p_updated_at (timestamp) (default current_timestamp()) (on update current_timestamp())
+p_deleted_at (nullable)
+
+
+create table sections
+sec_id (primary_key)
+sec_name (varchar)
+sec_created_at (timestamp) (default current_timestamp())
+sec_updated_at (timestamp) (default current_timestamp()) (on update current_timestamp())
+sec_deleted_at (nullable)
+
+
+create table question_types
+qt_id (primary_key)
+qt_name (varchar)
+qt_created_at (timestamp) (default current_timestamp())
+qt_updated_at (timestamp) (default current_timestamp()) (on update current_timestamp())
+qt_deleted_at (nullable)
+
+
+create table languages
+lang_id (primary_key)
+lang_name (varchar)
+lang_symbol (varchar)
+lang_created_at (timestamp) (default current_timestamp())
+lang_updated_at (timestamp) (default current_timestamp()) (on update current_timestamp())
+lang_deleted_at (nullable)
+
+
+create table participant_sections
+p_sec_id (primary_key)
+p_sec_p_id (foreign key; references p_id from participants)
+p_sec_sec_id (foreign key; references sec_id from sections)
+p_sec_created_at (timestamp) (default current_timestamp())
+p_sec_updated_at (timestamp) (default current_timestamp()) (on update current_timestamp())
+p_sec_deleted_at (nullable)
+
+
+create table questions
+q_id (primary_key)
+q_qt_id (foreign key; references qt_id from question_types)
+q_p_sec_id (foreign key; references p_sec_id from participant_sections)
+q_created_at (timestamp) (default current_timestamp())
+q_updated_at (timestamp) (default current_timestamp()) (on update current_timestamp())
+q_deleted_at (nullable)
+
+
+create table question_langs
+ql_id (primary_key)
+ql_q_id (foreign key; references q_id from questions)
+ql_lang_id (foreign key; references lang_id from languages)
+ql_question_text (varchar)
+ql_created_at (timestamp) (default current_timestamp())
+ql_updated_at (timestamp) (default current_timestamp()) (on update current_timestamp())
+ql_deleted_at (nullable)
+
+
+create table question_answers
+qa_id (primary_key)
+qa_text (varchar)
+qa_value (int)
+qa_created_at (timestamp) (default current_timestamp())
+qa_updated_at (timestamp) (default current_timestamp()) (on update current_timestamp())
+qa_deleted_at (nullable)

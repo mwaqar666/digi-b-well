@@ -2,29 +2,79 @@
 
 /**
  * Plugin Name: Digi-B Core
- * Description: Core functionality for Digi-B Toolkit, including Assessment schema and Gutenberg blocks.
+ * Description: Core functionality for Digi-B Toolkit.
  * Version: 1.0.0
- * Author: Engineer
+ * Author: Muhammad Waqar
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
+// 1. Initialize Composer Autoloader
+if (file_exists(__DIR__ . '/vendor/autoload.php')) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
+
+// 2. Initialize Database & Models on Activation
+register_activation_hook(__FILE__, ['DigiB\DB', 'init']);
+
+
+add_action('enqueue_block_editor_assets', 'digib_enqueue_block_editor_assets');
+
 /**
- * Enqueue scripts for Gutenberg blocks in the editor
+ * Enqueue the React Admin App
  */
-function digib_enqueue_block_editor_assets()
+function digib_enqueue_admin_assets($hook)
 {
+    // Only load on our custom plugin page
+    if ('toplevel_page_digib-toolkit' !== $hook) {
+        return;
+    }
+
+    $asset_file = include plugin_dir_path(__FILE__) . 'build/index.asset.php';
+
     wp_enqueue_script(
-        'digib-core-blocks-js',
-        // Since we are mapped to a plugin folder, we use plugins_url
-        plugins_url('digi-b-core-blocks.js', __FILE__),
-        ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data'],
-        filemtime(plugin_dir_path(__FILE__) . 'digi-b-core-blocks.js')
+        'digib-admin-js',
+        plugins_url('build/index.js', __FILE__),
+        $asset_file['dependencies'],
+        $asset_file['version'],
+        true
+    );
+
+    wp_enqueue_style(
+        'digib-admin-css',
+        plugins_url('build/index.css', __FILE__),
+        ['wp-components'],
+        $asset_file['version']
     );
 }
-add_action('enqueue_block_editor_assets', 'digib_enqueue_block_editor_assets');
+add_action('admin_enqueue_scripts', 'digib_enqueue_admin_assets');
+
+/**
+ * Register the Admin Menu
+ */
+function digib_register_admin_menu()
+{
+    add_menu_page(
+        __('Digi-B Toolkit', 'digib'),
+        __('Digi-B Toolkit', 'digib'),
+        'manage_options',
+        'digib-toolkit',
+        'digib_render_admin_app',
+        'dashicons-rest-api',
+        30
+    );
+}
+add_action('admin_menu', 'digib_register_admin_menu');
+
+/**
+ * Render the App Container
+ */
+function digib_render_admin_app()
+{
+    echo '<div id="digib-admin-app"></div>';
+}
 
 /**
  * Headless Redirect: Redirect all frontend traffic to /wp-admin
@@ -37,112 +87,6 @@ function digib_headless_redirect()
     }
 }
 add_action('template_redirect', 'digib_headless_redirect');
-
-/**
- * Register Assessment Custom Post Type
- */
-function digib_register_assessment_cpt()
-{
-    $labels = [
-        'name' => 'Assessments',
-        'singular_name' => 'Assessment',
-        'add_new_item' => 'Add New Assessment',
-        'edit_item' => 'Edit Assessment',
-        'all_items' => 'All Assessments',
-    ];
-
-    $args = [
-        'labels' => $labels,
-        'public' => true,
-        'publicly_queryable' => false, // Hide from frontend
-        'show_in_rest' => true,
-        'supports' => ['editor', 'revisions'], // Removed 'title'
-        'menu_icon' => 'dashicons-clipboard',
-        'has_archive' => false,
-        'show_in_graphql' => true,
-        'graphql_single_name' => 'assessment',
-        'graphql_plural_name' => 'assessments',
-        'template' => [
-            ['digib/section', []]
-        ],
-        'template_lock' => 'all',
-    ];
-    register_post_type('assessment', $args);
-}
-add_action('init', 'digib_register_assessment_cpt');
-
-/**
- * Register Question Group Custom Post Type
- */
-function digib_register_question_group_cpt()
-{
-    $labels = [
-        'name' => 'Question Groups',
-        'singular_name' => 'Question Group',
-        'add_new_item' => 'Add New Question Group',
-        'all_items' => 'All Question Groups',
-    ];
-
-    $args = [
-        'labels' => $labels,
-        'public' => true,
-        'publicly_queryable' => false,
-        'show_in_rest' => true,
-        'supports' => ['title', 'editor', 'revisions'],
-        'menu_icon' => 'dashicons-list-view',
-        'show_in_graphql' => true,
-        'graphql_single_name' => 'questionGroup',
-        'graphql_plural_name' => 'questionGroups',
-    ];
-    register_post_type('question_group', $args);
-}
-add_action('init', 'digib_register_question_group_cpt');
-
-/**
- * Register Gutenberg Blocks for Assessment Schema
- */
-function digib_register_blocks()
-{
-    // Section Block
-    register_block_type('digib/section', [
-        'title' => 'Assessment Section',
-        'icon' => 'layout',
-        'category' => 'design',
-        'attributes' => [
-            'sectionId' => ['type' => 'string'],
-            'sectionTitle' => ['type' => 'string'],
-        ],
-        // Allow only Question Groups inside
-        'allowed_blocks' => ['digib/question-group'],
-    ]);
-
-    // Question Group Block
-    register_block_type('digib/question-group', [
-        'title' => 'Question Group',
-        'icon' => 'list-view',
-        'category' => 'design',
-        'attributes' => [
-            'questionGroupId' => ['type' => 'string'],
-            'questionGroupTitle' => ['type' => 'string'],
-            'questionGroupType' => ['type' => 'string', 'default' => 'DemandQuestion'],
-        ],
-        'parent' => ['digib/section'],
-        'allowed_blocks' => ['digib/question'],
-    ]);
-
-    // Question Block
-    register_block_type('digib/question', [
-        'title' => 'Question',
-        'icon' => 'help',
-        'category' => 'design',
-        'attributes' => [
-            'questionId' => ['type' => 'string'],
-            'questionTitle' => ['type' => 'string'],
-        ],
-        'parent' => ['digib/question-group'],
-    ]);
-}
-add_action('init', 'digib_register_blocks');
 
 /**
  * Register GraphQL Fields to expose structured block data

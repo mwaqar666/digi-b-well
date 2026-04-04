@@ -1,0 +1,13 @@
+{
+    "autoload": {
+        "psr-4": {
+            "DigiB\\": "includes/"
+        }
+    },
+    "require": {
+        "dbout/wp-orm": "^4.3"
+    },
+    "require-dev": {
+        "axepress/wp-graphql-stubs": "^2.6"
+    }
+}
