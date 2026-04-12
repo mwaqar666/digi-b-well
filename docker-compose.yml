@@ -8,7 +8,7 @@ services:
       MYSQL_USER: ${DB_USER}
       MYSQL_PASSWORD: ${DB_PASSWORD}
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      test: [ "CMD", "mysqladmin", "ping", "-u", "root", "-p${DB_ROOT_PASSWORD}" ]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -25,19 +25,19 @@ services:
     restart: always
     ports:
       - "${WP_PORT}:80"
-    environment:
+    environment: &wp-env
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: ${DB_USER}
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
       WORDPRESS_DB_NAME: ${DB_NAME}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      test: [ "CMD", "curl", "-f", "http://localhost:80" ]
       interval: 5s
       timeout: 5s
       retries: 15
     volumes:
       - wp-data:/var/www/html
-      - ./backend:/var/www/html/wp-content/plugins/digi-b-core
+      - ./admin:/var/www/html/wp-content/plugins/digi-b-core
 
   wp-cli:
     image: wordpress:cli
@@ -49,51 +49,29 @@ services:
         condition: service_healthy
     volumes:
       - wp-data:/var/www/html
-      - ./backend:/var/www/html/wp-content/plugins/digi-b-core
+      - ./admin:/var/www/html/wp-content/plugins/digi-b-core
     environment:
-      WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_USER: ${DB_USER}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
-      WORDPRESS_DB_NAME: ${DB_NAME}
-    # A script to automatically configure WordPress and install GraphQL on startup
-    entrypoint: >
-      sh -c "
-        if ! wp core is-installed --allow-root --path=/var/www/html; then
-          echo 'WordPress is not installed, installing now...';
-          wp core install --url=http://localhost:${WP_PORT} --title='Digi-B Headless WP' --admin_user=${WP_ADMIN_USER} --admin_password=${WP_ADMIN_PASSWORD} --admin_email=${WP_ADMIN_EMAIL} --allow-root --path=/var/www/html;
-          
-          echo 'Installing WPGraphQL plugin...';
-          wp plugin install wp-graphql --activate --allow-root --path=/var/www/html;
-          
-          echo 'Activating Digi-B Core plugin...';
-          wp plugin activate digi-b-core --allow-root --path=/var/www/html;
-          
-          # Change permalinks structure needed for REST/GraphQL
-          wp rewrite structure '/%postname%/' --hard --allow-root --path=/var/www/html;
-          
-          echo 'WordPress setup complete! GraphQL available at http://localhost:${WP_PORT}/graphql';
-        else
-          echo 'WordPress is already installed.';
-        fi
-      "
+      <<: *wp-env
+      WP_PORT: ${WP_PORT}
+      WP_ADMIN_USER: ${WP_ADMIN_USER}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
+    entrypoint: sh /var/www/html/wp-content/plugins/digi-b-core/scripts/setup-wp.sh
 
   frontend:
     build:
       context: ./frontend
     ports:
-      # Map to externally defined frontend port
       - "${FRONTEND_PORT}:4200"
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:4200"]
+      test: [ "CMD", "wget", "-q", "--spider", "http://localhost:4200" ]
       interval: 10s
       timeout: 5s
       retries: 15
       start_period: 90s
     volumes:
-      # Mount source code for hot reload
       - ./frontend:/app
     environment:
-      # Helps with Windows hot module reloading
       - CHOKIDAR_USEPOLLING=true
 
 volumes:

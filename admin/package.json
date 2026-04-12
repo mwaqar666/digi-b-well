@@ -1,0 +1,29 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "author": "Muhammad Waqar",
+  "dependencies": {
+    "@wordpress/api-fetch": "^7.43.0",
+    "@wordpress/components": "^32.5.0",
+    "@wordpress/data": "^10.43.0",
+    "@wordpress/element": "^6.43.0",
+    "@wordpress/i18n": "^6.16.0"
+  },
+  "description": "Digi-B Core - UI",
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@wordpress/scripts": "^31.8.0",
+    "typescript": "^6.0.2"
+  },
+  "license": "ISC",
+  "main": "build/index.js",
+  "name": "digi-b-core-ui",
+  "packageManager": "pnpm@10.5.2",
+  "scripts": {
+    "build": "wp-scripts build",
+    "format": "wp-scripts format",
+    "lint:js": "wp-scripts lint-js",
+    "start": "wp-scripts start"
+  },
+  "version": "1.0.0"
+}
