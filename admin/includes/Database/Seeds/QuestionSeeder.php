@@ -184,7 +184,7 @@ class QuestionSeeder extends Seeder
             // 3. If we have questions mapped to this section in the array above
             if (isset($questionsMap[$sectionName])) {
                 foreach ($questionsMap[$sectionName] as $typeName => $langs) {
-                    
+
                     if (!isset($questionTypes[$typeName])) {
                         \WP_CLI::warning("QuestionType not found: {$typeName}");
                         continue;
@@ -192,7 +192,7 @@ class QuestionSeeder extends Seeder
                     $qtId = $questionTypes[$typeName];
 
                     foreach ($langs as $langSymbol => $sentences) {
-                        
+
                         if (!isset($languages[$langSymbol])) {
                             \WP_CLI::warning("Language symbol not found: {$langSymbol}");
                             continue;
@@ -200,7 +200,7 @@ class QuestionSeeder extends Seeder
                         $langId = $languages[$langSymbol];
 
                         foreach ($sentences as $text) {
-                            
+
                             // A. Insert the core question
                             $question = Question::create([
                                 "q_pts_id" => $junction->pts_id,
@@ -213,7 +213,6 @@ class QuestionSeeder extends Seeder
                                 "ql_lang_id" => $langId,
                                 "ql_question_text" => $text,
                             ]);
-
                         }
                     }
                 }

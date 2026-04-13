@@ -1,19 +1,20 @@
 <?php
 
-namespace DigiB\Contracts;
+namespace DigiB\Validation\Contracts;
 
-interface IValidatable
+interface Validatable
 {
     /**
      * Returns the validation rules.
      *
-     * @return array<string, array|\DigiB\Validation\Rules\ValidationRule>
+     * @return array<string, array<string|ValidationRule>>
      */
     public function rules(): array;
 
     /**
      * Validates the request.
-     * Throws ValidationException on failure.
+     *
+     * @throws ValidationException
      */
     public function validate(): void;
 }

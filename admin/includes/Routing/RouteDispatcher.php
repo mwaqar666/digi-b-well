@@ -2,44 +2,62 @@
 
 namespace DigiB\Routing;
 
+use Closure;
 use Illuminate\Container\Container;
 use DigiB\Http\Request;
+use DigiB\Http\Response;
+use DigiB\Http\Middleware;
 use DigiB\Http\Exceptions\HttpException;
+use Throwable;
+use WP_REST_Response;
 
 class RouteDispatcher
 {
     public function __construct(private Request $request, private Container $container) {}
 
-    public function dispatch(string $controllerClass, string $method)
+    public function dispatch(array $handler, array $middlewares = []): WP_REST_Response
     {
         try {
-            $response = $this->container->call([$controllerClass, $method], $this->request->all());
+            // Build the pipeline: Middleware1 → Middleware2 → ... → Controller
+            $pipeline = $this->buildPipeline($handler, $middlewares);
 
-            return $this->formatResponse(true, 'Success', $response);
+            $response = $pipeline($this->request);
+
+            return Response::success($response)->toWpResponse();
         } catch (HttpException $e) {
-            return $this->formatResponse(false, $e->getMessage(), null, $e->getStatusCode());
-        } catch (\Throwable $e) {
+            return Response::error($e->getMessage(), $e->getStatusCode())->toWpResponse();
+        } catch (Throwable $e) {
             if (defined("WP_DEBUG") && WP_DEBUG) {
                 error_log("Digi-B Toolkit Controller Exception: " . $e->getMessage() . "\n" . $e->getTraceAsString());
             }
 
-            return $this->formatResponse(false, $e->getMessage(), null, 500);
+            return Response::error($e->getMessage())->toWpResponse();
         }
     }
 
     /**
-     * Standardizes all responses to { success: boolean, message: string, data: mixed }.
+     * Builds a nested closure pipeline.
+     * Each middleware wraps the next, with the controller as the innermost layer.
      */
-    private function formatResponse(bool $success, string $message, $data = null, int $status = 200): \WP_REST_Response
+    private function buildPipeline(array $handler, array $middlewares): Closure
     {
-        $response = new \WP_REST_Response([
-            'success' => $success,
-            'message' => $message,
-            'data'    => $data,
-        ]);
+        // The innermost layer — the actual controller call
+        $controllerCall = function (Request $request) use ($handler) {
+            return $this->container->call($handler, $request->all());
+        };
 
-        $response->set_status($status);
+        // Wrap each middleware around the $controllerCall, from inside out
+        return array_reduce(
+            array_reverse($middlewares),
+            function (Closure $next, string $middlewareClass): Closure {
+                return function (Request $request) use ($next, $middlewareClass): mixed {
+                    /** @var Middleware $middleware */
+                    $middleware = $this->container->make($middlewareClass);
 
-        return $response;
+                    return $middleware->handle($request, $next);
+                };
+            },
+            $controllerCall
+        );
     }
 }

@@ -2,10 +2,10 @@
 
 namespace DigiB\Validation;
 
-use DigiB\Contracts\IValidatable;
+use DigiB\Validation\Contracts\Validatable;
 use DigiB\Http\Request;
 
-abstract class FormRequest implements IValidatable
+abstract class FormRequest implements Validatable
 {
     protected array $validatedData = [];
 

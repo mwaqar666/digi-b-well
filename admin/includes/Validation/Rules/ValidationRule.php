@@ -4,17 +4,29 @@ namespace DigiB\Validation\Rules;
 
 use DigiB\Validation\Exceptions\ValidationException;
 
-/**
- * Base interface that every validation rule must implement.
- */
 interface ValidationRule
 {
     /**
-     * Validate a single parameter value.
-     * Throws ValidationException on failure, returns void on pass.
+     * The string identifier used in rule definitions.
+     */
+    public static function identifier(): string;
+
+    /**
+     * Number of colon-separated parameters that are mandatory.
+     */
+    public static function requiredParameterCount(): int;
+
+    /**
+     * Number of colon-separated parameters that are optional.
+     */
+    public static function optionalParameterCount(): int;
+
+    /**
+     * Execute the validation rule.
+     * Throws ValidationException on failure.
      *
-     * @param string $param  The parameter name, used in error messages.
-     * @param mixed  $value  The value extracted from the request.
+     * @param string $param
+     * @param mixed $value
      * @throws ValidationException
      */
     public function validate(string $param, mixed $value): void;

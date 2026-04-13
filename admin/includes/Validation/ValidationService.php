@@ -2,34 +2,23 @@
 
 namespace DigiB\Validation;
 
-use DigiB\Validation\Exceptions\ValidationException;
-use DigiB\Validation\Rules\ValidationRule;
-
 class ValidationService
 {
+    public function __construct(private RuleParser $parser) {}
+
     /**
-     * Executes the rules returned by the FormRequest.
-     * Rules throw ValidationException directly on failure.
-     *
-     * @param FormRequest $request
-     * @throws ValidationException
+     * Validate a FormRequest against its declared rules.
+     * Throws ValidationException on the first failing rule.
      */
     public function validate(FormRequest $request): void
     {
-        $rules = $request->rules();
         $validatedData = [];
 
-        foreach ($rules as $param => $paramRules) {
-            if (!is_array($paramRules)) {
-                $paramRules = [$paramRules];
-            }
-
+        foreach ($request->rules() as $param => $ruleSet) {
             $value = $request->get($param);
 
-            foreach ($paramRules as $rule) {
-                if ($rule instanceof ValidationRule) {
-                    $rule->validate($param, $value);
-                }
+            foreach ($this->parser->parse($ruleSet) as $rule) {
+                $rule->validate($param, $value);
             }
 
             $validatedData[$param] = $value;

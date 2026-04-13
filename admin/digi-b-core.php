@@ -22,6 +22,4 @@ if (file_exists(__DIR__ . "/vendor/autoload.php")) {
 }
 
 // 2. Initialize the Plugin
-$plugin = Plugin::init();
-
-$plugin->run();
+Plugin::init();

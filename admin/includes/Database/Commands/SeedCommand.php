@@ -3,16 +3,12 @@
 namespace DigiB\Database\Commands;
 
 use DigiB\Database\Seeds\Seeder;
-use Psr\Container\ContainerInterface;
+use Illuminate\Contracts\Container\Container;
 
 class SeedCommand
 {
-    private ContainerInterface $container;
 
-    public function __construct(ContainerInterface $container)
-    {
-        $this->container = $container;
-    }
+    public function __construct(private Container $container) {}
 
     /**
      * Run the database seeders.

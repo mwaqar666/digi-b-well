@@ -6,12 +6,7 @@ use DigiB\Database\Schema;
 
 class InitCommand
 {
-    private Schema $schema;
-
-    public function __construct(Schema $schema)
-    {
-        $this->schema = $schema;
-    }
+    public function __construct(private Schema $schema) {}
 
     /**
      * Initialize the database schema.
@@ -23,7 +18,7 @@ class InitCommand
     public function handle()
     {
         \WP_CLI::log("Initializing Digi-B Database Schema...");
-        
+
         try {
             $this->schema->init();
             \WP_CLI::success("Database schema initialized successfully.");

@@ -3,6 +3,8 @@
 namespace DigiB\Plugin;
 
 use DigiB\Contracts\ServiceProvider;
+use Illuminate\Container\Container;
+use Illuminate\Contracts\Container\Container as ContainerContract;
 
 class Plugin
 {
@@ -34,10 +36,10 @@ class Plugin
         }
 
         try {
-            $container = new \Illuminate\Container\Container();
-            \Illuminate\Container\Container::setInstance($container);
+            $container = new Container();
+            Container::setInstance($container);
 
-            $container->instance(\Illuminate\Contracts\Container\Container::class, $container);
+            $container->instance(ContainerContract::class, $container);
 
             $providerClasses = [
                 \DigiB\Database\DatabaseServiceProvider::class,
@@ -55,18 +57,18 @@ class Plugin
             }
 
             $container->singleton(self::class, function ($container) use ($providerClasses) {
-                $providers = [];
-
-                foreach ($providerClasses as $providerClass) {
+                $providers = array_map(function ($providerClass) use ($container) {
                     $provider = $container->make($providerClass);
                     $provider->register();
-                    $providers[] = $provider;
-                }
+                    return $provider;
+                }, $providerClasses);
 
                 return new self($providers);
             });
 
             self::$instance = $container->make(self::class);
+
+            self::$instance->run();
 
             return self::$instance;
         } catch (\Exception $e) {

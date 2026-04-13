@@ -4,28 +4,29 @@ namespace DigiB\Routing;
 
 class RouteRegistrar
 {
-    private string $namespace = "digib/v1";
+    private string $namespace = "digib";
     private string $currentPrefix = "";
+    private array $currentMiddlewares = [];
     private array $routes = [];
 
-    public function get(string $path, array $handler, ?callable $permission = null): void
+    public function get(string $path, array $handler): void
     {
-        $this->addRoute(\WP_REST_Server::READABLE, $path, $handler, $permission);
+        $this->addRoute(\WP_REST_Server::READABLE, $path, $handler);
     }
 
-    public function post(string $path, array $handler, ?callable $permission = null): void
+    public function post(string $path, array $handler): void
     {
-        $this->addRoute(\WP_REST_Server::CREATABLE, $path, $handler, $permission);
+        $this->addRoute(\WP_REST_Server::CREATABLE, $path, $handler);
     }
 
-    public function put(string $path, array $handler, ?callable $permission = null): void
+    public function put(string $path, array $handler): void
     {
-        $this->addRoute(\WP_REST_Server::EDITABLE, $path, $handler, $permission);
+        $this->addRoute(\WP_REST_Server::EDITABLE, $path, $handler);
     }
 
-    public function delete(string $path, array $handler, ?callable $permission = null): void
+    public function delete(string $path, array $handler): void
     {
-        $this->addRoute(\WP_REST_Server::DELETABLE, $path, $handler, $permission);
+        $this->addRoute(\WP_REST_Server::DELETABLE, $path, $handler);
     }
 
     public function group(string $prefix, callable $callback): void
@@ -38,15 +39,25 @@ class RouteRegistrar
         $this->currentPrefix = $previous;
     }
 
+    public function middleware(array $middlewares, callable $callback): void
+    {
+        $previous = $this->currentMiddlewares;
+        $this->currentMiddlewares = array_merge($previous, $middlewares);
+
+        $callback();
+
+        $this->currentMiddlewares = $previous;
+    }
+
     public function registerRoutes(): void
     {
         $grouped = [];
 
-        foreach ($this->routes as [$method, $wpPath, $handler, $permission]) {
+        foreach ($this->routes as [$method, $wpPath, $handler, $middlewares]) {
             $grouped[$wpPath][] = [
                 "methods"             => $method,
-                "callback"            => $this->buildCallback($handler),
-                "permission_callback" => $permission ?? fn() => $this->defaultPermission(),
+                "callback"            => $this->buildCallback($handler, $middlewares),
+                "permission_callback" => fn() => true,
             ];
         }
 
@@ -57,27 +68,20 @@ class RouteRegistrar
         $this->routes = [];
     }
 
-    public function defaultPermission(): bool
+    private function buildCallback(array $handler, array $middlewares): callable
     {
-        return current_user_can("manage_options");
-    }
-
-    private function buildCallback(array $handler): callable
-    {
-        [$controllerClass, $method] = $handler;
-
-        return function (\WP_REST_Request $wpRequest) use ($controllerClass, $method) {
+        return function (\WP_REST_Request $wpRequest) use ($handler, $middlewares) {
             $container = \Illuminate\Container\Container::getInstance();
-            $dispatcher = $container->make(RouteDispatcher::class, ['wpRequest' => $wpRequest]);
+            $dispatcher = $container->make(RouteDispatcher::class, compact("wpRequest"));
 
-            return $dispatcher->dispatch($controllerClass, $method);
+            return $dispatcher->dispatch($handler, $middlewares);
         };
     }
 
-    private function addRoute(string $method, string $path, array $handler, ?callable $permission): void
+    private function addRoute(string $method, string $path, array $handler): void
     {
         $fullPath = $this->joinPath($this->currentPrefix, $path);
-        $this->routes[] = [$method, $this->convertPath($fullPath), $handler, $permission];
+        $this->routes[] = [$method, $this->convertPath($fullPath), $handler, $this->currentMiddlewares];
     }
 
     private function joinPath(string $base, string $segment): string
@@ -90,16 +94,6 @@ class RouteRegistrar
 
     private function convertPath(string $path): string
     {
-        return preg_replace_callback('/\{(\w+)\}/', function (array $matches) {
-            $name = $matches[1];
-
-            $pattern = match (true) {
-                $name === "id", str_ends_with($name, "_id") => "[\d]+",
-                str_ends_with($name, "_slug"), $name === "slug" => "[a-z0-9-]+",
-                default => "[^/]+",
-            };
-
-            return "(?P<{$name}>{$pattern})";
-        }, $path);
+        return preg_replace("/\{(\w+)\}/", "(?P<$1>[^/]+)", $path);
     }
 }

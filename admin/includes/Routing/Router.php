@@ -8,9 +8,6 @@ class Router
 {
     private static ?RouteRegistrar $registrar = null;
 
-    /**
-     * Get the RouteRegistrar instance from the container.
-     */
     private static function getRegistrar(): RouteRegistrar
     {
         if (null === self::$registrar) {
@@ -20,28 +17,33 @@ class Router
         return self::$registrar;
     }
 
-    public static function get(string $path, array $handler, ?callable $permission = null): void
+    public static function get(string $path, array $handler): void
     {
-        self::getRegistrar()->get($path, $handler, $permission);
+        self::getRegistrar()->get($path, $handler);
     }
 
-    public static function post(string $path, array $handler, ?callable $permission = null): void
+    public static function post(string $path, array $handler): void
     {
-        self::getRegistrar()->post($path, $handler, $permission);
+        self::getRegistrar()->post($path, $handler);
     }
 
-    public static function put(string $path, array $handler, ?callable $permission = null): void
+    public static function put(string $path, array $handler): void
     {
-        self::getRegistrar()->put($path, $handler, $permission);
+        self::getRegistrar()->put($path, $handler);
     }
 
-    public static function delete(string $path, array $handler, ?callable $permission = null): void
+    public static function delete(string $path, array $handler): void
     {
-        self::getRegistrar()->delete($path, $handler, $permission);
+        self::getRegistrar()->delete($path, $handler);
     }
 
     public static function group(string $prefix, callable $callback): void
     {
         self::getRegistrar()->group($prefix, $callback);
+    }
+
+    public static function middleware(array $middlewares, callable $callback): void
+    {
+        self::getRegistrar()->middleware($middlewares, $callback);
     }
 }

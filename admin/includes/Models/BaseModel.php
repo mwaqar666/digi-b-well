@@ -9,13 +9,15 @@ use Dbout\WpOrm\Orm\AbstractModel;
  */
 abstract class BaseModel extends AbstractModel
 {
-    /**
-     * Return the table name exactly as defined in the model,
-     *
-     * @return string
-     */
     public function getTable(): string
     {
         return $this->table;
+    }
+
+    public function toArray(): array
+    {
+        $this->hidden = array_unique(array_merge($this->hidden, [$this->primaryKey]));
+
+        return parent::toArray();
     }
 }
