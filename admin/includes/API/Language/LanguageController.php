@@ -14,7 +14,7 @@ class LanguageController
 
     public function show(string $langUuid): array
     {
-        $language = Language::where("lang_uuid", $langUuid)->first();
+        $language = Language::whereLangUuid($langUuid)->first();
 
         if ($language) return compact("language");
 
@@ -30,7 +30,7 @@ class LanguageController
 
     public function update(CreateOrUpdateLanguageRequest $request, string $langUuid): array
     {
-        $language = Language::where("lang_uuid", $langUuid)->first();
+        $language = Language::whereLangUuid($langUuid)->first();
 
         if (!$language) {
             throw new NotFoundException();
@@ -43,7 +43,7 @@ class LanguageController
 
     public function destroy(string $langUuid): array
     {
-        $language = Language::where("lang_uuid", $langUuid)->first();
+        $language = Language::whereLangUuid($langUuid)->first();
 
         if (!$language) {
             throw new NotFoundException();

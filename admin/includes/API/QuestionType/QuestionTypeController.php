@@ -14,7 +14,7 @@ class QuestionTypeController
 
     public function show(string $qtUuid): array
     {
-        $questionType = QuestionType::where("qt_uuid", $qtUuid)->first();
+        $questionType = QuestionType::whereQtUuid($qtUuid)->first();
 
         if ($questionType) return compact("questionType");
 
@@ -30,7 +30,7 @@ class QuestionTypeController
 
     public function update(CreateOrUpdateQuestionTypeRequest $request, string $qtUuid): array
     {
-        $questionType = QuestionType::where("qt_uuid", $qtUuid)->first();
+        $questionType = QuestionType::whereQtUuid($qtUuid)->first();
 
         if (!$questionType) {
             throw new NotFoundException();
@@ -43,7 +43,7 @@ class QuestionTypeController
 
     public function destroy(string $qtUuid): array
     {
-        $questionType = QuestionType::where("qt_uuid", $qtUuid)->first();
+        $questionType = QuestionType::whereQtUuid($qtUuid)->first();
 
         if (!$questionType) {
             throw new NotFoundException();

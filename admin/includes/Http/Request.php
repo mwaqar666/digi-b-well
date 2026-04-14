@@ -6,9 +6,7 @@ use WP_REST_Request;
 
 class Request
 {
-    public function __construct(private WP_REST_Request $wpRequest)
-    {
-    }
+    public function __construct(private WP_REST_Request $wpRequest) {}
 
     public function getWpRequest(): WP_REST_Request
     {
@@ -30,6 +28,14 @@ class Request
     public function all(): array
     {
         return $this->wpRequest->get_params();
+    }
+
+    /**
+     * Get URL parameters.
+     */
+    public function urlParams(): array
+    {
+        return $this->wpRequest->get_url_params();
     }
 
     /**

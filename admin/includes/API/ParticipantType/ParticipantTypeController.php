@@ -14,7 +14,7 @@ class ParticipantTypeController
 
     public function show(string $ptUuid): array
     {
-        $participantType = ParticipantType::where("pt_uuid", $ptUuid)->first();
+        $participantType = ParticipantType::wherePtUuid($ptUuid)->first();
 
         if ($participantType) return compact("participantType");
 
@@ -30,7 +30,7 @@ class ParticipantTypeController
 
     public function update(CreateOrUpdateParticipantTypeRequest $request, string $ptUuid): array
     {
-        $participantType = ParticipantType::where("pt_uuid", $ptUuid)->first();
+        $participantType = ParticipantType::wherePtUuid($ptUuid)->first();
 
         if (!$participantType) {
             throw new NotFoundException();
@@ -43,7 +43,7 @@ class ParticipantTypeController
 
     public function destroy(string $ptUuid): array
     {
-        $participantType = ParticipantType::where("pt_uuid", $ptUuid)->first();
+        $participantType = ParticipantType::wherePtUuid($ptUuid)->first();
 
         if (!$participantType) {
             throw new NotFoundException();

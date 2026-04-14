@@ -11,11 +11,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         $this->container->singleton(RouteRegistrar::class);
 
-        $this->container->singleton(RouteDispatcher::class, function ($container, array $parameters) {
-            $request = $container->make(Request::class, $parameters);
-
-            return new RouteDispatcher($request, $container);
-        });
+        $this->container->singleton(RouteDispatcher::class);
     }
 
     public function run(): void

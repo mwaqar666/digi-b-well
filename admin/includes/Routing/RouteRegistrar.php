@@ -2,6 +2,10 @@
 
 namespace DigiB\Routing;
 
+use WP_REST_Server;
+use WP_REST_Request;
+use Illuminate\Contracts\Container\Container;
+
 class RouteRegistrar
 {
     private string $namespace = "digib";
@@ -9,24 +13,26 @@ class RouteRegistrar
     private array $currentMiddlewares = [];
     private array $routes = [];
 
+    public function __construct(private Container $container) {}
+
     public function get(string $path, array $handler): void
     {
-        $this->addRoute(\WP_REST_Server::READABLE, $path, $handler);
+        $this->addRoute(WP_REST_Server::READABLE, $path, $handler);
     }
 
     public function post(string $path, array $handler): void
     {
-        $this->addRoute(\WP_REST_Server::CREATABLE, $path, $handler);
+        $this->addRoute(WP_REST_Server::CREATABLE, $path, $handler);
     }
 
     public function put(string $path, array $handler): void
     {
-        $this->addRoute(\WP_REST_Server::EDITABLE, $path, $handler);
+        $this->addRoute(WP_REST_Server::EDITABLE, $path, $handler);
     }
 
     public function delete(string $path, array $handler): void
     {
-        $this->addRoute(\WP_REST_Server::DELETABLE, $path, $handler);
+        $this->addRoute(WP_REST_Server::DELETABLE, $path, $handler);
     }
 
     public function group(string $prefix, callable $callback): void
@@ -70,9 +76,10 @@ class RouteRegistrar
 
     private function buildCallback(array $handler, array $middlewares): callable
     {
-        return function (\WP_REST_Request $wpRequest) use ($handler, $middlewares) {
-            $container = \Illuminate\Container\Container::getInstance();
-            $dispatcher = $container->make(RouteDispatcher::class, compact("wpRequest"));
+        return function (WP_REST_Request $wpRequest) use ($handler, $middlewares) {
+            $this->container->instance(WP_REST_Request::class, $wpRequest);
+
+            $dispatcher = $this->container->make(RouteDispatcher::class);
 
             return $dispatcher->dispatch($handler, $middlewares);
         };

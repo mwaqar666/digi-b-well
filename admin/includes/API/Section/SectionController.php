@@ -14,7 +14,7 @@ class SectionController
 
     public function show(string $secUuid): array
     {
-        $section = Section::where("sec_uuid", $secUuid)->first();
+        $section = Section::whereSecUuid($secUuid)->first();
 
         if ($section) return compact("section");
 
@@ -30,7 +30,7 @@ class SectionController
 
     public function update(CreateOrUpdateSectionRequest $request, string $secUuid): array
     {
-        $section = Section::where("sec_uuid", $secUuid)->first();
+        $section = Section::whereSecUuid($secUuid)->first();
 
         if (!$section) {
             throw new NotFoundException();
@@ -43,7 +43,7 @@ class SectionController
 
     public function destroy(string $secUuid): array
     {
-        $section = Section::where("sec_uuid", $secUuid)->first();
+        $section = Section::whereSecUuid($secUuid)->first();
 
         if (!$section) {
             throw new NotFoundException();

@@ -2,14 +2,13 @@
 
 namespace DigiB\Routing;
 
+use Throwable;
 use Closure;
-use Illuminate\Container\Container;
+use WP_REST_Response;
 use DigiB\Http\Request;
 use DigiB\Http\Response;
-use DigiB\Http\Middleware;
 use DigiB\Http\Exceptions\HttpException;
-use Throwable;
-use WP_REST_Response;
+use Illuminate\Contracts\Container\Container;
 
 class RouteDispatcher
 {
@@ -42,22 +41,22 @@ class RouteDispatcher
     private function buildPipeline(array $handler, array $middlewares): Closure
     {
         // The innermost layer — the actual controller call
-        $controllerCall = function (Request $request) use ($handler) {
-            return $this->container->call($handler, $request->all());
+        $controllerLayer = function (Request $request) use ($handler) {
+            [$controller, $method] = $handler;
+            $controller = $this->container->make($controller);
+
+            return $this->container->call([$controller, $method], $request->all());
         };
 
-        // Wrap each middleware around the $controllerCall, from inside out
+        // Wrap each middleware around the $controllerLayer, from inside out
         return array_reduce(
             array_reverse($middlewares),
-            function (Closure $next, string $middlewareClass): Closure {
-                return function (Request $request) use ($next, $middlewareClass): mixed {
-                    /** @var Middleware $middleware */
-                    $middleware = $this->container->make($middlewareClass);
-
-                    return $middleware->handle($request, $next);
+            function (Closure $next, string $middleware): Closure {
+                return function (Request $request) use ($next, $middleware) {
+                    return $this->container->make($middleware)->handle($request, $next);
                 };
             },
-            $controllerCall
+            $controllerLayer
         );
     }
 }

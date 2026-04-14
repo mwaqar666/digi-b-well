@@ -8,9 +8,7 @@ class HttpServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->container->singleton(Request::class, function ($container, array $parameters) {
-            return new Request($parameters["wpRequest"]);
-        });
+        $this->container->singleton(Request::class);
     }
 
     public function run(): void

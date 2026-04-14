@@ -14,7 +14,7 @@ class AnswerController
 
     public function show(string $ansUuid): array
     {
-        $answer = Answer::where("ans_uuid", $ansUuid)->first();
+        $answer = Answer::whereAnsUuid($ansUuid)->first();
 
         if ($answer) return compact("answer");
 
@@ -30,7 +30,7 @@ class AnswerController
 
     public function update(CreateOrUpdateAnswerRequest $request, string $ansUuid): array
     {
-        $answer = Answer::where("ans_uuid", $ansUuid)->first();
+        $answer = Answer::whereAnsUuid($ansUuid)->first();
 
         if (!$answer) {
             throw new NotFoundException();
@@ -43,7 +43,7 @@ class AnswerController
 
     public function destroy(string $ansUuid): array
     {
-        $answer = Answer::where("ans_uuid", $ansUuid)->first();
+        $answer = Answer::whereAnsUuid($ansUuid)->first();
 
         if (!$answer) {
             throw new NotFoundException();

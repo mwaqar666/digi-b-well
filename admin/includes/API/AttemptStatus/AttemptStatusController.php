@@ -14,7 +14,7 @@ class AttemptStatusController
 
     public function show(string $asUuid): array
     {
-        $attemptStatus = AttemptStatus::where("as_uuid", $asUuid)->first();
+        $attemptStatus = AttemptStatus::whereAsUuid($asUuid)->first();
 
         if ($attemptStatus) return compact("attemptStatus");
 
@@ -30,7 +30,7 @@ class AttemptStatusController
 
     public function update(CreateOrUpdateAttemptStatusRequest $request, string $asUuid): array
     {
-        $attemptStatus = AttemptStatus::where("as_uuid", $asUuid)->first();
+        $attemptStatus = AttemptStatus::whereAsUuid($asUuid)->first();
 
         if (!$attemptStatus) {
             throw new NotFoundException();
@@ -43,7 +43,7 @@ class AttemptStatusController
 
     public function destroy(string $asUuid): array
     {
-        $attemptStatus = AttemptStatus::where("as_uuid", $asUuid)->first();
+        $attemptStatus = AttemptStatus::whereAsUuid($asUuid)->first();
 
         if (!$attemptStatus) {
             throw new NotFoundException();
