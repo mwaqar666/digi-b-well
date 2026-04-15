@@ -1,6 +1,10 @@
 import apiFetch from "@wordpress/api-fetch";
 import type { ApiEnvelope, Section, SectionPayload } from "../types/section";
 
+type SectionListResponse = {
+	sections: Section[];
+};
+
 type SectionEntityResponse = {
 	section: Section;
 };
@@ -20,11 +24,11 @@ const unwrapResponse = <T>(response: ApiEnvelope<T>): T => {
 };
 
 export const listSections = async (): Promise<Section[]> => {
-	const response = await apiFetch<ApiEnvelope<Section[]>>({
+	const response = await apiFetch<ApiEnvelope<SectionListResponse>>({
 		path: SECTION_BASE,
 		method: "GET",
 	});
-	return unwrapResponse(response);
+	return unwrapResponse(response).sections;
 };
 
 export const getSection = async (secUuid: string): Promise<Section> => {

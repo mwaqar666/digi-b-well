@@ -3,6 +3,20 @@ export enum QuestionType {
 	ResourceQuestion = "RQ",
 }
 
+export enum ParticipantType {
+	Employee = "employee",
+	Manager = "manager",
+}
+
+export enum AssessmentLanguage {
+	English = "en",
+	Croatian = "hr",
+	Slovenian = "sl",
+	Slovakian = "sk",
+	Polish = "pl",
+	German = "de",
+}
+
 export enum AnswerOption {
 	NotTrueAtAll = 1,
 	RatherFalse = 2,

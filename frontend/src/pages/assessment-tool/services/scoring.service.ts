@@ -1,7 +1,7 @@
 import { effect, inject, Injectable, signal, Signal, WritableSignal } from "@angular/core";
 
 import { AssessmentService } from "@/pages/assessment-tool/services/assessment.service";
-import { AnswerOption, AssessmentData, IQuestion, IQuestionGroup } from "@/pages/assessment-tool/store";
+import { AnswerOption, IQuestion, IQuestionGroup } from "@/pages/assessment-tool/store";
 
 import type { Optional } from "@/types";
 
@@ -46,7 +46,7 @@ export class ScoringService {
 
 		effect(() => {
 			const questionAnswers = questionAnswerSignal();
-			const allGroups = AssessmentData.flatMap((section) => section.sectionQuestionGroups);
+			const allGroups = this.assessmentService.getCurrentSections().flatMap((section) => section.sectionQuestionGroups);
 			this.calculateGroupScores(allGroups, questionAnswers);
 		});
 	}

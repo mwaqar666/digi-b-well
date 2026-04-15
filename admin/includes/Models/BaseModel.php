@@ -9,6 +9,8 @@ use Dbout\WpOrm\Orm\AbstractModel;
  */
 abstract class BaseModel extends AbstractModel
 {
+    const DELETED_AT = "deleted_at";
+
     public function getTable(): string
     {
         return $this->table;
@@ -16,7 +18,7 @@ abstract class BaseModel extends AbstractModel
 
     public function toArray(): array
     {
-        $this->hidden = array_unique(array_merge($this->hidden, [$this->primaryKey]));
+        $this->hidden = array_unique(array_merge($this->hidden, [$this->primaryKey, $this::DELETED_AT]));
 
         return parent::toArray();
     }

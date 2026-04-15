@@ -1,29 +1,111 @@
-<section class="flex flex-col gap-12 p-8 md:p-12 assessment-result">
+<section class="flex flex-col gap-10 p-8 md:p-12 assessment-result">
 	<p class="font-heading font-bold text-2xl lg:text-4xl underline">Digital Well-being Assessment Results</p>
 
-	<div class="flex flex-col gap-8">
-		<div class="flex justify-center">
+	<div class="flex flex-col gap-4 intro-copy">
+		<p class="font-body text-base lg:text-lg">
+			Thank you for completing the Digi-B-Well assessment. The matrix below shows your digital demand and digital resource position for each section.
+		</p>
+	</div>
 
-			<!-- Graph -->
-			<div class="relative flex flex-wrap box-content border-1 border-[#A8BCB1] rounded bg-[#A8BCB1] graph">
-				<div class="absolute border-8 border-[#146EA6] rounded-full"></div>
+	<div class="results-content flex flex-col gap-8 px-40 md:px-60">
+		<div class="matrix-panel rounded-xl border p-4 md:p-6">
+			<p class="font-body text-lg md:text-xl font-bold mb-3">Demand-Resource 3x3 Grid</p>
+			<p class="font-body text-sm md:text-base mb-6">Y-axis: Digital demands, X-axis: Digital resources</p>
 
-				<!-- Quadrants -->
-				@for (quadrant of quadrants; track quadrantIndex; let quadrantIndex = $index) {
-					<div class="flex flex-wrap quadrant">
+			<div class="matrix-legend mb-5">
+				<div class="legend-row tone-stress font-body font-semibold">High Digital Demands, Low Digital Resources Situation</div>
+				<div class="legend-row tone-fit font-body font-semibold">Proportional Digital Demands and Resources Situation</div>
+				<div class="legend-row tone-readiness font-body font-semibold">High Digital Resources, Low Digital Demands Situation</div>
+			</div>
 
-						<!-- Cells -->
-						@for (_ of quadrant; track cellIndex; let cellIndex = $index) {
-							<div class="bg-white rounded cell"></div>
+			<div class="matrix-wrap">
+				<div class="y-axis-label font-body font-semibold">Digital Demands</div>
+				<div class="x-axis-label font-body font-semibold">Digital Resources</div>
+
+				<div class="col-headers">
+					@for (colLabel of matrixColumns; track colLabel) {
+						<div class="header-cell font-body font-semibold">{{ getBandLabel(colLabel) }}</div>
+					}
+				</div>
+
+				<div class="row-headers">
+					@for (rowLabel of matrixRows; track rowLabel) {
+						<div class="header-cell font-body font-semibold axis-y-cell">
+							<span class="axis-y-text">{{ getBandLabel(rowLabel) }}</span>
+						</div>
+					}
+				</div>
+
+				<div class="matrix-grid">
+					@for (rowLabel of matrixRows; track rowLabel) {
+						@for (colLabel of matrixColumns; track colLabel) {
+							<div class="matrix-cell" [class]="'matrix-cell ' + getCellToneClass(rowLabel, colLabel)">
+								<div class="dot-cluster">
+									@for (section of getCellSections(rowLabel, colLabel); track section.sectionId) {
+										<div class="matrix-point-row" [attr.title]="getSectionTooltip(section)">
+											<span class="matrix-point-score font-body">{{ section.demandScore.toFixed(2) }} / {{ section.resourceScore.toFixed(2) }}</span>
+											<span class="section-dot" [style.background]="getSectionColor(section.sectionId)" [attr.aria-label]="getSectionTooltip(section)"></span>
+										</div>
+									}
+								</div>
+							</div>
 						}
+					}
+				</div>
+
+				<div class="section-index">
+					<p class="font-body font-semibold index-title">Section Index</p>
+					<div class="index-list">
+						@for (item of sectionLegendItems(); track item.sectionId) {
+							<div class="index-item" [attr.title]="item.sectionTitle">
+								<span class="index-dot" [style.background]="item.color"></span>
+								<span class="index-text font-body">{{ item.sectionShortTitle }}</span>
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="figure-panel rounded-xl border p-4 md:p-6">
+			<p class="font-body text-lg md:text-xl font-bold mb-3">Section Scores Figure</p>
+			<p class="font-body text-sm md:text-base mb-6">Each section uses one color. The left side shows demand, and the right side shows resources.</p>
+
+			<div class="bar-axis-labels mb-4">
+				<span class="font-body font-semibold">Digital Demands</span>
+				<span class="font-body font-semibold">Digital Resources</span>
+			</div>
+
+			<div class="bar-chart">
+				@for (section of sectionResults(); track section.sectionId) {
+					@let legendItem = getSectionLegendItem(section.sectionId);
+					<div class="bar-row">
+						<div class="bar-side bar-side-left">
+							<span class="bar-score bar-score-left font-body">{{ section.demandScore.toFixed(2) }}</span>
+							<div class="bar-track bar-track-left">
+								<div class="bar-fill bar-fill-left" [style.width]="getScoreWidth(section.demandScore)" [style.background]="legendItem?.color ?? '#165f8d'"></div>
+							</div>
+						</div>
+
+						<div class="bar-center">
+							<span class="bar-index-dot" [style.background]="legendItem?.color ?? '#165f8d'" [attr.title]="section.sectionTitle"></span>
+							<span class="bar-section-name font-body">S{{ legendItem?.index }}: {{ section.sectionShortTitle }}</span>
+						</div>
+
+						<div class="bar-side bar-side-right">
+							<div class="bar-track bar-track-right">
+								<div class="bar-fill bar-fill-right" [style.width]="getScoreWidth(section.resourceScore)" [style.background]="legendItem?.color ?? '#165f8d'"></div>
+							</div>
+							<span class="bar-score bar-score-right font-body">{{ section.resourceScore.toFixed(2) }}</span>
+						</div>
 					</div>
 				}
 			</div>
 		</div>
-
-		<button class="flex items-center rounded-lg border-2 py-2 px-6 ml-auto lg:w-fit font-body font-bold bg-[#D9E3DC] cursor-pointer" routerLink="/assessment-tool/recommendation">
-			<span class="underline">Next</span>
-			<mat-icon fontIcon="chevron_right"/>
-		</button>
 	</div>
+
+	<button class="flex items-center rounded-lg border-2 py-2 px-6 ml-auto lg:w-fit font-body font-bold bg-[#D9E3DC] cursor-pointer" routerLink="/assessment-tool/recommendation">
+		<span class="underline">Next</span>
+		<mat-icon fontIcon="chevron_right"/>
+	</button>
 </section>

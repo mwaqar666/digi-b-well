@@ -1,27 +1,21 @@
 <section class="flex flex-col gap-12 items-center p-8 md:p-12 tool-intro">
 	<div class="flex flex-col lg:flex-row justify-between gap-4 w-full">
-		<p class="font-heading font-bold text-2xl lg:text-4xl">Digital Well-being Assessment Tool for Individuals</p>
-		<select class="border-2 rounded px-2 font-body" name="assessment_lang">
-			<option value="en">🇺🇸 English</option>
-			<option value="de">🇩🇪 Deutsch</option>
-			<option value="es">🇪🇸 Español</option>
-			<option value="fr">🇫🇷 Français</option>
-			<option value="it">🇮🇹 Italiano</option>
-			<option value="pt">🇵🇹 Português</option>
-			<option value="nl">🇳🇱 Nederlands</option>
-			<option value="pl">🇵🇱 Polski</option>
-			<option value="ru">🇷🇺 Русский</option>
-			<option value="sv">🇸🇪 Svenska</option>
-			<option value="el">🇬🇷 Ελληνικά</option>
-			<option value="tr">🇹🇷 Türkçe</option>
-		</select>
+		<p class="font-heading font-bold text-2xl lg:text-4xl">Digital Well-being Assessment Tool for {{ participantTypeLabel() }}s</p>
+		<label class="flex items-center gap-2 font-body">
+			<span class="text-sm uppercase tracking-wide">Language</span>
+			<select class="border-2 rounded px-2 py-1 font-body" [value]="selectedLanguage()" (change)="selectedLanguage.set($any($event.target).value)">
+				@for (option of languageOptions; track option.value) {
+					<option [value]="option.value">{{ option.label }}</option>
+				}
+			</select>
+		</label>
 	</div>
 
 	<p class="font-body lg:text-xl text-justify">This digital well-being assessment tool is intended to help you better understand how technology, digital aspects of your work, impact your personal well-being and job performance. Once submitted, you can easily download the results and recommendations.</p>
 
 	<div class="flex flex-col w-full gap-1">
 		<label class="font-body text-xl lg:text-2xl" for="assessment_name">What would you like to be called?</label>
-		<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_name" name="assessment_name" type="text" />
+		<input #participantName class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_name" name="assessment_name" type="text" />
 	</div>
 
 	<!--	<div class="flex flex-col gap-8 w-full">-->
@@ -78,7 +72,7 @@
 	<!--	</div>-->
 
 	<div class="flex justify-end w-full">
-		<button class="flex items-center rounded-lg border-2 py-2 px-6 font-body font-bold bg-[#D9E3DC] cursor-pointer" routerLink="/assessment-tool/section">
+		<button class="flex items-center rounded-lg border-2 py-2 px-6 font-body font-bold bg-[#D9E3DC] cursor-pointer" (click)="startAssessment(participantName.value)">
 			<span>Next</span>
 			<mat-icon fontIcon="chevron_right" />
 		</button>

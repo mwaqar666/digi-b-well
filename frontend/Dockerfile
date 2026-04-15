@@ -19,6 +19,6 @@ COPY . .
 # Expose port 4200 for Angular dev server
 EXPOSE 4200
 
-# Run the angular app on all network interfaces
-# We run pnpm install here to ensure symlinks are correctly built dynamically
-CMD ["sh", "-c", "CI=true pnpm install && pnpm run start --host 0.0.0.0"]
+# Run the angular app on all network interfaces with polling so bind mounts reload reliably on Windows.
+# We run pnpm install here because the bind mount hides the image's node_modules.
+CMD ["sh", "-c", "pnpm install && pnpm run start:docker"]

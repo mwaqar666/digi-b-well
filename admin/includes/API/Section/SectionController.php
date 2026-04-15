@@ -9,7 +9,9 @@ class SectionController
 {
     public function index(): array
     {
-        return Section::all()->toArray();
+        $sections = Section::all()->toArray();
+
+        return compact("sections");
     }
 
     public function show(string $secUuid): array
@@ -32,9 +34,7 @@ class SectionController
     {
         $section = Section::whereSecUuid($secUuid)->first();
 
-        if (!$section) {
-            throw new NotFoundException();
-        }
+        if (!$section) throw new NotFoundException();
 
         $section->update($request->validated());
 
@@ -45,9 +45,7 @@ class SectionController
     {
         $section = Section::whereSecUuid($secUuid)->first();
 
-        if (!$section) {
-            throw new NotFoundException();
-        }
+        if (!$section) throw new NotFoundException();
 
         $deleted = $section->delete() ?? false;
 

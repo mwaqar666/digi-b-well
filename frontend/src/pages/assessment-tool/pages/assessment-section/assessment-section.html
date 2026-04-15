@@ -26,7 +26,7 @@
 
 		@if (activeQuestion) {
 			<div class="flex-1 flex flex-col justify-center items-center w-full min-h-0">
-				<div revealAnimation revealDirection="bottom-right" #questionAnimation="reveal" class="w-full lg:w-5/6 xl:w-3/4 flex items-center justify-between gap-4 md:gap-8">
+				<div revealAnimation revealDirection="right" #questionAnimation="reveal" class="w-full lg:w-5/6 xl:w-3/4 flex items-center justify-between gap-4 md:gap-8">
 					<button (click)="navigateToQuestion(-1)" [disabled]="isFirstQuestion()" class="flex justify-center items-center rounded-full border-2 border-[#FFFFFF] h-12 w-12 lg:h-16 lg:w-16 hover:bg-white text-white cursor-pointer hover:text-[#20B5A4] transition-colors duration-200 shrink-0 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed">
 						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_left"></mat-icon>
 					</button>

@@ -9,7 +9,9 @@ class ParticipantTypeController
 {
     public function index(): array
     {
-        return ParticipantType::all()->toArray();
+        $participantTypes = ParticipantType::all()->toArray();
+
+        return compact("participantTypes");
     }
 
     public function show(string $ptUuid): array
@@ -32,9 +34,7 @@ class ParticipantTypeController
     {
         $participantType = ParticipantType::wherePtUuid($ptUuid)->first();
 
-        if (!$participantType) {
-            throw new NotFoundException();
-        }
+        if (!$participantType) throw new NotFoundException();
 
         $participantType->update($request->validated());
 
@@ -45,9 +45,7 @@ class ParticipantTypeController
     {
         $participantType = ParticipantType::wherePtUuid($ptUuid)->first();
 
-        if (!$participantType) {
-            throw new NotFoundException();
-        }
+        if (!$participantType) throw new NotFoundException();
 
         $deleted = $participantType->delete() ?? false;
 

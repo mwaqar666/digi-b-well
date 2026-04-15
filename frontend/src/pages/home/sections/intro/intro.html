@@ -7,7 +7,7 @@
 			<p class="text-xl lg:text-3xl font-heading font-extrabold text-[#146FA7] text-center">Digital Well-being Assessment Tool for
 				<span class="underline">Individuals</span>
 			</p>
-			<button [routerLink]="['assessment-tool']" class="rounded-full py-2 lg:py-4 px-6 lg:px-8 font-heading font-bold text-[#146FA7] bg-[#95BCD5] hover:cursor-pointer">Access Tool</button>
+			<button class="rounded-full py-2 lg:py-4 px-6 lg:px-8 font-heading font-bold text-[#146FA7] bg-[#95BCD5] hover:cursor-pointer" (click)="startAssessment(ParticipantType.Employee)">Access Tool</button>
 		</div>
 
 		<div class="flex flex-col items-center gap-8 p-8 w-full bg-white rounded-[3rem] border-6 border-[#20b4a4]">
@@ -17,7 +17,7 @@
 			<p class="text-xl lg:text-3xl font-heading font-extrabold text-[#146FA7] text-center">Digital Well-being Assessment Tool for
 				<span class="underline">Organizations</span>
 			</p>
-			<button [routerLink]="['assessment-tool']" class="rounded-full py-2 lg:py-4 px-6 lg:px-8 font-heading font-bold text-[#146FA7] bg-[#95BCD5] hover:cursor-pointer">Access Tool</button>
+			<button class="rounded-full py-2 lg:py-4 px-6 lg:px-8 font-heading font-bold text-[#146FA7] bg-[#95BCD5] hover:cursor-pointer" (click)="startAssessment(ParticipantType.Manager)">Access Tool</button>
 		</div>
 	</div>
 

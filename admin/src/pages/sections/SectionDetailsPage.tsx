@@ -93,11 +93,11 @@ const SectionDetailsPage = () => {
                     </div>
                     <div>
                         <strong>Created At</strong>
-                        <p>{current.sec_created_at ?? 'N/A'}</p>
+                        <p>{current.sec_created_at}</p>
                     </div>
                     <div>
                         <strong>Updated At</strong>
-                        <p>{current.sec_updated_at ?? 'N/A'}</p>
+                        <p>{current.sec_updated_at}</p>
                     </div>
                 </div>
             ) : null}

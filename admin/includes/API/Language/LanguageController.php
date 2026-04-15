@@ -9,7 +9,9 @@ class LanguageController
 {
     public function index(): array
     {
-        return Language::all()->toArray();
+        $languages = Language::all()->toArray();
+
+        return compact("languages");
     }
 
     public function show(string $langUuid): array
@@ -32,9 +34,7 @@ class LanguageController
     {
         $language = Language::whereLangUuid($langUuid)->first();
 
-        if (!$language) {
-            throw new NotFoundException();
-        }
+        if (!$language) throw new NotFoundException();
 
         $language->update($request->validated());
 
@@ -45,9 +45,7 @@ class LanguageController
     {
         $language = Language::whereLangUuid($langUuid)->first();
 
-        if (!$language) {
-            throw new NotFoundException();
-        }
+        if (!$language) throw new NotFoundException();
 
         $deleted = $language->delete() ?? false;
 

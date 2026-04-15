@@ -7,7 +7,7 @@ import { concat, defer, EMPTY, exhaustMap, filter, map, Observable, Subject, swi
 import { AnimationGroup, AnimationSequence, RevealAnimation, ScaleAnimation, SlideAnimation } from "@/animations/animations";
 import { QuestionBoxComponent } from "@/pages/assessment-tool/components";
 import { AssessmentService } from "@/pages/assessment-tool/services";
-import { AnswerOption, AssessmentData } from "@/pages/assessment-tool/store";
+import { AnswerOption } from "@/pages/assessment-tool/store";
 
 import type { IAnimation } from "@/animations/types";
 import type { IQuestionGroup, ISection } from "@/pages/assessment-tool/store";
@@ -146,8 +146,9 @@ export class AssessmentSection {
 	}
 
 	private navigateToSection(delta: -1 | 1): void {
-		const sectionIndex = AssessmentData.findIndex((section) => section.sectionId === this.sectionId());
-		const newSection = AssessmentData[sectionIndex + delta];
+		const assessmentSections = this.assessmentService.getCurrentSections();
+		const sectionIndex = assessmentSections.findIndex((section) => section.sectionId === this.sectionId());
+		const newSection = assessmentSections[sectionIndex + delta];
 
 		newSection ? this.router.navigate(["/assessment-tool/section", newSection.sectionId]) : this.router.navigate(["/assessment-tool/result"]);
 	}

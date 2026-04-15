@@ -9,7 +9,9 @@ class AttemptStatusController
 {
     public function index(): array
     {
-        return AttemptStatus::all()->toArray();
+        $attemptStatuses = AttemptStatus::all()->toArray();
+
+        return compact("attemptStatuses");
     }
 
     public function show(string $asUuid): array
@@ -32,9 +34,7 @@ class AttemptStatusController
     {
         $attemptStatus = AttemptStatus::whereAsUuid($asUuid)->first();
 
-        if (!$attemptStatus) {
-            throw new NotFoundException();
-        }
+        if (!$attemptStatus) throw new NotFoundException();
 
         $attemptStatus->update($request->validated());
 
@@ -45,9 +45,7 @@ class AttemptStatusController
     {
         $attemptStatus = AttemptStatus::whereAsUuid($asUuid)->first();
 
-        if (!$attemptStatus) {
-            throw new NotFoundException();
-        }
+        if (!$attemptStatus) throw new NotFoundException();
 
         $deleted = $attemptStatus->delete() ?? false;
 

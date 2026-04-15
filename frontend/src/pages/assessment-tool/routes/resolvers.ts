@@ -1,4 +1,4 @@
-import { AssessmentData, ISection } from "@/pages/assessment-tool/store";
+import { ISection } from "@/pages/assessment-tool/store";
 
 import type { Nullable, Optional } from "@/types";
 import { inject } from "@angular/core";
@@ -10,23 +10,26 @@ export const resetAssessmentResolver: ResolveFn<void> = (): MaybeAsync<void | Re
 	const [assessmentService, scoringService] = [inject(AssessmentService), inject(ScoringService)];
 
 	assessmentService.resetQuestionAnswers();
+	assessmentService.resetParticipantMetadata();
 	scoringService.resetScores();
 };
 
 export const noSectionRedirect: RedirectFunction = (): MaybeAsync<string | UrlTree> => {
-	const firstSection: Optional<ISection> = AssessmentData[0];
+	const assessmentService = inject(AssessmentService);
+	const firstSection: Optional<ISection> = assessmentService.getCurrentSections()[0];
 	if (!firstSection) throw new Error("No sections found");
 
 	return `/assessment-tool/section/${firstSection.sectionId}`;
 };
 
 export const sectionResolver: ResolveFn<ISection> = (route: ActivatedRouteSnapshot): MaybeAsync<ISection | RedirectCommand> => {
+	const assessmentService = inject(AssessmentService);
 	const sectionId: Nullable<string> = route.paramMap.get("sectionId");
 
-	const section: Optional<ISection> = AssessmentData.find((section: ISection) => section.sectionId === sectionId);
+	const section: Optional<ISection> = assessmentService.getCurrentSections().find((section: ISection) => section.sectionId === sectionId);
 	if (section) return section;
 
-	const firstSection: Optional<ISection> = AssessmentData[0];
+	const firstSection: Optional<ISection> = assessmentService.getCurrentSections()[0];
 	if (!firstSection) throw new Error("No sections found");
 
 	return firstSection;

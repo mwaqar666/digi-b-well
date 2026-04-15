@@ -9,7 +9,9 @@ class QuestionTypeController
 {
     public function index(): array
     {
-        return QuestionType::all()->toArray();
+        $questionTypes = QuestionType::all()->toArray();
+
+        return compact("questionTypes");
     }
 
     public function show(string $qtUuid): array
@@ -32,9 +34,7 @@ class QuestionTypeController
     {
         $questionType = QuestionType::whereQtUuid($qtUuid)->first();
 
-        if (!$questionType) {
-            throw new NotFoundException();
-        }
+        if (!$questionType) throw new NotFoundException();
 
         $questionType->update($request->validated());
 
@@ -45,9 +45,7 @@ class QuestionTypeController
     {
         $questionType = QuestionType::whereQtUuid($qtUuid)->first();
 
-        if (!$questionType) {
-            throw new NotFoundException();
-        }
+        if (!$questionType) throw new NotFoundException();
 
         $deleted = $questionType->delete() ?? false;
 

@@ -9,7 +9,9 @@ class AnswerController
 {
     public function index(): array
     {
-        return Answer::all()->toArray();
+        $answers = Answer::all()->toArray();
+
+        return compact("answers");
     }
 
     public function show(string $ansUuid): array
@@ -32,9 +34,7 @@ class AnswerController
     {
         $answer = Answer::whereAnsUuid($ansUuid)->first();
 
-        if (!$answer) {
-            throw new NotFoundException();
-        }
+        if (!$answer) throw new NotFoundException();
 
         $answer->update($request->validated());
 
@@ -45,9 +45,7 @@ class AnswerController
     {
         $answer = Answer::whereAnsUuid($ansUuid)->first();
 
-        if (!$answer) {
-            throw new NotFoundException();
-        }
+        if (!$answer) throw new NotFoundException();
 
         $deleted = $answer->delete() ?? false;
 
