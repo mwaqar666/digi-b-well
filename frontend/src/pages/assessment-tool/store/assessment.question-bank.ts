@@ -44,7 +44,7 @@ const createLocalizedSection = (sectionId: string, sectionTitle: TLocalizedInput
 
 const employeeSectionsSeed: ISectionSeed[] = [
 	{
-		sectionId: "employee-section-01",
+		sectionId: "technological-level",
 		sectionTitle: localized("Section 01: Technological Level", "Odjeljak 01: Tehnološka razina", "Razdelek 01: Tehnološka raven", "Sekcia 01: Technologická úroveň", "Sekcja 01: Poziom technologiczny", "Abschnitt 01: Technologisches Niveau"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -134,7 +134,7 @@ const employeeSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "employee-section-02",
+		sectionId: "individual-level",
 		sectionTitle: localized("Section 02: Individual Level", "Odjeljak 02: Individualna razina", "Razdelek 02: Individualna raven", "Sekcia 02: Individuálna úroveň", "Sekcja 02: Poziom indywidualny", "Abschnitt 02: Individuelle Ebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -227,7 +227,7 @@ const employeeSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "employee-section-03",
+		sectionId: "group-level",
 		sectionTitle: localized("Section 03: Group Level", "Odjeljak 03: Grupna razina", "Razdelek 03: Skupinska raven", "Sekcia 03: Skupinová úroveň", "Sekcja 03: Poziom grupowy", "Abschnitt 03: Gruppenebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -317,7 +317,7 @@ const employeeSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "employee-section-04",
+		sectionId: "leadership-level",
 		sectionTitle: localized("Section 04: Leadership Level", "Odjeljak 04: Razina vodstva", "Razdelek 04: Raven vodenja", "Sekcia 04: Úroveň vedenia", "Sekcja 04: Poziom przywództwa", "Abschnitt 04: Führungsebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -407,7 +407,7 @@ const employeeSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "employee-section-05",
+		sectionId: "organizational-level",
 		sectionTitle: localized("Section 05: Organizational Level", "Odjeljak 05: Organizacijska razina", "Razdelek 05: Organizacijska raven", "Sekcia 05: Organizačná úroveň", "Sekcja 05: Poziom organizacyjny", "Abschnitt 05: Organisationsebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -500,7 +500,7 @@ const employeeSectionsSeed: ISectionSeed[] = [
 
 const managerSectionsSeed: ISectionSeed[] = [
 	{
-		sectionId: "manager-section-01",
+		sectionId: "technological-level",
 		sectionTitle: localized("Section 01: Technological Level", "Odjeljak 01: Tehnološka razina", "Razdelek 01: Tehnološka raven", "Sekcia 01: Technologická úroveň", "Sekcja 01: Poziom technologiczny", "Abschnitt 01: Technologisches Niveau"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -594,7 +594,7 @@ const managerSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "manager-section-02",
+		sectionId: "individual-level",
 		sectionTitle: localized("Section 02: Individual Level", "Odjeljak 02: Individualna razina", "Razdelek 02: Individualna raven", "Sekcia 02: Individuálna úroveň", "Sekcja 02: Poziom indywidualny", "Abschnitt 02: Individuelle Ebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -686,7 +686,7 @@ const managerSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "manager-section-03",
+		sectionId: "group-level",
 		sectionTitle: localized("Section 03: Group Level", "Odjeljak 03: Grupna razina", "Razdelek 03: Skupinska raven", "Sekcia 03: Skupinová úroveň", "Sekcja 03: Poziom grupowy", "Abschnitt 03: Gruppenebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -776,7 +776,7 @@ const managerSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "manager-section-04",
+		sectionId: "leadership-level",
 		sectionTitle: localized("Section 04: Leadership Level", "Odjeljak 04: Razina vodstva", "Razdelek 04: Raven vodenja", "Sekcia 04: Úroveň vedenia", "Sekcja 04: Poziom przywództwa", "Abschnitt 04: Führungsebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -866,7 +866,7 @@ const managerSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "manager-section-05",
+		sectionId: "organizational-level",
 		sectionTitle: localized("Section 05: Organizational Level", "Odjeljak 05: Organizacijska razina", "Razdelek 05: Organizacijska raven", "Sekcia 05: Organizačná úroveň", "Sekcja 05: Poziom organizacyjny", "Abschnitt 05: Organisationsebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),
@@ -956,7 +956,7 @@ const managerSectionsSeed: ISectionSeed[] = [
 		],
 	},
 	{
-		sectionId: "manager-section-06",
+		sectionId: "overarching-level",
 		sectionTitle: localized("Section 06: Overarching Level", "Odjeljak 06: Sveobuhvatna razina", "Razdelek 06: Splošna raven", "Sekcia 06: Celková úroveň", "Sekcja 06: Poziom nadrzędny", "Abschnitt 06: Übergreifende Ebene"),
 		demandGroupTitle: localized("Tell us about your demands", "Recite nam nešto o svojim zahtjevima", "Povejte nam o svojih zahtevah", "Povedzte nám o svojich požiadavkách", "Opowiedz nam o swoich wymaganiach", "Erzählen Sie uns von Ihren Anforderungen"),
 		resourceGroupTitle: localized("Tell us about your resources", "Recite nam nešto o svojim resursima", "Povejte nam o svojih virih", "Povedzte nám o svojich zdrojoch", "Opowiedz nam o swoich zasobach", "Erzählen Sie uns von Ihren Ressourcen"),

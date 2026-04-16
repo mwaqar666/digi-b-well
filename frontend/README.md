@@ -36,6 +36,36 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Deployment
+
+### Production Build
+
+Create a production build with:
+
+```bash
+pnpm run build:prod
+```
+
+### GitHub Pages Deployment
+
+This project is already configured with `angular-cli-ghpages`.
+
+Use the default deploy command:
+
+```bash
+pnpm run deploy
+```
+
+If the site is hosted under this repository path, use:
+
+```bash
+pnpm run deploy:gh-pages
+```
+
+This publishes the built app to the `gh-pages` branch.
+
+If your repository path is different, change `--base-href` in `deploy:gh-pages` in `package.json`.
+
 ## Running unit tests
 
 To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
