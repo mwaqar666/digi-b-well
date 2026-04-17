@@ -1,6 +1,5 @@
 import { computed, Component, inject, Signal } from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
-import { RouterLink } from "@angular/router";
 
 import { AssessmentService } from "@/pages/assessment-tool/services/assessment.service";
 import { ScoringService } from "@/pages/assessment-tool/services/scoring.service";
@@ -39,11 +38,12 @@ interface ISectionLegendItem {
 	selector: "app-assessment-result",
 	templateUrl: "./assessment-result.html",
 	styleUrl: "./assessment-result.scss",
-	imports: [MatIconModule, RouterLink],
+	imports: [MatIconModule],
 })
 export class AssessmentResult {
 	private readonly assessmentService: AssessmentService = inject(AssessmentService);
 	private readonly scoringService: ScoringService = inject(ScoringService);
+
 	private readonly matrixCellDefinitions: Record<string, IMatrixCellDefinition> = {
 		"High|Low": { tone: "stress" },
 		"High|Proportional": { tone: "stress" },
@@ -59,6 +59,7 @@ export class AssessmentResult {
 
 	public readonly matrixRows: ReadonlyArray<"High" | "Proportional" | "Low"> = ["High", "Proportional", "Low"];
 	public readonly matrixColumns: ReadonlyArray<"Low" | "Proportional" | "High"> = ["Low", "Proportional", "High"];
+	public isDownloading = false;
 
 	public readonly sectionResults: Signal<ISectionResult[]> = computed(() => {
 		const sections: ISection[] = this.assessmentService.getCurrentSections();
@@ -122,9 +123,9 @@ export class AssessmentResult {
 	}
 
 	public getBandLabel(label: "Low" | "Proportional" | "High"): string {
-		if (label === "High") return "High (6.01 - 9.00)";
-		if (label === "Proportional") return "Proportional (3.01 - 6.00)";
-		return "Low (1.00 - 3.00)";
+		if (label === "High") return "High";
+		if (label === "Proportional") return "Proportional";
+		return "Low";
 	}
 
 	public getSectionColor(sectionId: string): string {
@@ -140,6 +141,39 @@ export class AssessmentResult {
 
 	public getSectionLegendItem(sectionId: string): ISectionLegendItem | undefined {
 		return this.sectionLegendItems().find((item) => item.sectionId === sectionId);
+	}
+
+	public downloadPdf(): void {
+		if (this.isDownloading) return;
+
+		this.isDownloading = true;
+
+		const clearDownloading = (): void => {
+			this.isDownloading = false;
+		};
+
+		const printMedia: MediaQueryList = window.matchMedia("print");
+		const onMediaChange = (event: MediaQueryListEvent): void => {
+			if (!event.matches) {
+				printMedia.removeEventListener("change", onMediaChange);
+				clearDownloading();
+			}
+		};
+
+		window.addEventListener(
+			"afterprint",
+			() => {
+				printMedia.removeEventListener("change", onMediaChange);
+				clearDownloading();
+			},
+			{ once: true },
+		);
+
+		printMedia.addEventListener("change", onMediaChange);
+
+		requestAnimationFrame(() => {
+			window.print();
+		});
 	}
 
 	private getBand(score: number): IScoreBand {

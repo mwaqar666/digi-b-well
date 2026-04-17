@@ -1,12 +1,13 @@
-<section class="assessment-result flex flex-col gap-10 p-8 text-[#153047] md:p-12">
-	<p class="font-heading text-2xl font-bold underline lg:text-4xl">Digital Well-being Assessment Results</p>
+<section class="assessment-result radial-glow flex flex-col gap-10 p-8 text-[#153047] md:p-12">
+	<p class="font-heading font-bold text-xl lg:text-3xl text-white w-fit">Digital Well-being Assessment Results</p>
 
 	<div class="flex flex-col gap-4">
-		<p class="font-body text-base lg:text-lg">Thank you for completing the Digi-B-Well assessment. The matrix below
+		<p class="font-body text-white lg:text-xl w-fit">Thank you for completing the Digi-B-Well
+			assessment. The matrix below
 			shows your digital demand and digital resource position for each section.</p>
 	</div>
 
-	<div class="flex w-full flex-col gap-8 lg:px-40 xl:px-60">
+	<div class="flex w-full flex-col gap-8 2xl:px-60">
 		<div class="rounded-xl border border-[#9cb4a6] bg-[#f7faf8] p-4 md:p-6">
 			<p class="mb-3 font-body text-lg font-bold md:text-xl">Demand-Resource 3x3 Grid</p>
 			<p class="mb-6 font-body text-sm md:text-base">Y-axis: Digital demands, X-axis: Digital resources</p>
@@ -21,19 +22,13 @@
 			</div>
 
 			<div
-				class="relative grid grid-cols-[5.5rem_1fr] grid-rows-[auto_auto_1fr_auto] gap-2 pl-5 md:grid-cols-[3.8rem_1fr_15.5rem] md:grid-rows-[auto_auto_1fr] md:gap-2 md:pl-8">
-				<div
-					class="absolute left-0 top-[67%] -translate-y-1/2 -rotate-90 whitespace-nowrap font-body font-semibold text-[0.8rem] text-[#8e3e24] md:top-[60%] md:text-base">
-					Digital Demands</div>
-				<div
-					class="col-start-2 row-start-1 justify-self-center font-body text-[0.8rem] font-semibold text-[#2f6f56] md:text-base">
-					Digital Resources</div>
+				class="relative grid grid-rows-[auto_auto_1fr_auto] gap-2 md:grid-cols-[3.8rem_1fr_15.5rem] md:grid-rows-[auto_auto_1fr] md:gap-2">
 
 				<div class="col-start-2 row-start-2 grid grid-cols-3 gap-2">
 					@for (colLabel of matrixColumns; track colLabel) {
 					<div
 						class="flex min-h-[3.2rem] items-center justify-center rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] font-semibold leading-[1.05] md:min-h-[3.8rem] md:text-[1rem]">
-						{{ getBandLabel(colLabel) }}</div>
+						{{ colLabel }}</div>
 					}
 				</div>
 
@@ -43,7 +38,7 @@
 						class="flex min-h-[3.2rem] items-center justify-center overflow-hidden rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] font-semibold leading-[1.05] md:min-h-[3.8rem] md:text-[1rem]">
 						<span
 							class="inline-block origin-center whitespace-nowrap -rotate-90 text-[0.75rem] leading-[1.05] md:text-[1rem]">{{
-							getBandLabel(rowLabel) }}</span>
+							rowLabel }}</span>
 					</div>
 					}
 				</div>
@@ -72,7 +67,8 @@
 				</div>
 
 				<div
-					class="col-span-full row-start-4 rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4">
+					class="flex flex-col items-center justify-center col-span-full row-start-4 rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4">
+					<!-- class="col-span-full row-start-4 rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4"> -->
 					<p class="m-0 font-body text-[1.05rem] font-semibold leading-[1.1]">Section Index</p>
 					<div class="mt-[0.55rem] grid gap-[0.35rem]">
 						@for (item of sectionLegendItems(); track item.sectionId) {
@@ -88,7 +84,7 @@
 			</div>
 		</div>
 
-		<div class="rounded-xl border border-[#9cb4a6] bg-[#f7faf8] p-4 md:p-6">
+		<div id="figure2" class="rounded-xl border border-[#9cb4a6] bg-[#f7faf8] p-4 md:p-6">
 			<p class="mb-3 font-body text-lg font-bold md:text-xl">Section Scores Figure</p>
 			<p class="mb-6 font-body text-sm md:text-base">Each section uses one color. The left side shows demand, and
 				the right side shows resources.</p>
@@ -138,10 +134,10 @@
 		</div>
 	</div>
 
-	<button
-		class="ml-auto inline-flex w-fit cursor-pointer items-center rounded-lg border-2 border-[#153047] bg-[#D9E3DC] px-6 py-2 font-body font-bold text-[#153047]"
-		routerLink="/assessment-tool/recommendation">
-		<span class="underline">Next</span>
-		<mat-icon fontIcon="chevron_right" />
+	<button type="button"
+		class="ml-auto inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border-2 border-[#153047] bg-[#D9E3DC] px-6 py-2 font-body font-bold text-[#153047] disabled:cursor-wait disabled:opacity-70"
+		(click)="downloadPdf()" data-pdf-hide>
+		<span class="underline">{{ isDownloading ? 'Preparing PDF...' : 'Download PDF' }}</span>
+		<mat-icon [fontIcon]="isDownloading ? 'hourglass_top' : 'download_2'" />
 	</button>
 </section>

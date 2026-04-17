@@ -22,16 +22,16 @@ export class ToolIntro {
 	public readonly selectedLanguage = signal(this.assessmentService.getLanguage());
 
 	public readonly languageOptions = [
-		{ value: AssessmentLanguage.English, label: "English" },
-		{ value: AssessmentLanguage.Croatian, label: "Croatian" },
-		{ value: AssessmentLanguage.Slovenian, label: "Slovenian" },
-		{ value: AssessmentLanguage.Slovakian, label: "Slovakian" },
-		{ value: AssessmentLanguage.Polish, label: "Polish" },
-		{ value: AssessmentLanguage.German, label: "German" },
+		{ value: AssessmentLanguage.English, label: "English (en)" },
+		{ value: AssessmentLanguage.Croatian, label: "Hrvatski (hr)" },
+		{ value: AssessmentLanguage.Slovenian, label: "Slovenščina (sl)" },
+		{ value: AssessmentLanguage.Slovakian, label: "Slovenčina (sk)" },
+		{ value: AssessmentLanguage.Polish, label: "Polski (pl)" },
+		{ value: AssessmentLanguage.German, label: "Deutsch (de)" },
 	] as const;
 
-	public startAssessment(participantName: string): void {
-		this.assessmentService.setParticipantName(participantName.trim());
+	public startAssessment(): void {
+		this.assessmentService.setParticipantName("");
 		this.assessmentService.setLanguage(this.selectedLanguage());
 		void this.router.navigate(["/assessment-tool/section"]);
 	}

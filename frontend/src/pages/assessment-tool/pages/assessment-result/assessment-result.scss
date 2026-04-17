@@ -6,6 +6,10 @@
 	--axis-box-size: 3.8rem;
 	--axis-label-font-size: 1rem;
 
+	&.radial-glow {
+		background: radial-gradient(circle at center, #95bcd5 0%, #20b5a4 50%, #146fa7 100%);
+	}
+
 	.results-content {
 		width: 100%;
 	}
@@ -366,6 +370,26 @@
 
 		.bar-section-name {
 			font-size: 0.7rem;
+		}
+	}
+
+	@media print {
+		@page {
+			size: A4 portrait;
+			margin: 10mm;
+		}
+
+		* {
+			-webkit-print-color-adjust: exact;
+			print-color-adjust: exact;
+		}
+
+		[data-pdf-hide] {
+			display: none !important;
+		}
+
+		&.radial-glow {
+			background: radial-gradient(circle at center, #95bcd5 0%, #20b5a4 50%, #146fa7 100%) !important;
 		}
 	}
 }
