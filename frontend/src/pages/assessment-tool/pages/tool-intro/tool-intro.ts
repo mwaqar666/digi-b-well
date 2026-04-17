@@ -25,7 +25,7 @@ export class ToolIntro {
 		{ value: AssessmentLanguage.English, label: "English (en)" },
 		{ value: AssessmentLanguage.Croatian, label: "Hrvatski (hr)" },
 		{ value: AssessmentLanguage.Slovenian, label: "Slovenščina (sl)" },
-		{ value: AssessmentLanguage.Slovakian, label: "Slovenčina (sk)" },
+		{ value: AssessmentLanguage.Slovakian, label: "Slovenský (sk)" },
 		{ value: AssessmentLanguage.Polish, label: "Polski (pl)" },
 		{ value: AssessmentLanguage.German, label: "Deutsch (de)" },
 	] as const;
