@@ -150,7 +150,7 @@ export class AssessmentSection {
 		const sectionIndex = assessmentSections.findIndex((section) => section.sectionId === this.sectionId());
 		const newSection = assessmentSections[sectionIndex + delta];
 
-		newSection ? this.router.navigate(["/assessment-tool/section", newSection.sectionId]) : this.router.navigate(["/assessment-tool/result"]);
+		this.router.navigate(newSection ? ["/assessment-tool/section", newSection.sectionId] : ["/assessment-tool/result"]);
 	}
 
 	private animateQuestion(direction: "forward" | "backward"): Observable<void> {

@@ -111,7 +111,9 @@ export class AssessmentResult {
 
 	public getCellToneClass(rowLabel: "High" | "Proportional" | "Low", colLabel: "Low" | "Proportional" | "High"): string {
 		const definition = this.getCellDefinition(rowLabel, colLabel);
-		return `tone-${definition.tone}`;
+		if (definition.tone === "stress") return "bg-[#efb186]";
+		if (definition.tone === "readiness") return "bg-[#ecef9c]";
+		return "bg-[#b8dc85]";
 	}
 
 	public getScoreWidth(score: number): string {

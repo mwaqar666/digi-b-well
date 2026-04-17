@@ -1,46 +1,59 @@
 <section class="flex flex-col p-8 md:p-12 h-screen radial-glow assessment-section relative">
 	<div class="flex flex-col gap-6 shrink-0 relative z-10">
 		@if (sectionTitle()) {
-			<div [animationSequence]="[revealTitle, slideScaleTitle]" #sectionTitleAnimation="sequence" class="flex justify-center shrink-0">
-				<div slideAnimation slideDirection="slideVertical" slideDistance="calc(50vh - 100%)" #slideTitle="slide">
-					<div scaleAnimation [scaleFrom]="3" [scaleTo]="1.5" #scaleTitle="scale" [animationGroup]="[slideTitle, scaleTitle]" #slideScaleTitle="group">
-						<p revealAnimation #revealTitle="reveal" class="font-heading font-bold text-xl lg:text-3xl text-white w-fit">{{ sectionTitle() }}</p>
-					</div>
+		<div [animationSequence]="[revealTitle, slideScaleTitle]" #sectionTitleAnimation="sequence"
+			class="flex justify-center shrink-0">
+			<div slideAnimation slideDirection="slideVertical" slideDistance="calc(50vh - 100%)" #slideTitle="slide">
+				<div scaleAnimation [scaleFrom]="3" [scaleTo]="1.5" #scaleTitle="scale"
+					[animationGroup]="[slideTitle, scaleTitle]" #slideScaleTitle="group">
+					<p revealAnimation #revealTitle="reveal"
+						class="font-heading font-bold text-xl lg:text-3xl text-white w-fit">{{ sectionTitle() }}</p>
 				</div>
 			</div>
+		</div>
 		}
 
 		@let activeQuestionGroup = questionGroups().at(questionGroupIndex());
 
 		@if (activeQuestionGroup) {
-			<div [animationSequence]="[revealGroupTitle, slideGroupTitle]" #questionGroupTitleAnimation="sequence" class="flex justify-center shrink-0">
-				<div slideAnimation slideDirection="slideVertical" slideDistance="calc(50vh - 300%)" #slideGroupTitle="slide" class="w-full">
-					<p revealAnimation #revealGroupTitle="reveal" class="font-heading text-white font-bold lg:text-2xl w-fit mx-auto">{{ activeQuestionGroup.questionGroupTitle }}</p>
-				</div>
+		<div [animationSequence]="[revealGroupTitle, slideGroupTitle]" #questionGroupTitleAnimation="sequence"
+			class="flex justify-center shrink-0">
+			<div slideAnimation slideDirection="slideVertical" slideDistance="calc(50vh - 300%)"
+				#slideGroupTitle="slide" class="w-full">
+				<p revealAnimation #revealGroupTitle="reveal"
+					class="font-heading text-white font-bold lg:text-2xl w-fit mx-auto">{{
+					activeQuestionGroup.questionGroupTitle }}</p>
 			</div>
+		</div>
 		}
 	</div>
 
 	@if (activeQuestionGroup) {
-		@let activeQuestion = activeQuestionGroup.questionGroupQuestions.at(questionIndex());
+	@let activeQuestion = activeQuestionGroup.questionGroupQuestions.at(questionIndex());
 
-		@if (activeQuestion) {
-			<div class="flex-1 flex flex-col justify-center items-center w-full min-h-0">
-				<div revealAnimation revealDirection="right" #questionAnimation="reveal" class="w-full lg:w-5/6 xl:w-3/4 flex items-center justify-between gap-4 md:gap-8">
-					<button (click)="navigateToQuestion(-1)" [disabled]="isFirstQuestion()" class="flex justify-center items-center rounded-full border-2 border-[#FFFFFF] h-12 w-12 lg:h-16 lg:w-16 hover:bg-white text-white cursor-pointer hover:text-[#20B5A4] transition-colors duration-200 shrink-0 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed">
-						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_left"></mat-icon>
-					</button>
+	@if (activeQuestion) {
+	<div class="flex-1 flex flex-col justify-center items-center w-full min-h-0">
+		<div revealAnimation revealDirection="right" #questionAnimation="reveal"
+			class="w-full 3xl:w-3/4 flex items-center justify-between gap-4 md:gap-8">
+			<button (click)="navigateToQuestion(-1)" [disabled]="isFirstQuestion()"
+				class="flex justify-center items-center rounded-full border-2 border-[#FFFFFF] h-12 w-12 lg:h-16 lg:w-16 hover:bg-white text-white cursor-pointer hover:text-[#20B5A4] transition-colors duration-200 shrink-0 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed">
+				<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_left"></mat-icon>
+			</button>
 
-					<div class="flex-1 w-full min-w-0">
-						<app-question-box [question]="activeQuestion" [questionIndex]="questionNumber()" [questionCount]="activeQuestionGroup.questionGroupQuestions.length" [selectedAnswer]="questionAnswers()[activeQuestion.questionId]" (onAnswerSelected)="onAnswerSelected($event)" />
-					</div>
-
-					<button (click)="navigateToQuestion(1)" [disabled]="isLastQuestion()" class="flex justify-center items-center rounded-full border-2 border-[#FFFFFF] h-12 w-12 lg:h-16 lg:w-16 hover:bg-white text-white cursor-pointer hover:text-[#20B5A4] transition-colors duration-200 shrink-0 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed">
-						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_right"></mat-icon>
-					</button>
-				</div>
+			<div class="fle	x-1 w-full min-w-0">
+				<app-question-box [question]="activeQuestion" [questionIndex]="questionNumber()"
+					[questionCount]="activeQuestionGroup.questionGroupQuestions.length"
+					[selectedAnswer]="questionAnswers()[activeQuestion.questionId]"
+					(onAnswerSelected)="onAnswerSelected($event)" />
 			</div>
-		}
+
+			<button (click)="navigateToQuestion(1)" [disabled]="isLastQuestion()"
+				class="flex justify-center items-center rounded-full border-2 border-[#FFFFFF] h-12 w-12 lg:h-16 lg:w-16 hover:bg-white text-white cursor-pointer hover:text-[#20B5A4] transition-colors duration-200 shrink-0 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed">
+				<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_right"></mat-icon>
+			</button>
+		</div>
+	</div>
+	}
 	}
 
 	<!-- Progress Bar -->
