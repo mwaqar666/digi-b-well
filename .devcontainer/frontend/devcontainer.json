@@ -1,13 +1,17 @@
 {
-  "name": "Digi-B Frontend (Angular)",
+  "name": "Digi-B-Well Frontend",
   "dockerComposeFile": ["../../docker-compose.yml"],
   "service": "frontend",
   "workspaceFolder": "/app",
+  "forwardPorts": [4200],
   "shutdownAction": "stopCompose",
+  "overrideCommand": true,
   "customizations": {
     "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
       "extensions": ["angular.ng-template", "dbaeumer.vscode-eslint"]
     }
-  },
-  "postStartCommand": "pnpm install"
+  }
 }

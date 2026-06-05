@@ -7,14 +7,9 @@
 
 		<div class="flex flex-col xl:flex-row">
 			@for (answerOption of answerOptions; track answerOptionIndex; let answerOptionIndex = $index) {
-			<div (click)="onAnswerSelected.emit(answerOption)"
-				class="flex justify-center items-center border-[#FFFFFF] border-2 p-2 lg:p-4 w-full cursor-pointer hover:bg-white hover:text-[#20B5A4] transition-colors duration-200"
-				[class.text-white]="selectedAnswer() !== answerOption" [class.border-t-0]="answerOptionIndex > 0"
-				[class.xl:border-t-2]="answerOptionIndex > 0" [class.xl:border-l-0]="answerOptionIndex > 0"
-				[class.bg-white]="selectedAnswer() === answerOption"
-				[class.text-[#20B5A4]]="selectedAnswer() === answerOption">
+			<button (click)="answerSelected.emit(answerOption)" class="flex justify-center items-center border-[#FFFFFF] border-2 p-2 lg:p-4 w-full cursor-pointer hover:bg-white hover:text-[#20B5A4] transition-colors duration-200" [class.text-white]="selectedAnswer() !== answerOption" [class.border-t-0]="answerOptionIndex > 0" [class.xl:border-t-2]="answerOptionIndex > 0" [class.xl:border-l-0]="answerOptionIndex > 0" [class.bg-white]="selectedAnswer() === answerOption" [class.text-[#20B5A4]]="selectedAnswer() === answerOption">
 				<p class="font-body xl:text-xl transition-colors duration-200">{{ answerOption | answerOption }}</p>
-			</div>
+			</button>
 			}
 		</div>
 	</div>

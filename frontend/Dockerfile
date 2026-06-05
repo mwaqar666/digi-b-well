@@ -13,6 +13,6 @@ RUN corepack enable pnpm
 COPY . ./
 
 # Install dependencies
-RUN pnpm install
+RUN pnpm_config_strict_dep_builds=false pnpm install
 
 CMD pnpm run start:docker
