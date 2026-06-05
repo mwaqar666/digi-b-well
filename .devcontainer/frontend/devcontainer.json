@@ -1,0 +1,13 @@
+{
+  "name": "Digi-B Frontend (Angular)",
+  "dockerComposeFile": ["../../docker-compose.yml"],
+  "service": "frontend",
+  "workspaceFolder": "/app",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": ["angular.ng-template", "dbaeumer.vscode-eslint"]
+    }
+  },
+  "postStartCommand": "pnpm install"
+}

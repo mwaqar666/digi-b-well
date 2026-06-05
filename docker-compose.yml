@@ -8,7 +8,7 @@ services:
       MYSQL_USER: ${DB_USER}
       MYSQL_PASSWORD: ${DB_PASSWORD}
     healthcheck:
-      test: [ "CMD", "mysqladmin", "ping", "-u", "root", "-p${DB_ROOT_PASSWORD}" ]
+      test: ["CMD", "mysqladmin", "ping", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -31,7 +31,7 @@ services:
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
       WORDPRESS_DB_NAME: ${DB_NAME}
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:80" ]
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
       interval: 5s
       timeout: 5s
       retries: 15
@@ -63,16 +63,8 @@ services:
       context: ./frontend
     ports:
       - "${FRONTEND_PORT}:4200"
-    healthcheck:
-      test: [ "CMD", "wget", "-q", "--spider", "http://localhost:4200" ]
-      interval: 10s
-      timeout: 5s
-      retries: 15
-      start_period: 90s
     volumes:
       - ./frontend:/app
-    environment:
-      - CHOKIDAR_USEPOLLING=true
 
 volumes:
   db-data:
