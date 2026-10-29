@@ -1,7 +1,11 @@
 services:
   db:
     image: mariadb:10.6
-    restart: always
+    restart: no
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       MYSQL_DATABASE: ${DB_NAME}
@@ -12,19 +16,19 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
-    ports:
-      - "3306:3306"
-    volumes:
-      - db-data:/var/lib/mysql
 
   wordpress:
+    image: wordpress:latest
+    user: "33:33"
     depends_on:
       db:
         condition: service_healthy
-    image: wordpress:latest
-    restart: always
+    restart: no
     ports:
-      - "${WP_PORT}:80"
+      - "${WORDPRESS_PORT}:80"
+    volumes:
+      - wp-data:/var/www/html
+      - ./admin:/var/www/html/wp-content/plugins/digi-b-core
     environment: &wp-env
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: ${DB_USER}
@@ -35,9 +39,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 15
-    volumes:
-      - wp-data:/var/www/html
-      - ./admin:/var/www/html/wp-content/plugins/digi-b-core
 
   wp-cli:
     image: wordpress:cli
@@ -47,16 +48,19 @@ services:
         condition: service_healthy
       wordpress:
         condition: service_healthy
+    restart: no
     volumes:
       - wp-data:/var/www/html
       - ./admin:/var/www/html/wp-content/plugins/digi-b-core
     environment:
       <<: *wp-env
-      WP_PORT: ${WP_PORT}
-      WP_ADMIN_USER: ${WP_ADMIN_USER}
-      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
-      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
-    entrypoint: sh /var/www/html/wp-content/plugins/digi-b-core/scripts/setup-wp.sh
+      WORDPRESS_PORT: ${WORDPRESS_PORT}
+      WORDPRESS_ADMIN_USER: ${WORDPRESS_ADMIN_USER}
+      WORDPRESS_ADMIN_PASSWORD: ${WORDPRESS_ADMIN_PASSWORD}
+      WORDPRESS_ADMIN_EMAIL: ${WORDPRESS_ADMIN_EMAIL}
+    # Run install:  podman compose run --rm wp-cli install
+    # Run raw wp:  podman compose run --rm wp-cli <wp command>
+    entrypoint: sh /var/www/html/wp-content/plugins/digi-b-core/scripts/entrypoint.sh
 
   frontend:
     build:
