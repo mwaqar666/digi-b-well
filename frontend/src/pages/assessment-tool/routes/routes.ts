@@ -1,5 +1,4 @@
 import { ToolIntro } from "@/pages/assessment-tool/pages";
-
 import { noSectionRedirect, resetAssessmentResolver, sectionResolver } from "./resolvers";
 
 import type { Routes } from "@angular/router";

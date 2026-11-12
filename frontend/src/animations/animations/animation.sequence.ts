@@ -1,32 +1,35 @@
-import { Directive, input, InputSignal, output, OutputEmitterRef } from "@angular/core";
+import { Directive, input, output } from "@angular/core";
 import { outputToObservable } from "@angular/core/rxjs-interop";
-import { Observable, take } from "rxjs";
+import { take } from "rxjs";
+
+import type { InputSignal, OutputEmitterRef } from "@angular/core";
+import type { Observable } from "rxjs";
 
 import type { IAnimation } from "@/animations/types";
 
 @Directive({
-	selector: "[animationSequence]",
+	selector: "[appAnimationSequence]",
 	exportAs: "sequence",
 })
 export class AnimationSequence implements IAnimation {
-	public readonly animationSequence: InputSignal<IAnimation[]> = input.required();
+	public readonly appAnimationSequence: InputSignal<IAnimation[]> = input.required();
 
-	public readonly onAnimationStart: OutputEmitterRef<void> = output<void>();
-	public readonly onAnimationFinish: OutputEmitterRef<void> = output<void>();
+	public readonly animationStart: OutputEmitterRef<void> = output<void>();
+	public readonly animationFinish: OutputEmitterRef<void> = output<void>();
 
 	public animateForward(): void {
-		this.onAnimationStart.emit();
+		this.animationStart.emit();
 
 		this.playForwardAnimation();
 	}
 
 	public animateBackward(): void {
-		this.onAnimationStart.emit();
+		this.animationStart.emit();
 
 		this.playBackwardAnimation();
 	}
 
-	private playForwardAnimation(index: number = 0): void {
+	private playForwardAnimation(index = 0): void {
 		const animations = this.getAnimations();
 
 		const animationFinished = this.handleAnimationFinish(index, animations);
@@ -39,7 +42,7 @@ export class AnimationSequence implements IAnimation {
 		currentAnimation.animateForward();
 	}
 
-	private playBackwardAnimation(index: number = 0): void {
+	private playBackwardAnimation(index = 0): void {
 		const animations = this.getAnimations(true);
 
 		const animationFinished = this.handleAnimationFinish(index, animations);
@@ -52,15 +55,15 @@ export class AnimationSequence implements IAnimation {
 		currentAnimation.animateBackward();
 	}
 
-	private getAnimations(reverse: boolean = false): IAnimation[] {
-		const animations = this.animationSequence();
+	private getAnimations(reverse = false): IAnimation[] {
+		const animations = this.appAnimationSequence();
 
 		return reverse ? [...animations].reverse() : animations;
 	}
 
 	private handleAnimationFinish(index: number, animations: IAnimation[]): boolean {
 		if (index < 0 || index >= animations.length) {
-			this.onAnimationFinish.emit();
+			this.animationFinish.emit();
 			return true;
 		}
 
@@ -76,6 +79,6 @@ export class AnimationSequence implements IAnimation {
 	}
 
 	private afterAnimationFinish(currentAnimation: IAnimation): Observable<void> {
-		return outputToObservable(currentAnimation.onAnimationFinish).pipe(take(1));
+		return outputToObservable(currentAnimation.animationFinish).pipe(take(1));
 	}
 }

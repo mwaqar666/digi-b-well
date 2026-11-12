@@ -1,6 +1,6 @@
 import { AssessmentLanguage, ParticipantType, QuestionType } from "@/pages/assessment-tool/store/assessment.enum";
 
-import type { IQuestion, IQuestionGroup, ISection, ILocalizedQuestion, ILocalizedQuestionGroup, ILocalizedSection, TLanguageCode, TParticipantType, TQuestionGroupId, TQuestionId } from "@/pages/assessment-tool/store/assessment.type";
+import type { ILocalizedQuestion, ILocalizedQuestionGroup, ILocalizedSection, IQuestion, IQuestionGroup, ISection, TLanguageCode, TParticipantType, TQuestionGroupId, TQuestionId } from "@/pages/assessment-tool/store/assessment.type";
 
 const supportedLanguages: TLanguageCode[] = [AssessmentLanguage.English, AssessmentLanguage.Croatian, AssessmentLanguage.Slovenian, AssessmentLanguage.Slovakian, AssessmentLanguage.Polish, AssessmentLanguage.German];
 
@@ -36,7 +36,7 @@ const createLocalizedQuestionGroup = (sectionId: string, groupTitle: TLocalizedI
 	questionGroupQuestions: questions.map((questionTitle: TLocalizedInput, index: number) => createLocalizedQuestion(sectionId, groupType, questionTitle, index + 1)),
 });
 
-const createLocalizedSection = (sectionId: string, sectionTitle: TLocalizedInput, questionGroups: Array<{ groupTitle: TLocalizedInput; groupType: QuestionType; questions: TLocalizedInput[] }>): ILocalizedSection => ({
+const createLocalizedSection = (sectionId: string, sectionTitle: TLocalizedInput, questionGroups: { groupTitle: TLocalizedInput; groupType: QuestionType; questions: TLocalizedInput[] }[]): ILocalizedSection => ({
 	sectionId,
 	sectionTitle,
 	sectionQuestionGroups: questionGroups.map(({ groupTitle, groupType, questions }) => createLocalizedQuestionGroup(sectionId, groupTitle, groupType, questions)),

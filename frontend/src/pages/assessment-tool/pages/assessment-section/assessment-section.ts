@@ -1,15 +1,18 @@
-import { Component, computed, effect, inject, input, Signal, signal, viewChild, WritableSignal } from "@angular/core";
+import { Component, computed, effect, inject, input, signal, viewChild } from "@angular/core";
 import { outputToObservable } from "@angular/core/rxjs-interop";
 import { MatIconModule } from "@angular/material/icon";
 import { Router } from "@angular/router";
-import { concat, defer, EMPTY, exhaustMap, filter, map, Observable, Subject, switchMap, take, tap } from "rxjs";
+import { concat, defer, EMPTY, exhaustMap, filter, map, Subject, switchMap, take, tap } from "rxjs";
 
-import { AnimationGroup, AnimationSequence, RevealAnimation, ScaleAnimation, SlideAnimation } from "@/animations/animations";
+import { AnimationGroup, AnimationSequence, RevealAnimation, RevealDirection, ScaleAnimation, SlideAnimation, SlideDirection } from "@/animations/animations";
 import { QuestionBoxComponent } from "@/pages/assessment-tool/components";
 import { AssessmentService } from "@/pages/assessment-tool/services";
-import { AnswerOption } from "@/pages/assessment-tool/store";
+
+import type { Signal, WritableSignal } from "@angular/core";
+import type { Observable } from "rxjs";
 
 import type { IAnimation } from "@/animations/types";
+import type { AnswerOption } from "@/pages/assessment-tool/store";
 import type { IQuestionGroup, ISection } from "@/pages/assessment-tool/store";
 import type { Nullable, Optional } from "@/types";
 
@@ -22,6 +25,9 @@ import type { Nullable, Optional } from "@/types";
 export class AssessmentSection {
 	private readonly router: Router = inject(Router);
 	private readonly assessmentService: AssessmentService = inject(AssessmentService);
+
+	public readonly slideDirection = SlideDirection;
+	public readonly revealDirection = RevealDirection;
 
 	public readonly section = input<Nullable<ISection>>(null);
 
@@ -41,7 +47,7 @@ export class AssessmentSection {
 	private readonly questionGroupTitleAnimation: Signal<Optional<IAnimation>> = viewChild<IAnimation>("questionGroupTitleAnimation");
 	private readonly questionAnimation: Signal<Optional<IAnimation>> = viewChild<IAnimation>("questionAnimation");
 
-	private readonly navigationQueue: Subject<1 | -1> = new Subject();
+	private readonly navigationQueue = new Subject<1 | -1>();
 
 	public constructor() {
 		this.handleSectionChange();
@@ -168,7 +174,7 @@ export class AssessmentSection {
 	private animate(animation: Optional<IAnimation>, direction: "forward" | "backward"): Observable<void> {
 		if (!animation) return EMPTY;
 
-		const onFinish = outputToObservable(animation.onAnimationFinish).pipe(take(1));
+		const onFinish = outputToObservable(animation.animationFinish).pipe(take(1));
 		direction === "forward" ? animation.animateForward() : animation.animateBackward();
 		return onFinish;
 	}

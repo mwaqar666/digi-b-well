@@ -2,9 +2,7 @@
 	<p class="font-heading font-bold text-xl lg:text-3xl text-white w-fit">Digital Well-being Assessment Results</p>
 
 	<div class="flex flex-col gap-4">
-		<p class="font-body text-white lg:text-xl w-fit">Thank you for completing the Digi-B-Well
-			assessment. The matrix below
-			shows your digital demand and digital resource position for each section.</p>
+		<p class="font-body text-white lg:text-xl w-fit">Thank you for completing the Digi-B-Well assessment. The matrix below shows your digital demand and digital resource position for each section.</p>
 	</div>
 
 	<div class="flex w-full flex-col gap-8 2xl:px-60">
@@ -13,71 +11,54 @@
 			<p class="mb-6 font-body text-sm md:text-base">Y-axis: Digital demands, X-axis: Digital resources</p>
 
 			<div class="mb-5 overflow-hidden rounded-lg border border-[#1d2f36] divide-y divide-[#1d2f36] bg-white">
-				<div class="bg-[#efb186] px-[0.7rem] py-[0.45rem] font-body text-[0.92rem] font-semibold italic">High
-					Digital Demands, Low Digital Resources Situation</div>
-				<div class="bg-[#b8dc85] px-[0.7rem] py-[0.45rem] font-body text-[0.92rem] font-semibold italic">
-					Proportional Digital Demands and Resources Situation</div>
-				<div class="bg-[#ecef9c] px-[0.7rem] py-[0.45rem] font-body text-[0.92rem] font-semibold italic">High
-					Digital Resources, Low Digital Demands Situation</div>
+				<div class="bg-[#efb186] px-[0.7rem] py-[0.45rem] font-body text-[0.92rem] font-semibold italic">High Digital Demands, Low Digital Resources Situation</div>
+				<div class="bg-[#b8dc85] px-[0.7rem] py-[0.45rem] font-body text-[0.92rem] font-semibold italic">Proportional Digital Demands and Resources Situation</div>
+				<div class="bg-[#ecef9c] px-[0.7rem] py-[0.45rem] font-body text-[0.92rem] font-semibold italic">High Digital Resources, Low Digital Demands Situation</div>
 			</div>
 
-			<div
-				class="relative grid grid-rows-[auto_auto_1fr_auto] gap-2 md:grid-cols-[3.8rem_1fr_15.5rem] md:grid-rows-[auto_auto_1fr] md:gap-2">
-
+			<div class="relative grid grid-rows-[auto_auto_1fr_auto] gap-2 md:grid-cols-[3.8rem_1fr_15.5rem] md:grid-rows-[auto_auto_1fr] md:gap-2">
 				<div class="col-start-2 row-start-2 grid grid-cols-3 gap-2">
 					@for (colLabel of matrixColumns; track colLabel) {
-					<div
-						class="flex min-h-[3.2rem] items-center justify-center rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] font-semibold leading-[1.05] md:min-h-[3.8rem] md:text-[1rem]">
-						{{ colLabel }}</div>
+						<div class="flex min-h-[3.2rem] items-center justify-center rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] font-semibold leading-[1.05] md:min-h-[3.8rem] md:text-[1rem]">
+							{{ colLabel }}
+						</div>
 					}
 				</div>
 
 				<div class="col-start-1 row-start-3 grid grid-rows-3 gap-2">
 					@for (rowLabel of matrixRows; track rowLabel) {
-					<div
-						class="flex min-h-[3.2rem] items-center justify-center overflow-hidden rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] font-semibold leading-[1.05] md:min-h-[3.8rem] md:text-[1rem]">
-						<span
-							class="inline-block origin-center whitespace-nowrap -rotate-90 text-[0.75rem] leading-[1.05] md:text-[1rem]">{{
-							rowLabel }}</span>
-					</div>
+						<div class="flex min-h-[3.2rem] items-center justify-center overflow-hidden rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] font-semibold leading-[1.05] md:min-h-[3.8rem] md:text-[1rem]">
+							<span class="inline-block origin-center whitespace-nowrap -rotate-90 text-[0.75rem] leading-[1.05] md:text-[1rem]">{{ rowLabel }}</span>
+						</div>
 					}
 				</div>
 
 				<div class="col-start-2 row-start-3 grid min-h-[15rem] grid-cols-3 grid-rows-3 gap-2 md:min-h-[20rem]">
 					@for (rowLabel of matrixRows; track rowLabel) {
-					@for (colLabel of matrixColumns; track colLabel) {
-					<div
-						[class]="'flex aspect-square w-full flex-col justify-center rounded-xl border border-[#9cb4a6] p-2 ' + getCellToneClass(rowLabel, colLabel)">
-						<div class="flex w-full flex-col items-center justify-center gap-[0.35rem]">
-							@for (section of getCellSections(rowLabel, colLabel); track section.sectionId) {
-							<div class="inline-flex items-center gap-[0.35rem]"
-								[attr.title]="getSectionTooltip(section)">
-								<span class="font-body text-[0.64rem] font-semibold leading-none md:text-[0.72rem]">{{
-									section.demandScore.toFixed(2) }} / {{ section.resourceScore.toFixed(2) }}</span>
-								<span
-									class="inline-block h-[0.95rem] w-[0.95rem] rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]"
-									[style.background]="getSectionColor(section.sectionId)"
-									[attr.aria-label]="getSectionTooltip(section)"></span>
+						@for (colLabel of matrixColumns; track colLabel) {
+							<div [class]="'flex aspect-square w-full flex-col justify-center rounded-xl border border-[#9cb4a6] p-2 ' + getCellToneClass(rowLabel, colLabel)">
+								<div class="flex w-full flex-col items-center justify-center gap-[0.35rem]">
+									@for (section of getCellSections(rowLabel, colLabel); track section.sectionId) {
+										<div class="inline-flex items-center gap-[0.35rem]" [attr.title]="getSectionTooltip(section)">
+											<span class="font-body text-[0.64rem] font-semibold leading-none md:text-[0.72rem]">{{ section.demandScore.toFixed(2) }} / {{ section.resourceScore.toFixed(2) }}</span>
+											<span class="inline-block h-[0.95rem] w-[0.95rem] rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]" [style.background]="getSectionColor(section.sectionId)" [attr.aria-label]="getSectionTooltip(section)"></span>
+										</div>
+									}
+								</div>
 							</div>
-							}
-						</div>
-					</div>
-					}
+						}
 					}
 				</div>
 
-				<div
-					class="flex flex-col items-center justify-center col-span-full row-start-4 rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4">
+				<div class="flex flex-col items-center justify-center col-span-full row-start-4 rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4">
 					<!-- class="col-span-full row-start-4 rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4"> -->
 					<p class="m-0 font-body text-[1.05rem] font-semibold leading-[1.1]">Section Index</p>
 					<div class="mt-[0.55rem] grid gap-[0.35rem]">
 						@for (item of sectionLegendItems(); track item.sectionId) {
-						<div class="flex items-start gap-2" [attr.title]="item.sectionTitle">
-							<span
-								class="mt-[0.2rem] inline-block h-[0.82rem] w-[0.82rem] shrink-0 rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]"
-								[style.background]="item.color"></span>
-							<span class="font-body text-[0.78rem] leading-[1.25]">{{ item.sectionShortTitle }}</span>
-						</div>
+							<div class="flex items-start gap-2" [attr.title]="item.sectionTitle">
+								<span class="mt-[0.2rem] inline-block h-[0.82rem] w-[0.82rem] shrink-0 rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]" [style.background]="item.color"></span>
+								<span class="font-body text-[0.78rem] leading-[1.25]">{{ item.sectionShortTitle }}</span>
+							</div>
 						}
 					</div>
 				</div>
@@ -86,8 +67,7 @@
 
 		<div id="figure2" class="rounded-xl border border-[#9cb4a6] bg-[#f7faf8] p-4 md:p-6">
 			<p class="mb-3 font-body text-lg font-bold md:text-xl">Section Scores Figure</p>
-			<p class="mb-6 font-body text-sm md:text-base">Each section uses one color. The left side shows demand, and
-				the right side shows resources.</p>
+			<p class="mb-6 font-body text-sm md:text-base">Each section uses one color. The left side shows demand, and the right side shows resources.</p>
 
 			<div class="mb-4 grid grid-cols-2 text-center font-body font-semibold text-[#2f6f56]">
 				<span>Digital Demands</span>
@@ -96,48 +76,34 @@
 
 			<div class="grid gap-[0.8rem]">
 				@for (section of sectionResults(); track section.sectionId) {
-				@let legendItem = getSectionLegendItem(section.sectionId);
-				<div
-					class="grid grid-cols-[1fr_10rem_1fr] items-center gap-1.5 md:grid-cols-[minmax(0,1fr)_17rem_minmax(0,1fr)] md:gap-3">
-					<div class="flex min-h-[2.35rem] items-center justify-end gap-[0.45rem]">
-						<span
-							class="min-w-[2.3rem] text-right font-body text-[0.68rem] font-bold leading-none text-[#153047] md:min-w-[2.8rem] md:text-[0.78rem]">{{
-							section.demandScore.toFixed(2) }}</span>
-						<div class="h-[1.1rem] w-full max-w-full overflow-hidden rounded-full bg-[#e7ece8]">
-							<div class="mr-auto h-full rounded-full" [style.width]="getScoreWidth(section.demandScore)"
-								[style.background]="legendItem?.color ?? '#165f8d'"></div>
+					@let legendItem = getSectionLegendItem(section.sectionId);
+					<div class="grid grid-cols-[1fr_10rem_1fr] items-center gap-1.5 md:grid-cols-[minmax(0,1fr)_17rem_minmax(0,1fr)] md:gap-3">
+						<div class="flex min-h-[2.35rem] items-center justify-end gap-[0.45rem]">
+							<span class="min-w-[2.3rem] text-right font-body text-[0.68rem] font-bold leading-none text-[#153047] md:min-w-[2.8rem] md:text-[0.78rem]">{{ section.demandScore.toFixed(2) }}</span>
+							<div class="h-[1.1rem] w-full max-w-full overflow-hidden rounded-full bg-[#e7ece8]">
+								<div class="mr-auto h-full rounded-full" [style.width]="getScoreWidth(section.demandScore)" [style.background]="legendItem?.color ?? '#165f8d'"></div>
+							</div>
+						</div>
+
+						<div class="grid justify-items-center gap-[0.35rem] text-center">
+							<span class="inline-block h-[0.9rem] w-[0.9rem] rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]" [style.background]="legendItem?.color ?? '#165f8d'" [attr.title]="section.sectionTitle"></span>
+							<span class="font-body text-[0.7rem] font-semibold leading-[1.1] md:text-[0.82rem]">S{{ legendItem?.index }}: {{ section.sectionShortTitle }}</span>
+						</div>
+
+						<div class="flex min-h-[2.35rem] items-center justify-start gap-[0.45rem]">
+							<div class="h-[1.1rem] w-full max-w-full overflow-hidden rounded-full bg-[#e7ece8]">
+								<div class="ml-auto h-full rounded-full" [style.width]="getScoreWidth(section.resourceScore)" [style.background]="legendItem?.color ?? '#165f8d'"></div>
+							</div>
+							<span class="min-w-[2.3rem] text-left font-body text-[0.68rem] font-bold leading-none text-[#153047] md:min-w-[2.8rem] md:text-[0.78rem]">{{ section.resourceScore.toFixed(2) }}</span>
 						</div>
 					</div>
-
-					<div class="grid justify-items-center gap-[0.35rem] text-center">
-						<span
-							class="inline-block h-[0.9rem] w-[0.9rem] rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]"
-							[style.background]="legendItem?.color ?? '#165f8d'"
-							[attr.title]="section.sectionTitle"></span>
-						<span class="font-body text-[0.7rem] font-semibold leading-[1.1] md:text-[0.82rem]">S{{
-							legendItem?.index }}: {{ section.sectionShortTitle }}</span>
-					</div>
-
-					<div class="flex min-h-[2.35rem] items-center justify-start gap-[0.45rem]">
-						<div class="h-[1.1rem] w-full max-w-full overflow-hidden rounded-full bg-[#e7ece8]">
-							<div class="ml-auto h-full rounded-full"
-								[style.width]="getScoreWidth(section.resourceScore)"
-								[style.background]="legendItem?.color ?? '#165f8d'"></div>
-						</div>
-						<span
-							class="min-w-[2.3rem] text-left font-body text-[0.68rem] font-bold leading-none text-[#153047] md:min-w-[2.8rem] md:text-[0.78rem]">{{
-							section.resourceScore.toFixed(2) }}</span>
-					</div>
-				</div>
 				}
 			</div>
 		</div>
 	</div>
 
-	<button type="button"
-		class="ml-auto inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border-2 border-[#153047] bg-[#D9E3DC] px-6 py-2 font-body font-bold text-[#153047] disabled:cursor-wait disabled:opacity-70"
-		(click)="downloadPdf()" data-pdf-hide>
-		<span class="underline">{{ isDownloading ? 'Preparing PDF...' : 'Download PDF' }}</span>
+	<button type="button" class="ml-auto inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border-2 border-[#153047] bg-[#D9E3DC] px-6 py-2 font-body font-bold text-[#153047] disabled:cursor-wait disabled:opacity-70" (click)="downloadPdf()" data-pdf-hide>
+		<span class="underline">{{ isDownloading ? "Preparing PDF..." : "Download PDF" }}</span>
 		<mat-icon [fontIcon]="isDownloading ? 'hourglass_top' : 'download_2'" />
 	</button>
 </section>

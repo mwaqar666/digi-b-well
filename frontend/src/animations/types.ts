@@ -1,5 +1,6 @@
-import type { Dictionary } from "@/types";
 import type { OutputEmitterRef } from "@angular/core";
+
+import type { Dictionary } from "@/types";
 
 export type TTimingFunction = "ease-in" | "ease-out" | "ease-in-out";
 
@@ -9,9 +10,9 @@ export interface IAnimationKeyframes {
 }
 
 export interface IAnimation {
-	readonly onAnimationStart: OutputEmitterRef<void>;
+	readonly animationStart: OutputEmitterRef<void>;
 
-	readonly onAnimationFinish: OutputEmitterRef<void>;
+	readonly animationFinish: OutputEmitterRef<void>;
 
 	animateForward(): void;
 

@@ -1,34 +1,36 @@
-import { Directive, input, output, OutputEmitterRef } from "@angular/core";
+import { Directive, input, output } from "@angular/core";
+
+import type { OutputEmitterRef } from "@angular/core";
 
 import type { IAnimation } from "@/animations/types";
 
 @Directive({
-	selector: "[pauseAnimation]",
+	selector: "[appPauseAnimation]",
 	exportAs: "pause",
 })
 export class PauseAnimation implements IAnimation {
 	public readonly pauseDirection = input.required<"forward" | "backward" | "both">();
 
-	public readonly onAnimationStart: OutputEmitterRef<void> = output<void>();
-	public readonly onAnimationFinish: OutputEmitterRef<void> = output<void>();
+	public readonly animationStart: OutputEmitterRef<void> = output<void>();
+	public readonly animationFinish: OutputEmitterRef<void> = output<void>();
 
 	public animateForward(): void {
-		this.onAnimationStart.emit();
+		this.animationStart.emit();
 
 		if (this.pauseDirection() === "backward") {
-			this.onAnimationFinish.emit();
+			this.animationFinish.emit();
 		}
 	}
 
 	public animateBackward(): void {
-		this.onAnimationStart.emit();
+		this.animationStart.emit();
 
 		if (this.pauseDirection() === "forward") {
-			this.onAnimationFinish.emit();
+			this.animationFinish.emit();
 		}
 	}
 
 	public resume(): void {
-		this.onAnimationFinish.emit();
+		this.animationFinish.emit();
 	}
 }

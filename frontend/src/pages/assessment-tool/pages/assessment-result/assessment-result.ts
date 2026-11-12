@@ -1,9 +1,11 @@
-import { computed, Component, inject, Signal } from "@angular/core";
+import { Component, computed, inject } from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
 
 import { AssessmentService } from "@/pages/assessment-tool/services/assessment.service";
 import { ScoringService } from "@/pages/assessment-tool/services/scoring.service";
 import { QuestionType } from "@/pages/assessment-tool/store";
+
+import type { Signal } from "@angular/core";
 
 import type { IQuestionGroup, ISection } from "@/pages/assessment-tool/store";
 
@@ -55,10 +57,10 @@ export class AssessmentResult {
 		"Low|Proportional": { tone: "readiness" },
 		"Low|High": { tone: "readiness" },
 	};
-	private readonly sectionColorPalette: ReadonlyArray<string> = ["#1b4f9a", "#dc4d41", "#2f7f63", "#9e6ad6", "#e08a21", "#3b9ec9", "#ce3f8d", "#588531"];
+	private readonly sectionColorPalette: readonly string[] = ["#1b4f9a", "#dc4d41", "#2f7f63", "#9e6ad6", "#e08a21", "#3b9ec9", "#ce3f8d", "#588531"];
 
-	public readonly matrixRows: ReadonlyArray<"High" | "Proportional" | "Low"> = ["High", "Proportional", "Low"];
-	public readonly matrixColumns: ReadonlyArray<"Low" | "Proportional" | "High"> = ["Low", "Proportional", "High"];
+	public readonly matrixRows: readonly ("High" | "Proportional" | "Low")[] = ["High", "Proportional", "Low"];
+	public readonly matrixColumns: readonly ("Low" | "Proportional" | "High")[] = ["Low", "Proportional", "High"];
 	public isDownloading = false;
 
 	public readonly sectionResults: Signal<ISectionResult[]> = computed(() => {

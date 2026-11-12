@@ -1,8 +1,11 @@
-import { effect, inject, Injectable, signal, Signal, WritableSignal } from "@angular/core";
+import { effect, inject, Injectable, signal } from "@angular/core";
 
 import { AssessmentService } from "@/pages/assessment-tool/services/assessment.service";
-import { AnswerOption, IQuestion, IQuestionGroup } from "@/pages/assessment-tool/store";
+import { AnswerOption } from "@/pages/assessment-tool/store";
 
+import type { Signal, WritableSignal } from "@angular/core";
+
+import type { IQuestion, IQuestionGroup } from "@/pages/assessment-tool/store";
 import type { Optional } from "@/types";
 
 @Injectable({
@@ -93,7 +96,7 @@ class ScaleRatio {
 }
 
 class TotalScore {
-	private totalScore: number = 0;
+	private totalScore = 0;
 
 	public constructor(
 		private readonly minQuestionScore: number,

@@ -1,10 +1,11 @@
-// @ts-check
-const eslint = require("@eslint/js");
-const tseslint = require("typescript-eslint");
-const angular = require("angular-eslint");
-const simpleImportSort = require("eslint-plugin-simple-import-sort");
+import eslint from "@eslint/js";
+import { defineConfig } from "eslint/config";
+import tseslint from "typescript-eslint";
+import angular from "angular-eslint";
+import simpleImportSort from "eslint-plugin-simple-import-sort";
+import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
 
-module.exports = tseslint.config(
+export default defineConfig([
 	{
 		files: ["**/*.ts"],
 		extends: [eslint.configs.recommended, ...tseslint.configs.recommended, ...tseslint.configs.stylistic, ...angular.configs.tsRecommended],
@@ -43,42 +44,29 @@ module.exports = tseslint.config(
 					fixStyle: "separate-type-imports",
 				},
 			],
-
-			// Import sorting with your exact requirements:
-			// 1. External packages (value imports) - alphabetical
-			// 2. Local imports (value imports) - alphabetical
-			// 3. Line break
-			// 4. External packages (type imports) - alphabetical
-			// 5. Local imports (type imports) - alphabetical
+			"@typescript-eslint/no-unused-expressions": [
+				"error",
+				{
+					allowTernary: true,
+				},
+			],
 			"simple-import-sort/imports": [
 				"error",
 				{
 					groups: [
-						// Side effect imports (like polyfills)
+						// 1. Side effect imports
 						["^\\u0000"],
-
-						// External packages (value imports) - alphabetical
-						// Matches: @angular/core, @ngxs/store, rxjs, etc.
-						// Does NOT match type-only imports (no \u0000)
+						// 2. External packages (value imports) - alphabetical
 						["^@?\\w(?!.*\\u0000)"],
-
-						// Local/relative imports (value imports) - alphabetical
-						// Matches: ./service, ../utils, components/Button
-						// Does NOT match type-only imports (no \u0000)
+						// 3. Local/relative imports (value imports) - alphabetical
 						["^[^.](?!.*\\u0000)", "^\\.(?!.*\\u0000)"],
-
-						// External packages (type imports) - alphabetical
-						// Matches type-only imports from node_modules
+						// 4. External packages (type imports) - alphabetical
 						["^@?\\w.*\\u0000$"],
-
-						// Local/relative imports (type imports) - alphabetical
-						// Matches type-only imports from local files
+						// 5. Local/relative imports (type imports) - alphabetical
 						["^[^.].*\\u0000$", "^\\..*\\u0000$"],
 					],
 				},
 			],
-
-			// Sort exports alphabetically
 			"simple-import-sort/exports": "error",
 		},
 	},
@@ -87,4 +75,6 @@ module.exports = tseslint.config(
 		extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
 		rules: {},
 	},
-);
+	// Must be last to override conflicting formatting rules in both TS and HTML
+	eslintPluginPrettierRecommended,
+]);

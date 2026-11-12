@@ -4,7 +4,7 @@
 			<mat-icon fontIcon="menu"></mat-icon>
 		</button>
 
-		<div fadeAnimation #fade="fade" [inViewTrigger]="fade" [class.hidden]="!showMenu()" class="flex lg:hidden flex-col justify-between items-center fixed top-0 left-0 h-full w-full z-20 p-8 bg-white">
+		<div appFadeAnimation #fade="fade" [appInViewTrigger]="fade" [class.hidden]="!showMenu()" class="flex lg:hidden flex-col justify-between items-center fixed top-0 left-0 h-full w-full z-20 p-8 bg-white">
 			<img alt="" height="133" ngSrc="images/logo-project.webp" width="200" />
 
 			<nav class="flex flex-col items-center gap-8">

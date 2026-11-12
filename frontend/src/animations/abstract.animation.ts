@@ -1,4 +1,6 @@
-import { computed, DestroyRef, Directive, ElementRef, inject, input, InputSignal, OnInit, output, OutputEmitterRef, signal, Signal, WritableSignal } from "@angular/core";
+import { computed, DestroyRef, Directive, ElementRef, inject, input, output, signal } from "@angular/core";
+
+import type { InputSignal, OnInit, OutputEmitterRef, Signal, WritableSignal } from "@angular/core";
 
 import type { IAnimation, IAnimationKeyframes, TTimingFunction } from "@/animations/types";
 import type { Dictionary } from "@/types";
@@ -11,8 +13,8 @@ export abstract class AbstractAnimation implements OnInit, IAnimation {
 	public readonly easing: InputSignal<TTimingFunction> = input<TTimingFunction>("ease-out");
 	public readonly initialState: InputSignal<"in" | "out"> = input<"in" | "out">("in");
 
-	public readonly onAnimationStart: OutputEmitterRef<void> = output<void>();
-	public readonly onAnimationFinish: OutputEmitterRef<void> = output<void>();
+	public readonly animationStart: OutputEmitterRef<void> = output<void>();
+	public readonly animationFinish: OutputEmitterRef<void> = output<void>();
 
 	protected abstract readonly keyframes: Signal<IAnimationKeyframes>;
 
@@ -62,7 +64,7 @@ export abstract class AbstractAnimation implements OnInit, IAnimation {
 			this.activeAnimation.cancel();
 		}
 
-		this.onAnimationStart.emit();
+		this.animationStart.emit();
 
 		this.activeAnimation = this.elementRef.nativeElement.animate(frames, this.getAnimationOptions());
 
@@ -73,7 +75,7 @@ export abstract class AbstractAnimation implements OnInit, IAnimation {
 				this.activeAnimation = null;
 				this.currentState.set(finalState);
 
-				this.onAnimationFinish.emit();
+				this.animationFinish.emit();
 			})
 			.catch(() => {
 				// Gracefully catch the AbortError naturally thrown when .cancel() is explicitly called!

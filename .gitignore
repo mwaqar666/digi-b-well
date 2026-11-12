@@ -1,41 +1,60 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Compiled output
-dist
-build
-tmp
-out-tsc
-bazel-out
+# ------------------------------------------------------------------------------
+# Compiled Output & Build Artifacts
+# ------------------------------------------------------------------------------
+dist/
+build/
+tmp/
+out-tsc/
+bazel-out/
 
-# Node
-node_modules
+# ------------------------------------------------------------------------------
+# Dependencies & Package Managers
+# ------------------------------------------------------------------------------
+node_modules/
+.pnpm-store/
+vendor/
 npm-debug.log
 yarn-error.log
-.pnpm-store
-vendor
 
-# IDEs and editors
-.vscode
-.idea
+# ------------------------------------------------------------------------------
+# IDEs & Editors
+# ------------------------------------------------------------------------------
+.idea/
 .project
 .classpath
-.c9
+.settings/
 *.launch
-.settings
+.c9/
 *.sublime-workspace
+.history/*
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
 
-# Miscellaneous
-.angular
-.sass-cache
-connect.lock
-coverage
-libpeerconnection.log
+# ------------------------------------------------------------------------------
+# Frameworks, Testing & Caches
+# ------------------------------------------------------------------------------
+.angular/
+.sass-cache/
+typings/
+coverage/
+__screenshots__/
 testem.log
-typings
+libpeerconnection.log
+connect.lock
 
-# System files
+# ------------------------------------------------------------------------------
+# Environment & Secrets
+# ------------------------------------------------------------------------------
+.env
+
+# ------------------------------------------------------------------------------
+# Operating System Files
+# ------------------------------------------------------------------------------
 .DS_Store
 Thumbs.db
-
-# Docker Environment Files
-.env

@@ -3,19 +3,30 @@
 {
 	"angularCompilerOptions": {
 		"enableI18nLegacyMessageIdFormat": false,
+		"typeCheckHostBindings": true,
+		"strictInputTypes": true,
+		"strictNullInputTypes": true,
+		"strictAttributeTypes": true,
+		"strictSafeNavigationTypes": true,
+		"strictDomLocalRefTypes": true,
+		"strictOutputEventTypes": true,
+		"strictDomEventTypes": true,
+		"strictContextGenerics": true,
+		"strictLiteralTypes": true,
 		"strictInjectionParameters": true,
 		"strictInputAccessModifiers": true,
-		"strictTemplates": true,
-		"typeCheckHostBindings": true
+		"strictTemplates": true
 	},
 	"compileOnSave": false,
 	"compilerOptions": {
 		"alwaysStrict": true,
-		"baseUrl": "./src",
+		"skipLibCheck": true,
+		"target": "ES2022",
 		"experimentalDecorators": true,
 		"importHelpers": true,
 		"isolatedModules": true,
 		"module": "preserve",
+		"moduleResolution": "bundler",
 		"noFallthroughCasesInSwitch": true,
 		"noImplicitAny": true,
 		"noImplicitOverride": true,
@@ -26,42 +37,22 @@
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"paths": {
-			"@/animations/*": [
-				"animations/*"
-			],
-			"@/common/*": [
-				"common/*"
-			],
-			"@/layout": [
-				"layout/index.ts"
-			],
-			"@/layout/*": [
-				"layout/*"
-			],
-			"@/pages": [
-				"pages/index.ts"
-			],
-			"@/pages/*": [
-				"pages/*"
-			],
-			"@/root": [
-				"root/index.ts"
-			],
-			"@/root/*": [
-				"root/*"
-			],
-			"@/types": [
-				"types/index.ts"
-			]
+			"@/animations/*": ["./src/animations/*"],
+			"@/common/*": ["./src/common/*"],
+			"@/layout": ["./src/layout/index.ts"],
+			"@/layout/*": ["./src/layout/*"],
+			"@/pages": ["./src/pages/index.ts"],
+			"@/pages/*": ["./src/pages/*"],
+			"@/root": ["./src/root/index.ts"],
+			"@/root/*": ["./src/root/*"],
+			"@/types": ["./src/types/index.ts"]
 		},
-		"skipLibCheck": true,
 		"strict": true,
 		"strictBindCallApply": true,
 		"strictBuiltinIteratorReturn": true,
 		"strictFunctionTypes": true,
 		"strictNullChecks": true,
-		"strictPropertyInitialization": true,
-		"target": "ES2022"
+		"strictPropertyInitialization": true
 	},
 	"files": [],
 	"references": [

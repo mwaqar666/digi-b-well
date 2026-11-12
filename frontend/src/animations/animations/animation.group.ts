@@ -1,18 +1,20 @@
-import { Directive, input, InputSignal, output, OutputEmitterRef } from "@angular/core";
+import { Directive, input, output } from "@angular/core";
 import { outputToObservable } from "@angular/core/rxjs-interop";
 import { forkJoin, take } from "rxjs";
+
+import type { InputSignal, OutputEmitterRef } from "@angular/core";
 
 import type { IAnimation } from "@/animations/types";
 
 @Directive({
-	selector: "[animationGroup]",
+	selector: "[appAnimationGroup]",
 	exportAs: "group",
 })
 export class AnimationGroup implements IAnimation {
-	public readonly animationGroup: InputSignal<IAnimation[]> = input.required();
+	public readonly appAnimationGroup: InputSignal<IAnimation[]> = input.required();
 
-	public readonly onAnimationStart: OutputEmitterRef<void> = output<void>();
-	public readonly onAnimationFinish: OutputEmitterRef<void> = output<void>();
+	public readonly animationStart: OutputEmitterRef<void> = output<void>();
+	public readonly animationFinish: OutputEmitterRef<void> = output<void>();
 
 	public animateForward(): void {
 		const animations = this.getAnimations();
@@ -30,16 +32,16 @@ export class AnimationGroup implements IAnimation {
 		animations.forEach((x) => x.animateBackward());
 	}
 
-	private getAnimations(reverse: boolean = false): IAnimation[] {
-		const animations = this.animationGroup();
+	private getAnimations(reverse = false): IAnimation[] {
+		const animations = this.appAnimationGroup();
 
 		return reverse ? [...animations].reverse() : animations;
 	}
 
 	private handleAnimationEvents(animations: IAnimation[]): void {
-		this.onAnimationStart.emit();
+		this.animationStart.emit();
 
-		const afterEachAnimation = (x: IAnimation) => outputToObservable(x.onAnimationFinish).pipe(take(1));
-		forkJoin(animations.map(afterEachAnimation)).subscribe(() => this.onAnimationFinish.emit());
+		const afterEachAnimation = (x: IAnimation) => outputToObservable(x.animationFinish).pipe(take(1));
+		forkJoin(animations.map(afterEachAnimation)).subscribe(() => this.animationFinish.emit());
 	}
 }

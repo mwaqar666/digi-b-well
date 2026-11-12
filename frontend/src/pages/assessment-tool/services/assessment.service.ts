@@ -1,9 +1,10 @@
-import { Injectable, effect, signal } from "@angular/core";
+import { effect, Injectable, signal } from "@angular/core";
 
-import { AnswerOption, AssessmentLanguage, ParticipantType, getAssessmentSections } from "@/pages/assessment-tool/store";
+import { AssessmentLanguage, getAssessmentSections, ParticipantType } from "@/pages/assessment-tool/store";
 
 import type { Signal, WritableSignal } from "@angular/core";
-import type { IQuestionGroup } from "@/pages/assessment-tool/store";
+
+import type { AnswerOption, IQuestionGroup } from "@/pages/assessment-tool/store";
 import type { TLanguageCode, TParticipantType } from "@/pages/assessment-tool/store/assessment.type";
 
 @Injectable({

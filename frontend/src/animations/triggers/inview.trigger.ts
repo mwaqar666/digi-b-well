@@ -1,16 +1,16 @@
-import { booleanAttribute, Directive, ElementRef, inject, input, InputSignal, InputSignalWithTransform } from "@angular/core";
+import { booleanAttribute, Directive, ElementRef, inject, input } from "@angular/core";
 import { outputToObservable } from "@angular/core/rxjs-interop";
 import { take } from "rxjs";
 
-import type { OnDestroy, OnInit } from "@angular/core";
+import type { InputSignal, InputSignalWithTransform, OnDestroy, OnInit } from "@angular/core";
 
 import type { IAnimation } from "@/animations/types";
 
 @Directive({
-	selector: "[inViewTrigger]",
+	selector: "[appInViewTrigger]",
 })
 export class InViewTrigger implements OnInit, OnDestroy {
-	public readonly inViewTrigger: InputSignal<IAnimation> = input.required();
+	public readonly appInViewTrigger: InputSignal<IAnimation> = input.required();
 	public readonly triggerOnce: InputSignalWithTransform<boolean, string> = input<boolean, string>(false, { transform: booleanAttribute });
 
 	private readonly el: ElementRef = inject(ElementRef);
@@ -37,7 +37,7 @@ export class InViewTrigger implements OnInit, OnDestroy {
 	private animateEachEntry(entry: IntersectionObserverEntry): void {
 		if (this.isAnimating) return;
 
-		const animation = this.inViewTrigger();
+		const animation = this.appInViewTrigger();
 
 		this.isAnimating = true;
 
@@ -47,7 +47,7 @@ export class InViewTrigger implements OnInit, OnDestroy {
 	}
 
 	private handleOnEachAnimationFinish(animation: IAnimation): void {
-		outputToObservable(animation.onAnimationFinish)
+		outputToObservable(animation.animationFinish)
 			.pipe(take(1))
 			.subscribe(() => {
 				if (this.triggerOnce()) this.removeIntersectionObserver();

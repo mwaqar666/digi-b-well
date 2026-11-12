@@ -1,6 +1,8 @@
-import { Pipe, PipeTransform } from "@angular/core";
+import { Pipe } from "@angular/core";
 
 import { AnswerOption } from "@/pages/assessment-tool/store";
+
+import type { PipeTransform } from "@angular/core";
 
 @Pipe({ name: "answerOption" })
 export class AnswerOptionPipe implements PipeTransform {

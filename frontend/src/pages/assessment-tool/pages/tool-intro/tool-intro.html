@@ -1,7 +1,6 @@
 <section class="flex flex-col gap-12 items-center p-8 md:p-12 h-screen radial-glow tool-intro">
 	<div class="flex flex-col lg:flex-row justify-between gap-4 w-full">
-		<p class="font-heading font-bold text-2xl text-white lg:text-4xl">Digital Well-being Assessment Tool for {{
-			participantTypeLabel() }}s</p>
+		<p class="font-heading font-bold text-2xl text-white lg:text-4xl">Digital Well-being Assessment Tool for {{ participantTypeLabel() }}s</p>
 		<!-- <label class="flex items-center gap-2 font-body">
 			<span class="text-sm uppercase tracking-wide">Language</span>
 			<select class="border-2 rounded px-2 py-1 font-body" [value]="selectedLanguage()"
@@ -13,17 +12,13 @@
 		</label> -->
 	</div>
 
-	<p class="font-body lg:text-xl text-white text-justify">This digital well-being assessment tool is intended to help
-		you better
-		understand how technology, digital aspects of your work, impact your personal well-being and job performance.
-		Once submitted, you can easily download the results and recommendations.</p>
+	<p class="font-body lg:text-xl text-white text-justify">This digital well-being assessment tool is intended to help you better understand how technology, digital aspects of your work, impact your personal well-being and job performance. Once submitted, you can easily download the results and recommendations.</p>
 
 	<label class="flex items-center gap-2 font-body scale-150 mt-40">
 		<span class="text-sm text-white uppercase tracking-wide">Select assessment language</span>
-		<select class="border-2 rounded px-2 py-1 font-body bg-white" [value]="selectedLanguage()"
-			(change)="selectedLanguage.set($any($event.target).value)">
+		<select class="border-2 rounded px-2 py-1 font-body bg-white" [value]="selectedLanguage()" (change)="selectedLanguage.set($any($event.target).value)">
 			@for (option of languageOptions; track option.value) {
-			<option [value]="option.value">{{ option.label }}</option>
+				<option [value]="option.value">{{ option.label }}</option>
 			}
 		</select>
 	</label>
@@ -82,8 +77,7 @@
 	<!--	</div>-->
 
 	<div class="flex justify-end w-full">
-		<button class="flex items-center rounded-lg border-2 py-2 px-6 font-body font-bold bg-[#D9E3DC] cursor-pointer"
-			(click)="startAssessment()">
+		<button class="flex items-center rounded-lg border-2 py-2 px-6 font-body font-bold bg-[#D9E3DC] cursor-pointer" (click)="startAssessment()">
 			<span>Next</span>
 			<mat-icon fontIcon="chevron_right" />
 		</button>

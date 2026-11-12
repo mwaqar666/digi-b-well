@@ -1,9 +1,11 @@
-import { computed, Directive, input, InputSignal } from "@angular/core";
+import { computed, Directive, input } from "@angular/core";
 
 import { AbstractAnimation } from "@/animations/abstract.animation";
 
+import type { InputSignal } from "@angular/core";
+
 @Directive({
-	selector: "[fadeAnimation]",
+	selector: "[appFadeAnimation]",
 	exportAs: "fade",
 })
 export class FadeAnimation extends AbstractAnimation {
