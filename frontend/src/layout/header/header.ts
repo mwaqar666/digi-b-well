@@ -1,7 +1,7 @@
 import { NgOptimizedImage } from "@angular/common";
 import { Component } from "@angular/core";
 
-import { FadeAnimation, SlideAnimation, AnimationGroup } from "@/animations/animations";
+import { AnimationGroup, FadeAnimation, SlideAnimation } from "@/animations/animations";
 import { InViewTrigger } from "@/animations/triggers";
 
 @Component({
