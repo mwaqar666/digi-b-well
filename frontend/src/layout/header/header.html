@@ -1,35 +1,13 @@
-<header class="flex items-center justify-between px-8 lg:px-12 bg-[#EBF1F2]">
-	@if (showHeaderLinks()) {
-		<button (click)="showMenu.set(true)" class="flex lg:hidden justify-center items-center rounded-full h-[3rem] aspect-square">
-			<mat-icon fontIcon="menu"></mat-icon>
-		</button>
-
-		<div appFadeAnimation #fade="fade" [appInViewTrigger]="fade" [class.hidden]="!showMenu()" class="flex lg:hidden flex-col justify-between items-center fixed top-0 left-0 h-full w-full z-20 p-8 bg-white">
-			<img alt="" height="133" ngSrc="images/logo-project.webp" width="200" />
-
-			<nav class="flex flex-col items-center gap-8">
-				<p class="text-xl font-medium font-body text-[#146FA7]">Home</p>
-				<p class="text-xl font-medium font-body text-[#146FA7]">About the Toolkit</p>
-				<p class="text-xl font-medium font-body text-[#146FA7]">Digital Well-being Tool</p>
-				<p class="text-xl font-medium font-body text-[#146FA7]">The Project</p>
-				<mat-icon class="app-icon-color-[#146FA7]" fontIcon="search" />
-			</nav>
-
-			<button (click)="showMenu.set(false)" class="flex justify-center items-center justify-self-end">
-				<mat-icon class="app-icon-color-[#146FA7]" fontIcon="close"></mat-icon>
-			</button>
+<header class="w-full bg-paper px-6 py-6 overflow-x-hidden">
+	<div class="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
+		<!-- Funding / Consortium Logo (Top on small screens, Right on sm+ screens) -->
+		<div [appInViewTrigger]="rebalanceAnimation" triggerOnce [appAnimationGroup]="[rebalanceSlide, rebalanceFade]" #rebalanceAnimation="group" appSlideAnimation #rebalanceSlide="slide" appFadeAnimation #rebalanceFade="fade" class="order-1 flex justify-center sm:order-2 sm:justify-end">
+			<img alt="Interreg Central Europe - Co-funded by the European Union - Digi-B-Well" class="object-contain" height="133" ngSrc="images/logo-project.webp" priority width="200" />
 		</div>
 
-		<nav class="hidden lg:flex items-center gap-8">
-			<p class="text-xl font-medium font-body text-[#146FA7]">Home</p>
-			<p class="text-xl font-medium font-body text-[#146FA7]">About the Toolkit</p>
-			<p class="text-xl font-medium font-body text-[#146FA7]">Digital Well-being Tool</p>
-			<p class="text-xl font-medium font-body text-[#146FA7]">The Project</p>
-			<mat-icon class="app-icon-color-[#146FA7]" fontIcon="search" />
-		</nav>
-	}
-
-	<div class="flex justify-center items-center h-[6rem] lg:h-auto w-[9rem] lg:w-auto ml-auto">
-		<img alt="" class="h-full object-contain" height="133" ngSrc="images/logo-project.webp" width="200" />
+		<!-- Rebalance Product Logo (Below funding logo on small screens, Left on sm+ screens) -->
+		<a [appInViewTrigger]="logoAnimation" triggerOnce [appAnimationGroup]="[logoSlide, logoFade]" #logoAnimation="group" appSlideAnimation slideDistance="-50%" #logoSlide="slide" appFadeAnimation #logoFade="fade" class="order-2 sm:order-1" routerLink="/">
+			<p class="text-rebalance-heading text-ink">re : balance</p>
+		</a>
 	</div>
 </header>

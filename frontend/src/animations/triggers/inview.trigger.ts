@@ -27,7 +27,7 @@ export class InViewTrigger implements OnInit, OnDestroy {
 	}
 
 	private createIntersectionObserver(): void {
-		const observerOptions: IntersectionObserverInit = { threshold: 0.25 };
+		const observerOptions: IntersectionObserverInit = { threshold: 0.2 };
 
 		this.observer = new IntersectionObserver((entries) => entries.forEach((entry) => this.animateEachEntry(entry)), observerOptions);
 

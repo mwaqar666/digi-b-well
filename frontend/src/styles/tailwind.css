@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+	--app-icon-size: 24px;
+	--app-icon-weight: 400;
+}
+
+@theme {
+	--font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+
+	--color-pivot-yellow: #efb749;
+	--color-resource-teal: #259a8d;
+	--color-path-mist: #d5dfdd;
+	--color-paper: #f7f5ef;
+	--color-ink: #16324d;
+	--color-evidence-blue: #3c6db5;
+
+	/* Custom Breakpoints */
+	--breakpoint-3xl: 112rem;
+}
+
+/* ==========================================================================
+   Auto-Responsive Typography Utilities (Base <640px + sm, md, lg, xl, 2xl)
+   Anchored to deck specs: Desktop body 18–20px, Question/Heading 24–28px
+   ========================================================================== */
+
+/* 1. Heading (Page titles, Section titles, Question statements) */
+@utility text-rebalance-heading {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.25;
+	font-size: 1.375rem; /* Base (<640px): 22px */
+
+	@media (width >= 40rem) {
+		/* sm (640px) */
+		font-size: 1.5rem; /* 24px */
+	}
+	@media (width >= 48rem) {
+		/* md (768px) */
+		font-size: 1.5rem; /* 24px */
+	}
+	@media (width >= 64rem) {
+		/* lg (1024px) */
+		font-size: 1.625rem; /* 26px */
+	}
+	@media (width >= 80rem) {
+		/* xl (1280px - Deck Desktop Reference) */
+		font-size: 1.75rem; /* 28px */
+	}
+	@media (width >= 96rem) {
+		/* 2xl (1536px) */
+		font-size: 1.875rem; /* 30px */
+	}
+}
+
+/* 2. Sub-heading (Card titles, Section labels, Form labels) */
+@utility text-rebalance-subheading {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	line-height: 1.35;
+	font-size: 1.125rem; /* Base (<640px): 18px */
+
+	@media (width >= 40rem) {
+		/* sm (640px) */
+		font-size: 1.1875rem; /* 19px */
+	}
+	@media (width >= 48rem) {
+		/* md (768px) */
+		font-size: 1.25rem; /* 20px */
+	}
+	@media (width >= 64rem) {
+		/* lg (1024px) */
+		font-size: 1.25rem; /* 20px */
+	}
+	@media (width >= 80rem) {
+		/* xl (1280px - Deck Desktop Reference) */
+		font-size: 1.375rem; /* 22px */
+	}
+	@media (width >= 96rem) {
+		/* 2xl (1536px) */
+		font-size: 1.5rem; /* 24px */
+	}
+}
+
+/* 3. Body Text (Descriptions, Answer choices, Helper copy) */
+@utility text-rebalance-body {
+	font-family: var(--font-body);
+	font-weight: 400;
+	line-height: 1.5;
+	font-size: 1rem; /* Base (<640px): 16px */
+
+	@media (width >= 40rem) {
+		/* sm (640px) */
+		font-size: 1.0625rem; /* 17px */
+	}
+	@media (width >= 48rem) {
+		/* md (768px) */
+		font-size: 1.125rem; /* 18px */
+	}
+	@media (width >= 64rem) {
+		/* lg (1024px) */
+		font-size: 1.125rem; /* 18px */
+	}
+	@media (width >= 80rem) {
+		/* xl (1280px - Deck Desktop Reference: 18-20px) */
+		font-size: 1.1875rem; /* 19px */
+	}
+	@media (width >= 96rem) {
+		/* 2xl (1536px) */
+		font-size: 1.25rem; /* 20px */
+	}
+}
+
+/* ==========================================================================
+   Custom Icon Utilities
+   ========================================================================== */
+
+@utility app-icon-size-* {
+	--app-icon-size: calc(--value(integer) * var(--spacing));
+	--app-icon-size: --value([length]);
+}
+
+@utility app-icon-color-* {
+	--mat-icon-color: --value([color]);
+}
+
+@utility app-icon-weight-* {
+	--app-icon-weight: --value(integer);
+}
+
+.material-icons {
+	font-size: unset;
+}
+
+mat-icon.mat-icon {
+	height: var(--app-icon-size);
+	width: var(--app-icon-size);
+	font-size: var(--app-icon-size);
+	font-weight: var(--app-icon-weight);
+}

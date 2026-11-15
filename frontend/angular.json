@@ -8,7 +8,7 @@
 	},
 	"newProjectRoot": "projects",
 	"projects": {
-		"digi-b-toolkit": {
+		"rebalance-frontend": {
 			"projectType": "application",
 			"schematics": {
 				"@schematics/angular:component": {
@@ -31,7 +31,7 @@
 								"input": "public"
 							}
 						],
-						"styles": ["src/styles/styles.scss"],
+						"styles": ["src/styles/tailwind.css", "src/styles/styles.scss"],
 						"outputPath": "dist"
 					},
 					"configurations": {
@@ -62,10 +62,10 @@
 					"builder": "@angular/build:dev-server",
 					"configurations": {
 						"production": {
-							"buildTarget": "digi-b-toolkit:build:production"
+							"buildTarget": "rebalance-frontend:build:production"
 						},
 						"development": {
-							"buildTarget": "digi-b-toolkit:build:development"
+							"buildTarget": "rebalance-frontend:build:development"
 						}
 					},
 					"defaultConfiguration": "development"
