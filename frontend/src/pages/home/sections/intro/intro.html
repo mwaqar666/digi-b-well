@@ -1,16 +1,16 @@
 <section class="w-full bg-paper px-6 py-8 md:px-12 md:py-14">
 	<div class="mx-auto flex max-w-7xl flex-col gap-6 md:gap-8">
 		<div class="flex flex-col gap-3">
-			<h1 class="text-rebalance-heading">Where is your digital balance today?</h1>
+			<h1 #introHeadingFade="fade" #introHeadingGroup="group" #introHeadingSlide="slide" appFadeAnimation appSlideAnimation class="text-rebalance-heading" slideDistance="-5%" triggerOnce [appAnimationGroup]="[introHeadingFade, introHeadingSlide]" [appInViewTrigger]="introHeadingGroup">Where is your digital balance today?</h1>
 
-			<div class="text-rebalance-body">
+			<div #introBodyFade="fade" #introBodyGroup="group" #introBodySlide="slide" appFadeAnimation appSlideAnimation class="text-rebalance-body" slideDistance="-5%" triggerOnce [appAnimationGroup]="[introBodyFade, introBodySlide]" [appInViewTrigger]="introBodyGroup">
 				<p>Explore digital demands and resources at work.</p>
 				<p>Understand your results and find practical recommendations.</p>
 			</div>
 		</div>
 
 		<div class="flex flex-col gap-6 md:flex-row">
-			<div class="flex flex-1 flex-col justify-between gap-3 rounded-xl border border-path-mist bg-white p-3 sm:gap-5 sm:p-6">
+			<div #employeeCardFade="fade" #employeeCardGroup="group" #employeeCardSlide="slide" appFadeAnimation appSlideAnimation class="flex flex-1 flex-col justify-between gap-3 rounded-xl border border-path-mist bg-white p-3 sm:gap-5 sm:p-6" slideDistance="-5%" triggerOnce [appAnimationGroup]="[employeeCardFade, employeeCardSlide]" [appInViewTrigger]="employeeCardGroup">
 				<div class="flex flex-col sm:gap-2">
 					<h2 class="text-rebalance-subheading">Employee</h2>
 					<p class="text-rebalance-body">Explore your personal digital wellbeing and identify areas for improvement.</p>
@@ -21,7 +21,7 @@
 				</div>
 			</div>
 
-			<div class="flex flex-1 flex-col justify-between gap-3 rounded-xl border border-path-mist bg-white p-3 sm:gap-5 sm:p-6">
+			<div #leaderCardFade="fade" #leaderCardGroup="group" #leaderCardSlide="slide" appFadeAnimation appSlideAnimation class="flex flex-1 flex-col justify-between gap-3 rounded-xl border border-path-mist bg-white p-3 sm:gap-5 sm:p-6" slideDistance="5%" triggerOnce [appAnimationGroup]="[leaderCardFade, leaderCardSlide]" [appInViewTrigger]="leaderCardGroup">
 				<div class="flex flex-col sm:gap-2">
 					<h2 class="text-rebalance-subheading">Leader</h2>
 					<p class="text-rebalance-body">Explore your team's digital wellbeing and support better workplace practices.</p>
@@ -33,6 +33,6 @@
 			</div>
 		</div>
 
-		<a class="text-rebalance-body text-evidence-blue underline-offset-4 hover:underline" href="https://www.interreg-central.eu/projects/digi-b-well/" rel="noopener noreferrer" target="_blank"> Learn more about the toolkit </a>
+		<a #learnMoreFade="fade" #learnMoreGroup="group" #learnMoreSlide="slide" appFadeAnimation appSlideAnimation class="text-rebalance-body text-evidence-blue underline-offset-4 hover:underline" href="https://www.interreg-central.eu/projects/digi-b-well/" rel="noopener noreferrer" slideDistance="-5%" target="_blank" triggerOnce [appAnimationGroup]="[learnMoreFade, learnMoreSlide]" [appInViewTrigger]="learnMoreGroup"> Learn more about the toolkit </a>
 	</div>
 </section>

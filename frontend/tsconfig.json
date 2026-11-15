@@ -21,7 +21,7 @@
 	"compilerOptions": {
 		"alwaysStrict": true,
 		"skipLibCheck": true,
-		"target": "ES2022",
+		"target": "es2023",
 		"experimentalDecorators": true,
 		"importHelpers": true,
 		"isolatedModules": true,

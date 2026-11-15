@@ -11,13 +11,13 @@ import type { IAnimation } from "@/animations/types";
 	exportAs: "group",
 })
 export class AnimationGroup implements IAnimation {
-	public readonly appAnimationGroup: InputSignal<IAnimation[]> = input.required();
+	public readonly appAnimationGroup: InputSignal<readonly IAnimation[]> = input.required();
 
 	public readonly animationStart: OutputEmitterRef<void> = output<void>();
 	public readonly animationFinish: OutputEmitterRef<void> = output<void>();
 
 	public animateForward(): void {
-		const animations = this.getAnimations();
+		const animations = this.appAnimationGroup();
 
 		this.handleAnimationEvents(animations);
 
@@ -25,20 +25,14 @@ export class AnimationGroup implements IAnimation {
 	}
 
 	public animateBackward(): void {
-		const animations = this.getAnimations(true);
+		const animations = this.appAnimationGroup().toReversed();
 
 		this.handleAnimationEvents(animations);
 
 		animations.forEach((x) => x.animateBackward());
 	}
 
-	private getAnimations(reverse = false): IAnimation[] {
-		const animations = this.appAnimationGroup();
-
-		return reverse ? [...animations].reverse() : animations;
-	}
-
-	private handleAnimationEvents(animations: IAnimation[]): void {
+	private handleAnimationEvents(animations: readonly IAnimation[]): void {
 		this.animationStart.emit();
 
 		const afterEachAnimation = (x: IAnimation) => outputToObservable(x.animationFinish).pipe(take(1));

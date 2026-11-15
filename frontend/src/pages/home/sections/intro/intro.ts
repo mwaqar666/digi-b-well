@@ -1,6 +1,8 @@
 import { Component, inject } from "@angular/core";
 import { Router } from "@angular/router";
 
+import { AnimationGroup, FadeAnimation, SlideAnimation } from "@/animations/animations";
+import { InViewTrigger } from "@/animations/triggers";
 import { AssessmentService } from "@/pages/assessment-tool/services";
 import { ParticipantType } from "@/pages/assessment-tool/store";
 
@@ -8,6 +10,7 @@ import { ParticipantType } from "@/pages/assessment-tool/store";
 	selector: "app-intro",
 	templateUrl: "./intro.html",
 	styleUrl: "./intro.scss",
+	imports: [SlideAnimation, FadeAnimation, AnimationGroup, InViewTrigger],
 })
 export class Intro {
 	public readonly participantType = ParticipantType;

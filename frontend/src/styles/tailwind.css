@@ -32,28 +32,38 @@
 	font-optical-sizing: auto;
 	font-weight: 700;
 	font-style: normal;
-	line-height: 1.25;
-	font-size: 1.375rem; /* Base (<640px): 22px */
+	line-height: 1.2;
+	font-size: 1.75rem; /* Base (<640px): 28px */
 
 	@media (width >= 40rem) {
 		/* sm (640px) */
-		font-size: 1.5rem; /* 24px */
+		line-height: 1.2;
+		font-size: 2rem; /* 32px */
 	}
 	@media (width >= 48rem) {
 		/* md (768px) */
-		font-size: 1.5rem; /* 24px */
+		line-height: 1.15;
+		font-size: 2.25rem; /* 36px */
 	}
 	@media (width >= 64rem) {
 		/* lg (1024px) */
-		font-size: 1.625rem; /* 26px */
+		line-height: 1.15;
+		font-size: 2.5rem; /* 40px */
 	}
 	@media (width >= 80rem) {
-		/* xl (1280px - Deck Desktop Reference) */
-		font-size: 1.75rem; /* 28px */
+		/* xl (1280px) */
+		line-height: 1.15;
+		font-size: 2.75rem; /* 44px */
 	}
 	@media (width >= 96rem) {
 		/* 2xl (1536px) */
-		font-size: 1.875rem; /* 30px */
+		line-height: 1.1;
+		font-size: 3rem; /* 48px */
+	}
+	@media (width >= 112rem) {
+		/* 3xl (1792px) */
+		line-height: 1.1;
+		font-size: 3.25rem; /* 52px */
 	}
 }
 
@@ -65,27 +75,37 @@
 	font-style: normal;
 	font-variation-settings: "wdth" 100;
 	line-height: 1.35;
-	font-size: 1.125rem; /* Base (<640px): 18px */
+	font-size: 1.25rem; /* Base (<640px): 20px */
 
 	@media (width >= 40rem) {
 		/* sm (640px) */
-		font-size: 1.1875rem; /* 19px */
+		line-height: 1.35;
+		font-size: 1.25rem; /* 20px */
 	}
 	@media (width >= 48rem) {
 		/* md (768px) */
-		font-size: 1.25rem; /* 20px */
+		line-height: 1.35;
+		font-size: 1.375rem; /* 22px */
 	}
 	@media (width >= 64rem) {
 		/* lg (1024px) */
-		font-size: 1.25rem; /* 20px */
+		line-height: 1.3;
+		font-size: 1.5rem; /* 24px */
 	}
 	@media (width >= 80rem) {
-		/* xl (1280px - Deck Desktop Reference) */
-		font-size: 1.375rem; /* 22px */
+		/* xl (1280px) */
+		line-height: 1.3;
+		font-size: 1.5rem; /* 24px */
 	}
 	@media (width >= 96rem) {
 		/* 2xl (1536px) */
-		font-size: 1.5rem; /* 24px */
+		line-height: 1.3;
+		font-size: 1.625rem; /* 26px */
+	}
+	@media (width >= 112rem) {
+		/* 3xl (1792px) */
+		line-height: 1.3;
+		font-size: 1.625rem; /* 26px */
 	}
 }
 
@@ -101,23 +121,33 @@
 
 	@media (width >= 40rem) {
 		/* sm (640px) */
-		font-size: 1.0625rem; /* 17px */
+		line-height: 1.5;
+		font-size: 1rem; /* 16px */
 	}
 	@media (width >= 48rem) {
 		/* md (768px) */
-		font-size: 1.125rem; /* 18px */
+		line-height: 1.55;
+		font-size: 1.0625rem; /* 17px */
 	}
 	@media (width >= 64rem) {
 		/* lg (1024px) */
-		font-size: 1.125rem; /* 18px */
+		line-height: 1.55;
+		font-size: 1.0625rem; /* 17px */
 	}
 	@media (width >= 80rem) {
-		/* xl (1280px - Deck Desktop Reference: 18-20px) */
-		font-size: 1.1875rem; /* 19px */
+		/* xl (1280px) */
+		line-height: 1.6;
+		font-size: 1.125rem; /* 18px */
 	}
 	@media (width >= 96rem) {
 		/* 2xl (1536px) */
-		font-size: 1.25rem; /* 20px */
+		line-height: 1.6;
+		font-size: 1.125rem; /* 18px */
+	}
+	@media (width >= 112rem) {
+		/* 3xl (1792px) */
+		line-height: 1.6;
+		font-size: 1.125rem; /* 18px */
 	}
 }
 

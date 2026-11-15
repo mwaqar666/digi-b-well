@@ -1,11 +1,11 @@
-<header class="w-full overflow-x-hidden bg-white pb-6 sm:px-6 sm:pb-0 md:px-12">
-	<div class="mx-auto flex max-w-7xl flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
-		<div #rebalanceAnimation="group" #rebalanceFade="fade" #rebalanceSlide="slide" appFadeAnimation appSlideAnimation class="order-1 flex justify-center sm:order-2 sm:justify-end" triggerOnce [appAnimationGroup]="[rebalanceSlide, rebalanceFade]" [appInViewTrigger]="rebalanceAnimation">
-			<img alt="Interreg Central Europe - Co-funded by the European Union - Digi-B-Well" class="object-contain" height="133" ngSrc="images/logo-project.webp" priority width="200" />
-		</div>
-
-		<a #logoAnimation="group" #logoFade="fade" #logoSlide="slide" appFadeAnimation appSlideAnimation class="order-2 sm:order-1" routerLink="/" slideDistance="-50%" triggerOnce [appAnimationGroup]="[logoSlide, logoFade]" [appInViewTrigger]="logoAnimation">
+<header class="w-full overflow-x-hidden bg-white px-6 py-4 md:px-12">
+	<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4">
+		<a #logoAnimation="group" #logoFade="fade" #logoSlide="slide" appFadeAnimation appSlideAnimation routerLink="/" slideDistance="-25%" triggerOnce [appAnimationGroup]="[logoSlide, logoFade]" [appInViewTrigger]="logoAnimation">
 			<p class="text-rebalance-heading text-ink">re : balance</p>
 		</a>
+
+		<div #rebalanceAnimation="group" #rebalanceFade="fade" #rebalanceSlide="slide" appFadeAnimation appSlideAnimation class="flex w-48 justify-center sm:w-72 lg:w-96" slideDistance="25%" triggerOnce [appAnimationGroup]="[rebalanceSlide, rebalanceFade]" [appInViewTrigger]="rebalanceAnimation">
+			<img alt="Interreg Central Europe - Co-funded by the European Union - Digi-B-Well" class="object-contain" height="533" ngSrc="images/logo-project.jpg" priority width="1256" />
+		</div>
 	</div>
 </header>
