@@ -14,6 +14,7 @@ export default defineConfig([
 			"simple-import-sort": simpleImportSort,
 		},
 		rules: {
+			"no-unused-vars": "off",
 			"@angular-eslint/directive-selector": [
 				"error",
 				{
@@ -42,6 +43,21 @@ export default defineConfig([
 					prefer: "type-imports",
 					disallowTypeAnnotations: true,
 					fixStyle: "separate-type-imports",
+				},
+			],
+			"@typescript-eslint/no-unused-vars": [
+				"error",
+				{
+					args: "all",
+					argsIgnorePattern: "^_",
+					caughtErrors: "all",
+					caughtErrorsIgnorePattern: "^_",
+					destructuredArrayIgnorePattern: "^_",
+					varsIgnorePattern: "^_",
+					ignoreRestSiblings: true,
+					enableAutofixRemoval: {
+						imports: true,
+					},
 				},
 			],
 			"@typescript-eslint/no-unused-expressions": [
@@ -73,7 +89,14 @@ export default defineConfig([
 	{
 		files: ["**/*.html"],
 		extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
-		rules: {},
+		rules: {
+			"@angular-eslint/template/attributes-order": [
+				"error",
+				{
+					alphabetical: true,
+				},
+			],
+		},
 	},
 	// Must be last to override conflicting formatting rules in both TS and HTML
 	eslintPluginPrettierRecommended,

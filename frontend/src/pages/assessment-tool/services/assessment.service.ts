@@ -1,4 +1,4 @@
-import { effect, Injectable, signal } from "@angular/core";
+import { effect, Service, signal } from "@angular/core";
 
 import { AssessmentLanguage, getAssessmentSections, ParticipantType } from "@/pages/assessment-tool/store";
 
@@ -7,9 +7,7 @@ import type { Signal, WritableSignal } from "@angular/core";
 import type { AnswerOption, IQuestionGroup } from "@/pages/assessment-tool/store";
 import type { TLanguageCode, TParticipantType } from "@/pages/assessment-tool/store/assessment.type";
 
-@Injectable({
-	providedIn: "root",
-})
+@Service()
 export class AssessmentService {
 	private readonly _questionAnswers: WritableSignal<Record<string, AnswerOption>> = signal<Record<string, AnswerOption>>({});
 	private readonly _participantType: WritableSignal<TParticipantType> = signal<TParticipantType>(ParticipantType.Employee);

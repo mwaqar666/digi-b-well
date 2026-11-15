@@ -8,6 +8,8 @@
 	"useTabs": true,
 	"bracketSpacing": true,
 	"arrowParens": "always",
+	"tailwindStylesheet": "./src/styles/tailwind.css",
+	"plugins": ["prettier-plugin-tailwindcss"],
 	"overrides": [
 		{
 			"files": "*.html",

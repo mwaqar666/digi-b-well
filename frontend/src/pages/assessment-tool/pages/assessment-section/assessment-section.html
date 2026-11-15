@@ -1,10 +1,10 @@
-<section class="flex flex-col p-8 md:p-12 xl:h-screen radial-glow assessment-section relative">
-	<div class="flex flex-col gap-6 shrink-0 relative z-10">
+<section class="radial-glow assessment-section relative flex flex-col p-8 md:p-12 xl:h-screen">
+	<div class="relative z-10 flex shrink-0 flex-col gap-6">
 		@if (sectionTitle()) {
-			<div [appAnimationSequence]="[revealTitle, slideScaleTitle]" #sectionTitleAnimation="sequence" class="flex justify-center shrink-0">
-				<div appSlideAnimation [slideDirection]="slideDirection.SLIDE_VERTICAL" slideDistance="calc(50vh - 100%)" #slideTitle="slide">
-					<div appScaleAnimation [scaleFrom]="3" [scaleTo]="1.5" #scaleTitle="scale" [appAnimationGroup]="[slideTitle, scaleTitle]" #slideScaleTitle="group">
-						<p appRevealAnimation #revealTitle="reveal" class="font-heading font-bold text-xl lg:text-3xl text-white w-fit">{{ sectionTitle() }}</p>
+			<div #sectionTitleAnimation="sequence" class="flex shrink-0 justify-center" [appAnimationSequence]="[revealTitle, slideScaleTitle]">
+				<div #slideTitle="slide" appSlideAnimation slideDistance="calc(50vh - 100%)" [slideDirection]="slideDirection.SLIDE_VERTICAL">
+					<div #scaleTitle="scale" #slideScaleTitle="group" appScaleAnimation [appAnimationGroup]="[slideTitle, scaleTitle]" [scaleFrom]="3" [scaleTo]="1.5">
+						<p #revealTitle="reveal" appRevealAnimation class="w-fit font-heading text-xl font-bold text-white lg:text-3xl">{{ sectionTitle() }}</p>
 					</div>
 				</div>
 			</div>
@@ -13,9 +13,9 @@
 		@let activeQuestionGroup = questionGroups().at(questionGroupIndex());
 
 		@if (activeQuestionGroup) {
-			<div [appAnimationSequence]="[revealGroupTitle, slideGroupTitle]" #questionGroupTitleAnimation="sequence" class="flex justify-center shrink-0">
-				<div appSlideAnimation [slideDirection]="slideDirection.SLIDE_VERTICAL" slideDistance="calc(50vh - 300%)" #slideGroupTitle="slide" class="w-full">
-					<p appRevealAnimation #revealGroupTitle="reveal" class="font-heading text-white font-bold lg:text-2xl w-fit mx-auto">{{ activeQuestionGroup.questionGroupTitle }}</p>
+			<div #questionGroupTitleAnimation="sequence" class="flex shrink-0 justify-center" [appAnimationSequence]="[revealGroupTitle, slideGroupTitle]">
+				<div #slideGroupTitle="slide" appSlideAnimation class="w-full" slideDistance="calc(50vh - 300%)" [slideDirection]="slideDirection.SLIDE_VERTICAL">
+					<p #revealGroupTitle="reveal" appRevealAnimation class="mx-auto w-fit font-heading font-bold text-white lg:text-2xl">{{ activeQuestionGroup.questionGroupTitle }}</p>
 				</div>
 			</div>
 		}
@@ -25,17 +25,17 @@
 		@let activeQuestion = activeQuestionGroup.questionGroupQuestions.at(questionIndex());
 
 		@if (activeQuestion) {
-			<div class="flex-1 flex flex-col justify-center items-center w-full min-h-0">
-				<div appRevealAnimation [revealDirection]="revealDirection.RIGHT" #questionAnimation="reveal" class="w-full 3xl:w-3/4 flex items-center justify-between gap-4 md:gap-8">
-					<button (click)="navigateToQuestion(-1)" [disabled]="isFirstQuestion()" class="flex justify-center items-center rounded-full border-2 border-[#FFFFFF] h-12 w-12 lg:h-16 lg:w-16 hover:bg-white text-white cursor-pointer hover:text-[#20B5A4] transition-colors duration-200 shrink-0 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed">
+			<div class="flex min-h-0 w-full flex-1 flex-col items-center justify-center">
+				<div #questionAnimation="reveal" appRevealAnimation class="flex w-full items-center justify-between gap-4 md:gap-8 3xl:w-3/4" [revealDirection]="revealDirection.RIGHT">
+					<button class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFFFFF] text-white transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white lg:h-16 lg:w-16" [disabled]="isFirstQuestion()" (click)="navigateToQuestion(-1)">
 						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_left"></mat-icon>
 					</button>
 
 					<div class="fle x-1 w-full min-w-0">
-						<app-question-box [question]="activeQuestion" [questionIndex]="questionNumber()" [questionCount]="activeQuestionGroup.questionGroupQuestions.length" [selectedAnswer]="questionAnswers()[activeQuestion.questionId]" (answerSelected)="onAnswerSelected($event)" />
+						<app-question-box [question]="activeQuestion" [questionCount]="activeQuestionGroup.questionGroupQuestions.length" [questionIndex]="questionNumber()" [selectedAnswer]="questionAnswers()[activeQuestion.questionId]" (answerSelected)="onAnswerSelected($event)" />
 					</div>
 
-					<button (click)="navigateToQuestion(1)" [disabled]="isLastQuestion()" class="flex justify-center items-center rounded-full border-2 border-[#FFFFFF] h-12 w-12 lg:h-16 lg:w-16 hover:bg-white text-white cursor-pointer hover:text-[#20B5A4] transition-colors duration-200 shrink-0 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed">
+					<button class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFFFFF] text-white transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white lg:h-16 lg:w-16" [disabled]="isLastQuestion()" (click)="navigateToQuestion(1)">
 						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_right"></mat-icon>
 					</button>
 				</div>
@@ -44,8 +44,8 @@
 	}
 
 	<!-- Progress Bar -->
-	<div class="flex-none w-full md:w-3/4 lg:w-2/3 xl:w-1/2 mx-auto mt-auto pt-8 pb-4 relative z-10">
-		<div class="w-full h-1.5 rounded-full bg-white/30 overflow-hidden shadow-inner">
+	<div class="relative z-10 mx-auto mt-auto w-full flex-none pt-8 pb-4 md:w-3/4 lg:w-2/3 xl:w-1/2">
+		<div class="h-1.5 w-full overflow-hidden rounded-full bg-white/30 shadow-inner">
 			<div class="h-full bg-white transition-all duration-500 ease-out" [style.width.%]="sectionProgress()"></div>
 		</div>
 	</div>
