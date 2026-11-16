@@ -1,14 +1,21 @@
-import { Injectable } from "@angular/core";
+import { Service } from "@angular/core";
 
 import type { OnDestroy } from "@angular/core";
 import type { Subscription } from "rxjs";
 
-@Injectable()
+import type { Optional } from "@/types";
+
+@Service()
 export class ComponentService implements OnDestroy {
 	private readonly subscriptions: Subscription[] = [];
 
 	public ngOnDestroy(): void {
-		this.subscriptions.forEach((subscription: Subscription): void => subscription.unsubscribe());
+		while (this.subscriptions.length > 0) {
+			const subscription: Optional<Subscription> = this.subscriptions.pop();
+			if (!subscription) return;
+
+			subscription.unsubscribe();
+		}
 	}
 
 	public unsubscribeWhenDone(subscription: Subscription): void {
