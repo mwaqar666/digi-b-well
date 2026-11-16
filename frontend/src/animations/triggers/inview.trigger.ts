@@ -1,66 +1,83 @@
-import { booleanAttribute, Directive, ElementRef, inject, input } from "@angular/core";
-import { outputToObservable } from "@angular/core/rxjs-interop";
-import { take } from "rxjs";
+import { booleanAttribute, Directive, effect, ElementRef, inject, input } from "@angular/core";
 
-import type { InputSignal, InputSignalWithTransform, OnDestroy, OnInit } from "@angular/core";
+import type { InputSignal, InputSignalWithTransform, OutputRefSubscription } from "@angular/core";
 
 import type { IAnimation } from "@/animations/types";
+import type { Nullable } from "@/types";
 
 @Directive({
 	selector: "[appInViewTrigger]",
 })
-export class InViewTrigger implements OnInit, OnDestroy {
+export class InViewTrigger {
 	public readonly appInViewTrigger: InputSignal<IAnimation> = input.required();
 	public readonly triggerOnce: InputSignalWithTransform<boolean, string> = input<boolean, string>(false, { transform: booleanAttribute });
+	public readonly threshold: InputSignal<number> = input<number>(0.25);
 
 	private readonly el: ElementRef = inject(ElementRef);
 
-	private observer: IntersectionObserver | null = null;
-	private isAnimating = false;
+	private observer: Nullable<IntersectionObserver> = null;
+	private finishSubscription: Nullable<OutputRefSubscription> = null;
+	private hasEnteredViewport = false;
 
-	public ngOnInit(): void {
-		this.createIntersectionObserver();
+	public constructor() {
+		effect((onCleanup) => {
+			this.initializeObserver();
+
+			onCleanup(() => this.cleanup());
+		});
 	}
 
-	public ngOnDestroy(): void {
-		this.removeIntersectionObserver();
-	}
+	private initializeObserver(): void {
+		const animation = this.appInViewTrigger();
+		const threshold = this.threshold();
 
-	private createIntersectionObserver(): void {
-		const observerOptions: IntersectionObserverInit = { threshold: 0.2 };
+		this.hasEnteredViewport = false;
 
-		this.observer = new IntersectionObserver((entries) => entries.forEach((entry) => this.animateEachEntry(entry)), observerOptions);
-
+		this.finishSubscription = animation.animationFinish.subscribe(() => this.handleAnimationFinish());
+		this.observer = new IntersectionObserver((entries) => this.handleEntries(entries), { threshold });
 		this.observer.observe(this.el.nativeElement);
 	}
 
-	private animateEachEntry(entry: IntersectionObserverEntry): void {
-		if (this.isAnimating) return;
-
+	private handleEntries(entries: IntersectionObserverEntry[]): void {
 		const animation = this.appInViewTrigger();
+		const triggerOnce = this.triggerOnce();
 
-		this.isAnimating = true;
+		for (const entry of entries) {
+			if (entry.isIntersecting) {
+				this.hasEnteredViewport = true;
+				animation.animateForward();
+				continue;
+			}
 
-		this.handleOnEachAnimationFinish(animation);
-
-		entry.isIntersecting ? animation.animateForward() : animation.animateBackward();
+			if (this.hasEnteredViewport && !triggerOnce) {
+				animation.animateBackward();
+			}
+		}
 	}
 
-	private handleOnEachAnimationFinish(animation: IAnimation): void {
-		outputToObservable(animation.animationFinish)
-			.pipe(take(1))
-			.subscribe(() => {
-				if (this.triggerOnce()) this.removeIntersectionObserver();
-
-				this.isAnimating = false;
-			});
+	private handleAnimationFinish(): void {
+		if (this.triggerOnce() && this.hasEnteredViewport) {
+			this.disconnectObserver();
+		}
 	}
 
-	private removeIntersectionObserver(): void {
+	private cleanup(): void {
+		this.disconnectObserver();
+		this.unsubscribeFinish();
+		this.hasEnteredViewport = false;
+	}
+
+	private disconnectObserver(): void {
 		if (!this.observer) return;
 
 		this.observer.disconnect();
-
 		this.observer = null;
+	}
+
+	private unsubscribeFinish(): void {
+		if (!this.finishSubscription) return;
+
+		this.finishSubscription.unsubscribe();
+		this.finishSubscription = null;
 	}
 }

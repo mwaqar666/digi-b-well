@@ -11,7 +11,7 @@ import { AssessmentService } from "@/pages/assessment-tool/services";
 import type { Signal, WritableSignal } from "@angular/core";
 import type { Observable } from "rxjs";
 
-import type { IAnimation } from "@/animations/types";
+import type { IAnimation, TAnimationDirection } from "@/animations/types";
 import type { AnswerOption } from "@/pages/assessment-tool/store";
 import type { IQuestionGroup, ISection } from "@/pages/assessment-tool/store";
 import type { Nullable, Optional } from "@/types";
@@ -159,19 +159,19 @@ export class AssessmentSection {
 		this.router.navigate(newSection ? ["/assessment-tool/section", newSection.sectionId] : ["/assessment-tool/result"]);
 	}
 
-	private animateQuestion(direction: "forward" | "backward"): Observable<void> {
+	private animateQuestion(direction: TAnimationDirection): Observable<void> {
 		return this.animate(this.questionAnimation(), direction);
 	}
 
-	private animateSectionTitle(direction: "forward" | "backward"): Observable<void> {
+	private animateSectionTitle(direction: TAnimationDirection): Observable<void> {
 		return this.animate(this.sectionTitleAnimation(), direction);
 	}
 
-	private animateQuestionGroupTitle(direction: "forward" | "backward"): Observable<void> {
+	private animateQuestionGroupTitle(direction: TAnimationDirection): Observable<void> {
 		return this.animate(this.questionGroupTitleAnimation(), direction);
 	}
 
-	private animate(animation: Optional<IAnimation>, direction: "forward" | "backward"): Observable<void> {
+	private animate(animation: Optional<IAnimation>, direction: TAnimationDirection): Observable<void> {
 		if (!animation) return EMPTY;
 
 		const onFinish = outputToObservable(animation.animationFinish).pipe(take(1));

@@ -23,9 +23,6 @@ export class SlideAnimation extends AbstractAnimation {
 
 		const slideAxis = direction === SlideDirection.SLIDE_VERTICAL ? "translateY" : "translateX";
 
-		return {
-			in: [{ transform: `${slideAxis}(${distance})` }, { transform: `${slideAxis}(0)` }],
-			out: [{ transform: `${slideAxis}(0)` }, { transform: `${slideAxis}(${distance})` }],
-		};
+		return [{ transform: `${slideAxis}(${distance})` }, { transform: `${slideAxis}(0)` }];
 	});
 }

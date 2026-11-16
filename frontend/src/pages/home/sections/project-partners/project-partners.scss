@@ -1,0 +1,16 @@
+.project-partners {
+	--partner-scroll-speed: 30s;
+
+	@keyframes partner-marquee {
+		0% {
+			transform: translateX(0);
+		}
+		100% {
+			transform: translateX(-50%);
+		}
+	}
+
+	.animate-partner-marquee {
+		animation: partner-marquee var(--partner-scroll-speed) linear infinite;
+	}
+}

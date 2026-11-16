@@ -12,8 +12,5 @@ export class FadeAnimation extends AbstractAnimation {
 	public readonly fadeFrom: InputSignal<number> = input<number>(0);
 	public readonly fadeTo: InputSignal<number> = input<number>(1);
 
-	protected override readonly keyframes = computed(() => ({
-		in: [{ opacity: `${this.fadeFrom()}` }, { opacity: `${this.fadeTo()}` }],
-		out: [{ opacity: `${this.fadeTo()}` }, { opacity: `${this.fadeFrom()}` }],
-	}));
+	protected override readonly keyframes = computed(() => [{ opacity: `${this.fadeFrom()}` }, { opacity: `${this.fadeTo()}` }]);
 }

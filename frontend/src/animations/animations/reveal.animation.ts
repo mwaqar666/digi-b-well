@@ -30,9 +30,6 @@ export class RevealAnimation extends AbstractAnimation {
 		const clipBottom = dir === RevealDirection.BOTTOM || dir === RevealDirection.BOTTOM_LEFT || dir === RevealDirection.BOTTOM_RIGHT ? "100%" : "0";
 		const clipTop = dir === RevealDirection.TOP || dir === RevealDirection.TOP_LEFT || dir === RevealDirection.TOP_RIGHT ? "100%" : "0";
 
-		return {
-			in: [{ clipPath: `inset(${clipTop} ${clipRight} ${clipBottom} ${clipLeft})` }, { clipPath: `inset(0 0 0 0)` }],
-			out: [{ clipPath: `inset(0 0 0 0)` }, { clipPath: `inset(${clipTop} ${clipRight} ${clipBottom} ${clipLeft})` }],
-		};
+		return [{ clipPath: `inset(${clipTop} ${clipRight} ${clipBottom} ${clipLeft})` }, { clipPath: `inset(0 0 0 0)` }];
 	});
 }

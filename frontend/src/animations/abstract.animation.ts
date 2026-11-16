@@ -1,88 +1,91 @@
-import { computed, DestroyRef, Directive, ElementRef, inject, input, output, signal } from "@angular/core";
+import { computed, Directive, ElementRef, inject, input, output } from "@angular/core";
 
-import type { InputSignal, OnInit, OutputEmitterRef, Signal, WritableSignal } from "@angular/core";
+import type { InputSignal, OnDestroy, OutputEmitterRef, Signal } from "@angular/core";
 
-import type { IAnimation, IAnimationKeyframes, TTimingFunction } from "@/animations/types";
-import type { Dictionary } from "@/types";
+import type { IAnimation, TAnimationDirection, TAnimationKeyframes, TTimingFunction } from "@/animations/types";
+import type { Dictionary, Nullable } from "@/types";
 
 @Directive({
 	host: { "[style]": "elementStyles()" },
 })
-export abstract class AbstractAnimation implements OnInit, IAnimation {
+export abstract class AbstractAnimation implements OnDestroy, IAnimation {
 	public readonly duration: InputSignal<number> = input<number>(750);
 	public readonly easing: InputSignal<TTimingFunction> = input<TTimingFunction>("ease-out");
-	public readonly initialState: InputSignal<"in" | "out"> = input<"in" | "out">("in");
+	public readonly initialState: InputSignal<TAnimationDirection> = input<TAnimationDirection>("forward");
 
 	public readonly animationStart: OutputEmitterRef<void> = output<void>();
 	public readonly animationFinish: OutputEmitterRef<void> = output<void>();
 
-	protected abstract readonly keyframes: Signal<IAnimationKeyframes>;
+	protected abstract readonly keyframes: Signal<TAnimationKeyframes>;
 
 	protected readonly elementStyles: Signal<Dictionary<string, string>> = computed(() => {
-		const keyframes = this.keyframes();
-		const currentState = this.currentState();
+		const forwardKeyFrames = this.keyframes()[0] ?? {};
+		const backwardKeyFrames = this.keyframes().at(-1) ?? {};
 
-		const inStateKeyframes = keyframes.in[0] ?? {};
-		const outStateKeyframes = keyframes.out[0] ?? {};
-
-		return currentState === "in" ? inStateKeyframes : outStateKeyframes;
+		return this.initialState() === "forward" ? forwardKeyFrames : backwardKeyFrames;
 	});
 
-	private readonly destroyRef: DestroyRef = inject(DestroyRef);
 	private readonly elementRef: ElementRef<HTMLElement> = inject(ElementRef<HTMLElement>);
 
-	private readonly isDestroyed: WritableSignal<boolean> = signal(false);
-	private readonly currentState: WritableSignal<"in" | "out"> = signal("in");
+	private isDestroyed = false;
+	private currentAnimation: Nullable<Animation> = null;
+	private currentDirection: Nullable<TAnimationDirection> = null;
+	private settledDirection: Nullable<TAnimationDirection> = null;
 
-	private activeAnimation: Animation | null = null;
+	public ngOnDestroy(): void {
+		this.isDestroyed = true;
 
-	public constructor() {
-		this.destroyRef.onDestroy(() => {
-			this.isDestroyed.set(true);
-			this.elementRef.nativeElement.getAnimations().forEach((animation) => animation.cancel());
-		});
-	}
-
-	public ngOnInit(): void {
-		this.currentState.set(this.initialState());
+		if (this.currentAnimation) this.currentAnimation.cancel();
 	}
 
 	public animateForward(): void {
-		const frames = this.keyframes().in;
+		const keyFrames = this.keyframes();
 
-		this.animateElement(frames, "out");
+		this.animateElement(keyFrames, "forward");
 	}
 
 	public animateBackward(): void {
-		const frames = this.keyframes().out;
+		const keyFrames = this.keyframes().toReversed();
 
-		this.animateElement(frames, "in");
+		this.animateElement(keyFrames, "backward");
 	}
 
-	private animateElement(frames: Dictionary<string, string>[], finalState: "in" | "out"): void {
-		if (this.activeAnimation) {
-			this.activeAnimation.cancel();
+	private animateElement(keyFrames: Dictionary<string, string>[], direction: TAnimationDirection): void {
+		this.settledDirection ??= this.initialState() === "forward" ? "backward" : "forward";
+
+		if (this.currentAnimation && this.currentDirection === direction) return;
+		if (!this.currentAnimation && this.settledDirection === direction) return;
+
+		if (this.currentAnimation) {
+			this.currentDirection = direction;
+			this.currentAnimation.reverse();
+
+			return;
 		}
 
-		this.animationStart.emit();
+		this.currentDirection = direction;
 
-		this.activeAnimation = this.elementRef.nativeElement.animate(frames, this.getAnimationOptions());
+		const animationKeyFrames = new KeyframeEffect(this.elementRef.nativeElement, keyFrames, this.animationOptions());
+		this.currentAnimation = new Animation(animationKeyFrames);
 
-		this.activeAnimation.finished
+		this.currentAnimation.finished
 			.then(() => {
-				if (this.isDestroyed()) return;
+				if (this.isDestroyed) return;
 
-				this.activeAnimation = null;
-				this.currentState.set(finalState);
-
+				this.settledDirection = direction;
+				this.currentAnimation = null;
+				this.currentDirection = null;
 				this.animationFinish.emit();
 			})
 			.catch(() => {
 				// Gracefully catch the AbortError naturally thrown when .cancel() is explicitly called!
 			});
+
+		this.animationStart.emit();
+		this.currentAnimation.play();
 	}
 
-	private getAnimationOptions(): KeyframeAnimationOptions {
+	private animationOptions(): KeyframeAnimationOptions {
 		return {
 			duration: this.duration(),
 			easing: this.easing(),
