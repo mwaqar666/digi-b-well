@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
             LanguageSeeder::class,
             ParticipantTypeSeeder::class,
             SectionSeeder::class,
+            QuestionGroupSeeder::class,
+            QuestionSeeder::class,
+            AnswerOptionSeeder::class,
         ]);
     }
 }

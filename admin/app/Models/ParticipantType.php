@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\WithoutTimestamps;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(["code"])]
 #[WithoutTimestamps]
@@ -20,5 +21,10 @@ class ParticipantType extends Model
     public function sections(): BelongsToMany
     {
         return $this->belongsToMany(Section::class, "participant_type_sections", "pt_id", "section_id", "pt_id", "section_id")->orderBy("sort_order");
+    }
+
+    public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class, "pt_id", "pt_id")->orderBy("sort_order");
     }
 }

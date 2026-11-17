@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create("sections", function (Blueprint $table) {
             $table->unsignedTinyInteger("section_id")->autoIncrement()->primary();
             $table->string("code", 50)->unique();
-            $table->integer("sort_order");
+            $table->unsignedTinyInteger("sort_order");
             $table->boolean("is_active")->default(false);
             $table->timestamp("created_at")->useCurrent();
             $table->timestamp("updated_at")->useCurrent()->useCurrentOnUpdate();

@@ -33,6 +33,11 @@ class Section extends Model
         return $this->belongsToMany(ParticipantType::class, "participant_type_sections", "section_id", "pt_id", "section_id", "pt_id");
     }
 
+    public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class, "section_id", "section_id")->orderBy("sort_order");
+    }
+
     public function translations(): HasMany
     {
         return $this->hasMany(SectionTranslation::class, "section_id", "section_id");

@@ -5,24 +5,30 @@ namespace Database\Seeders;
 use App\Models\Language;
 use App\Models\ParticipantType;
 use App\Models\Section;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Collection;
 
 class SectionSeeder extends Seeder
 {
+    use WithoutModelEvents;
+
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        /** @var Collection<Language> $languages */
         $languages = Language::select("code")->get();
 
-        $participantTypeManager = ParticipantType::whereCode(ParticipantType::MANAGER)->select("pt_id")->firstOrFail();
-        $participantTypeEmployee = ParticipantType::whereCode(ParticipantType::EMPLOYEE)->select("pt_id")->firstOrFail();
+        /** @var Collection<ParticipantType> $participantTypes */
+        $participantTypes = ParticipantType::select(["pt_id", "code"])->get();
 
         $sections = [
             [
                 "section" => ["code" => "technological", "sort_order" => 1, "is_active" => true],
-                "translations" => $languages->map(function ($language) {
+                "participantTypes" => $participantTypes,
+                "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
                         "en" => ["title" => "Technological Level", "description" => "Technological Level"],
                         "hr" => ["title" => "Tehnološka razina", "description" => "Tehnološka razina"],
@@ -30,16 +36,16 @@ class SectionSeeder extends Seeder
                         "sk" => ["title" => "Technologická úroveň", "description" => "Technologická úroveň"],
                         "pl" => ["title" => "Poziom technologiczny", "description" => "Poziom technologiczny"],
                         "de" => ["title" => "Technologisches Niveau", "description" => "Technologisches Niveau"],
-                        "it" => ["title" => "Technological Level", "description" => "Technological Level"],
+                        "it" => ["title" => "Livello tecnologico", "description" => "Livello tecnologico"],
                     };
 
                     return ["language_code" => $language->code, ...$translation];
                 }),
-                "participantTypes" => [$participantTypeEmployee, $participantTypeManager],
             ],
             [
                 "section" => ["code" => "individual", "sort_order" => 2, "is_active" => true],
-                "translations" => $languages->map(function ($language) {
+                "participantTypes" => $participantTypes,
+                "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
                         "en" => ["title" => "Individual Level", "description" => "Individual Level"],
                         "hr" => ["title" => "Individualna razina", "description" => "Individualna razina"],
@@ -47,16 +53,16 @@ class SectionSeeder extends Seeder
                         "sk" => ["title" => "Individuálna úroveň", "description" => "Individuálna úroveň"],
                         "pl" => ["title" => "Poziom indywidualny", "description" => "Poziom indywidualny"],
                         "de" => ["title" => "Individuelle Ebene", "description" => "Individuelle Ebene"],
-                        "it" => ["title" => "Individual Level", "description" => "Individual Level"],
+                        "it" => ["title" => "Livello individuale", "description" => "Livello individuale"],
                     };
 
                     return ["language_code" => $language->code, ...$translation];
                 }),
-                "participantTypes" => [$participantTypeEmployee, $participantTypeManager],
             ],
             [
                 "section" => ["code" => "group", "sort_order" => 3, "is_active" => true],
-                "translations" => $languages->map(function ($language) {
+                "participantTypes" => $participantTypes,
+                "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
                         "en" => ["title" => "Group Level", "description" => "Group Level"],
                         "hr" => ["title" => "Grupna razina", "description" => "Grupna razina"],
@@ -64,16 +70,16 @@ class SectionSeeder extends Seeder
                         "sk" => ["title" => "Skupinová úroveň", "description" => "Skupinová úroveň"],
                         "pl" => ["title" => "Poziom grupowy", "description" => "Poziom grupowy"],
                         "de" => ["title" => "Gruppenebene", "description" => "Gruppenebene"],
-                        "it" => ["title" => "Group Level", "description" => "Group Level"],
+                        "it" => ["title" => "Livello di gruppo", "description" => "Livello di gruppo"],
                     };
 
                     return ["language_code" => $language->code, ...$translation];
                 }),
-                "participantTypes" => [$participantTypeEmployee, $participantTypeManager],
             ],
             [
-                "section" => ["code" => "leadership", "sort_order" => 1, "is_active" => true],
-                "translations" => $languages->map(function ($language) {
+                "section" => ["code" => "leadership", "sort_order" => 4, "is_active" => true],
+                "participantTypes" => $participantTypes,
+                "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
                         "en" => ["title" => "Leadership Level", "description" => "Leadership Level"],
                         "hr" => ["title" => "Razina vodstva", "description" => "Razina vodstva"],
@@ -81,16 +87,16 @@ class SectionSeeder extends Seeder
                         "sk" => ["title" => "Úroveň vedenia", "description" => "Úroveň vedenia"],
                         "pl" => ["title" => "Poziom przywództwa", "description" => "Poziom przywództwa"],
                         "de" => ["title" => "Führungsebene", "description" => "Führungsebene"],
-                        "it" => ["title" => "Leadership Level", "description" => "Leadership Level"],
+                        "it" => ["title" => "Livello di leadership", "description" => "Livello di leadership"],
                     };
 
                     return ["language_code" => $language->code, ...$translation];
                 }),
-                "participantTypes" => [$participantTypeEmployee, $participantTypeManager],
             ],
             [
-                "section" => ["code" => "organizational", "sort_order" => 2, "is_active" => true],
-                "translations" => $languages->map(function ($language) {
+                "section" => ["code" => "organizational", "sort_order" => 5, "is_active" => true],
+                "participantTypes" => $participantTypes,
+                "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
                         "en" => ["title" => "Organizational Level", "description" => "Organizational Level"],
                         "hr" => ["title" => "Organizacijska razina", "description" => "Organizacijska razina"],
@@ -98,16 +104,16 @@ class SectionSeeder extends Seeder
                         "sk" => ["title" => "Organizačná úroveň", "description" => "Organizačná úroveň"],
                         "pl" => ["title" => "Poziom organizacyjny", "description" => "Poziom organizacyjny"],
                         "de" => ["title" => "Organisationsebene", "description" => "Organisationsebene"],
-                        "it" => ["title" => "Organizational Level", "description" => "Organizational Level"],
+                        "it" => ["title" => "Livello organizzativo", "description" => "Livello organizzativo"],
                     };
 
                     return ["language_code" => $language->code, ...$translation];
                 }),
-                "participantTypes" => [$participantTypeEmployee, $participantTypeManager],
             ],
             [
-                "section" => ["code" => "overarching", "sort_order" => 3, "is_active" => true],
-                "translations" => $languages->map(function ($language) {
+                "section" => ["code" => "overarching", "sort_order" => 6, "is_active" => true],
+                "participantTypes" => $participantTypes->where("code", ParticipantType::MANAGER),
+                "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
                         "en" => ["title" => "Overarching Level", "description" => "Overarching Level"],
                         "hr" => ["title" => "Sveobuhvatna razina", "description" => "Sveobuhvatna razina"],
@@ -115,12 +121,11 @@ class SectionSeeder extends Seeder
                         "sk" => ["title" => "Celková úroveň", "description" => "Celková úroveň"],
                         "pl" => ["title" => "Poziom nadrzędny", "description" => "Poziom nadrzędny"],
                         "de" => ["title" => "Übergreifende Ebene", "description" => "Übergreifende Ebene"],
-                        "it" => ["title" => "Overarching Level", "description" => "Overarching Level"],
+                        "it" => ["title" => "Livello sovraordinato", "description" => "Livello sovraordinato"],
                     };
 
                     return ["language_code" => $language->code, ...$translation];
                 }),
-                "participantTypes" => [$participantTypeManager],
             ],
         ];
 
