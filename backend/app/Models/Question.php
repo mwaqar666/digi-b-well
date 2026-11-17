@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\IsActiveScope;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+#[ScopedBy(IsActiveScope::class)]
 #[Fillable(["pt_id", "section_id", "qg_id", "sort_order", "is_active"])]
 #[Table(name: "questions", key: "question_id", keyType: "int")]
 class Question extends Model
