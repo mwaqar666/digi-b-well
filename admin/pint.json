@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open-southeners/vscode-laravel-pint/refs/heads/main/pint-schema.json",
+  "preset": "laravel",
+  "rules": {
+    "line_ending": true,
+    "single_quote": false,
+    "trailing_comma_in_multiline": {
+      "elements": ["arrays", "arguments", "parameters", "match", "array_destructuring"]
+    },
+    "space_after_semicolon": true,
+    "no_empty_statement": true,
+    "no_singleline_whitespace_before_semicolons": true
+  }
+}

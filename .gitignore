@@ -8,6 +8,10 @@ build/
 tmp/
 out-tsc/
 bazel-out/
+public/build
+public/fonts-manifest.dev.json
+public/hot
+public/storage
 
 # ------------------------------------------------------------------------------
 # Dependencies & Package Managers
@@ -17,6 +21,12 @@ node_modules/
 vendor/
 npm-debug.log
 yarn-error.log
+auth.json
+
+# ------------------------------------------------------------------------------
+# Logs
+# ------------------------------------------------------------------------------
+*.log
 
 # ------------------------------------------------------------------------------
 # IDEs & Editors
@@ -35,6 +45,12 @@ yarn-error.log
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/mcp.json
+.codex
+.cursor
+.nova
+.zed
+.phpactor.json
+_ide_helper.php
 
 # ------------------------------------------------------------------------------
 # Frameworks, Testing & Caches
@@ -44,14 +60,22 @@ yarn-error.log
 typings/
 coverage/
 __screenshots__/
+connect.lock
+.phpunit.result.cache
+.phpunit.cache
+storage/pail
+Homestead.json
+Homestead.yaml
 testem.log
 libpeerconnection.log
-connect.lock
 
 # ------------------------------------------------------------------------------
 # Environment & Secrets
 # ------------------------------------------------------------------------------
 .env
+.env.backup
+.env.production
+/storage/*.key
 
 # ------------------------------------------------------------------------------
 # Operating System Files

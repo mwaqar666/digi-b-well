@@ -12,5 +12,5 @@ export class ScaleAnimation extends AbstractAnimation {
 	public readonly scaleFrom: InputSignal<number> = input<number>(2);
 	public readonly scaleTo: InputSignal<number> = input<number>(1);
 
-	protected override readonly keyframes = computed(() => [{ transform: `scale(${this.scaleFrom()})` }, { transform: `scale(${this.scaleTo()})` }]);
+	protected override readonly keyframes = computed(() => [{ scale: `${this.scaleFrom()}` }, { scale: `${this.scaleTo()}` }]);
 }

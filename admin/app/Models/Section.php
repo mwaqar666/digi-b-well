@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+#[Fillable(["code", "sort_order", "is_active"])]
+#[Table(name: "sections", key: "section_id", keyType: "int")]
+class Section extends Model
+{
+    use SoftDeletes;
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            "is_active" => "boolean",
+        ];
+    }
+
+    public function participantTypes(): BelongsToMany
+    {
+        return $this->belongsToMany(ParticipantType::class, "participant_type_sections", "section_id", "pt_id", "section_id", "pt_id");
+    }
+
+    public function translations(): HasMany
+    {
+        return $this->hasMany(SectionTranslation::class, "section_id", "section_id");
+    }
+
+    public function translation(string $languageCode): HasOne
+    {
+        return $this->hasOne(SectionTranslation::class, "section_id", "section_id")->where("language_code", $languageCode);
+    }
+}

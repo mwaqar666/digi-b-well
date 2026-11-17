@@ -68,18 +68,14 @@ export abstract class AbstractAnimation implements OnDestroy, IAnimation {
 		const animationKeyFrames = new KeyframeEffect(this.elementRef.nativeElement, keyFrames, this.animationOptions());
 		this.currentAnimation = new Animation(animationKeyFrames);
 
-		this.currentAnimation.finished
-			.then(() => {
-				if (this.isDestroyed) return;
+		this.currentAnimation.finished.then(() => {
+			if (this.isDestroyed) return;
 
-				this.settledDirection = direction;
-				this.currentAnimation = null;
-				this.currentDirection = null;
-				this.animationFinish.emit();
-			})
-			.catch(() => {
-				// Gracefully catch the AbortError naturally thrown when .cancel() is explicitly called!
-			});
+			this.settledDirection = direction;
+			this.currentAnimation = null;
+			this.currentDirection = null;
+			this.animationFinish.emit();
+		});
 
 		this.animationStart.emit();
 		this.currentAnimation.play();
@@ -89,7 +85,7 @@ export abstract class AbstractAnimation implements OnDestroy, IAnimation {
 		return {
 			duration: this.duration(),
 			easing: this.easing(),
-			fill: "forwards",
+			fill: "both",
 		};
 	}
 }
