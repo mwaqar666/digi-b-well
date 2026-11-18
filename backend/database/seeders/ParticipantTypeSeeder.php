@@ -16,8 +16,8 @@ class ParticipantTypeSeeder extends Seeder
     public function run(): void
     {
         ParticipantType::insert([
-            ["code" => ParticipantType::EMPLOYEE],
-            ["code" => ParticipantType::MANAGER],
+            ["code" => ParticipantType::EMPLOYEE, "name" => "Employee", "description" => "Explore your personal digital wellbeing and identify areas for improvement."],
+            ["code" => ParticipantType::LEADER, "name" => "Leader", "description" => "Explore your team's digital wellbeing and support better workplace practices."],
         ]);
     }
 }

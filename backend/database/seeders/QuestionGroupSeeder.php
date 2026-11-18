@@ -55,11 +55,11 @@ class QuestionGroupSeeder extends Seeder
             ],
         ];
 
-        foreach ($questionGroups as $questionGroup) {
+        foreach ($questionGroups as $questionGroupContent) {
             /** @var QuestionGroup $questionGroup */
-            $questionGroup = QuestionGroup::create($questionGroup["questionGroup"]);
+            $questionGroup = QuestionGroup::create($questionGroupContent["questionGroup"]);
 
-            $questionGroup->translations()->createMany($questionGroup["translations"]);
+            $questionGroup->translations()->createMany($questionGroupContent["translations"]);
         }
     }
 }

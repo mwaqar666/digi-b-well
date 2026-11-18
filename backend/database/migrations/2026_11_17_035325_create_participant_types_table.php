@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create("participant_types", function (Blueprint $table) {
             $table->unsignedTinyInteger("pt_id")->autoIncrement()->primary();
             $table->string("code", 50)->unique();
+            $table->string("name", 100);
+            $table->text("description")->nullable();
         });
     }
 

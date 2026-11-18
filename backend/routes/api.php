@@ -1,10 +1,23 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\ParticipantTypeController;
+use App\Http\Controllers\SectionController;
 use Illuminate\Support\Facades\Route;
 
-Route::get("/user", function (Request $request) {
-    return $request->user();
-})->middleware("auth:sanctum");
+// Route::get("/user", function (Request $request) {
+//     return $request->user();
+// })->middleware("auth:sanctum");
 
-Route::get("/language", [\App\Http\Controllers\LanguageController::class, "index"]);
+Route::prefix("language")->controller(LanguageController::class)->group(function () {
+    Route::get("/", "index");
+});
+
+Route::prefix("participant-type")->controller(ParticipantTypeController::class)->group(function () {
+    Route::get("/", "index");
+});
+
+Route::prefix("section")->controller(SectionController::class)->group(function () {
+    Route::get("/{participantType:code}", "index");
+    Route::get("/{participantType:code}/{section:code}", "questions");
+});

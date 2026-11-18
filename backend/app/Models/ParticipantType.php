@@ -9,14 +9,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(["code"])]
+#[Fillable(["code", "name", "description"])]
 #[WithoutTimestamps]
 #[Table(name: "participant_types", key: "pt_id", keyType: "int")]
 class ParticipantType extends Model
 {
     public const string EMPLOYEE = "employee";
 
-    public const string MANAGER = "manager";
+    public const string LEADER = "leader";
 
     public function sections(): BelongsToMany
     {

@@ -28,7 +28,7 @@ class QuestionSeeder extends Seeder
         $questionGroupIds = QuestionGroup::pluck("qg_id", "code");
 
         $employeePtId = $participantTypeIds[ParticipantType::EMPLOYEE];
-        $managerPtId = $participantTypeIds[ParticipantType::MANAGER];
+        $leaderPtId = $participantTypeIds[ParticipantType::LEADER];
 
         $demandQgId = $questionGroupIds[QuestionGroup::DEMAND];
         $resourceQgId = $questionGroupIds[QuestionGroup::RESOURCE];
@@ -516,7 +516,7 @@ class QuestionSeeder extends Seeder
                     ],
                 ],
             ],
-            $managerPtId => [
+            $leaderPtId => [
                 "technological" => [
                     $demandQgId => [
                         [

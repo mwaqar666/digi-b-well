@@ -1,17 +1,10 @@
 {
+  "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "always",
     "source.fixAll.prettier": "always",
     "source.fixAll.ts": "always"
-  },
-  "emeraldwalk.runonsave": {
-    "commands": [
-      {
-        "match": "\\.php$",
-        "cmd": "${workspaceFolder}/admin/vendor/bin/pint --config ${workspaceFolder}/admin/pint.json --parallel"
-      }
-    ]
   },
   "json.schemaDownload.trustedDomains": {
     "https://schemastore.azurewebsites.net/": true,
@@ -24,13 +17,13 @@
     "https://json-schema.org/": true,
     "https://developer.microsoft.com/json-schemas/": true
   },
+  "Laravel.basePath": "backend",
   "[html]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "editor.formatOnSave": true,
   "[php]": {
     "editor.defaultFormatter": "laravel.vscode-laravel"
   }

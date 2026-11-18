@@ -112,7 +112,7 @@ class SectionSeeder extends Seeder
             ],
             [
                 "section" => ["code" => "overarching", "sort_order" => 6, "is_active" => true],
-                "participantTypes" => $participantTypes->where("code", ParticipantType::MANAGER),
+                "participantTypes" => $participantTypes->where("code", ParticipantType::LEADER),
                 "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
                         "en" => ["title" => "Overarching Level", "description" => "Overarching Level"],

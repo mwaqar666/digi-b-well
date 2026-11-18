@@ -10,6 +10,6 @@ class LanguageController extends Controller
     {
         $languages = Language::select(["code", "name"])->get();
 
-        return response()->json(["data" => $languages]);
+        return compact("languages");
     }
 }
