@@ -1,14 +1,12 @@
 import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { dispatch, select } from "@ngxs/store";
+import { createSelectMap, dispatch } from "@ngxs/store";
 
 import { AnimationGroup, FadeAnimation, SlideAnimation } from "@/animations/animations";
 import { InViewTrigger } from "@/animations/triggers";
-import { ParticipantTypeActions, ParticipantTypeState } from "@/api/store";
+import { ParticipantTypeActions, ParticipantTypeSelectors } from "@/api/store";
 
-import type { OnInit, Signal } from "@angular/core";
-
-import type { ParticipantType } from "@/api/models";
+import type { OnInit } from "@angular/core";
 
 @Component({
 	selector: "app-intro",
@@ -17,7 +15,7 @@ import type { ParticipantType } from "@/api/models";
 	imports: [RouterLink, SlideAnimation, FadeAnimation, AnimationGroup, InViewTrigger],
 })
 export class Intro implements OnInit {
-	public readonly participantTypes: Signal<ParticipantType[]> = select(ParticipantTypeState.getParticipantTypes);
+	public readonly participantTypeState = createSelectMap(ParticipantTypeSelectors);
 
 	private readonly fetchParticipantTypes = dispatch(ParticipantTypeActions.FetchAll);
 

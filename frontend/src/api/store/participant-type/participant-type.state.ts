@@ -1,38 +1,32 @@
 import { inject, Service } from "@angular/core";
-import { Action, Selector, State, StateToken } from "@ngxs/store";
-import { tap } from "rxjs";
+import { Action, State, StateToken } from "@ngxs/store";
 
+import { createCachedDefaults, createCachedSelectors, fetchWithCache } from "@/api/cache";
 import { ParticipantTypeService } from "@/api/services";
 import { ParticipantTypeActions } from "./participant-type.actions";
 
 import type { StateContext } from "@ngxs/store";
 import type { Observable } from "rxjs";
 
+import type { CachedStateModel } from "@/api/cache";
 import type { ParticipantType } from "@/api/models";
 
-interface ParticipantTypeStateModel {
-	participantTypes: ParticipantType[];
-}
+const ParticipantTypeToken = new StateToken<CachedStateModel<ParticipantType[]>>("ParticipantTypeStateToken");
 
-const ParticipantTypeStateToken = new StateToken<ParticipantTypeStateModel>("ParticipantTypeStateToken");
+export const ParticipantTypeSelectors = createCachedSelectors(ParticipantTypeToken);
 
 @State({
-	name: ParticipantTypeStateToken,
-	defaults: {
-		participantTypes: [],
-	},
+	name: ParticipantTypeToken,
+	defaults: createCachedDefaults<ParticipantType[]>([]),
 })
 @Service({ autoProvided: false })
 export class ParticipantTypeState {
 	private readonly participantTypeService: ParticipantTypeService = inject(ParticipantTypeService);
 
-	@Selector()
-	public static getParticipantTypes(state: ParticipantTypeStateModel): ParticipantType[] {
-		return state.participantTypes;
-	}
-
 	@Action(ParticipantTypeActions.FetchAll, { cancelUncompleted: true })
-	public fetchParticipantTypes(context: StateContext<ParticipantTypeStateModel>): Observable<ParticipantType[]> {
-		return this.participantTypeService.fetchParticipantTypes().pipe(tap((participantTypes) => context.patchState({ participantTypes })));
+	public fetchParticipantTypes(context: StateContext<CachedStateModel<ParticipantType[]>>): Observable<ParticipantType[]> {
+		const request$ = this.participantTypeService.fetchParticipantTypes();
+
+		return fetchWithCache(context, request$);
 	}
 }

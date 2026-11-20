@@ -3,7 +3,7 @@ import { inject, InjectionToken } from "@angular/core";
 import type { HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest } from "@angular/common/http";
 import type { Observable } from "rxjs";
 
-export const API_BASE_URL = new InjectionToken<string>("API_BASE_URL");
+export const ApiBaseUrlInjectionToken = new InjectionToken<string>("API_BASE_URL");
 
 export const baseUrlInterceptor: HttpInterceptorFn = (request: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> => {
 	// Skip requests that already specify an absolute URL (e.g., third-party APIs or local assets)
@@ -11,8 +11,8 @@ export const baseUrlInterceptor: HttpInterceptorFn = (request: HttpRequest<unkno
 		return next(request);
 	}
 
-	const baseUrl = inject(API_BASE_URL).replace(/\/+$/, "");
-	const path = request.url.replace(/^\/+/, "");
+	const baseUrl = inject(ApiBaseUrlInjectionToken).replace(/\/+$/, "");
+	const url = baseUrl.concat("/").concat(request.url.replace(/^\/+/, ""));
 
-	return next(request.clone({ url: `${baseUrl}/${path}` }));
+	return next(request.clone({ url }));
 };

@@ -18,7 +18,7 @@
 
 			<select id="language" name="language" placeholder="Select a language" type="select">
 				<option disabled selected>Select a language</option>
-				@for (language of languages(); track language.code) {
+				@for (language of languageState.data(); track language.code) {
 					<option [value]="language.code">{{ language.name }}</option>
 				}
 			</select>

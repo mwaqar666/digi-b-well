@@ -18,3 +18,8 @@ export interface ApiErrorResponse<T extends ApiErrorPayload> {
 }
 
 export type ApiResponse<T, E extends ApiErrorPayload = ApiErrorPayload> = ApiSuccessfulResponse<T> | ApiErrorResponse<E>;
+
+export interface RetryPolicy {
+	count: number;
+	baseDelayMs: number;
+}

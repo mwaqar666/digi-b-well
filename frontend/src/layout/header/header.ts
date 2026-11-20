@@ -1,14 +1,12 @@
 import { NgOptimizedImage } from "@angular/common";
 import { Component } from "@angular/core";
-import { dispatch, select } from "@ngxs/store";
+import { createSelectMap, dispatch } from "@ngxs/store";
 
 import { AnimationGroup, FadeAnimation, SlideAnimation } from "@/animations/animations";
 import { InViewTrigger } from "@/animations/triggers";
-import { LanguageActions, LanguageState } from "@/api/store";
+import { LanguageActions, LanguageSelectors } from "@/api/store";
 
-import type { OnInit, Signal } from "@angular/core";
-
-import type { Language } from "@/api/models";
+import type { OnInit } from "@angular/core";
 
 @Component({
 	selector: "app-header",
@@ -17,7 +15,7 @@ import type { Language } from "@/api/models";
 	imports: [NgOptimizedImage, FadeAnimation, SlideAnimation, AnimationGroup, InViewTrigger],
 })
 export class Header implements OnInit {
-	public readonly languages: Signal<Language[]> = select(LanguageState.getLanguages);
+	public readonly languageState = createSelectMap(LanguageSelectors);
 
 	private readonly fetchLanguages = dispatch(LanguageActions.FetchAll);
 
