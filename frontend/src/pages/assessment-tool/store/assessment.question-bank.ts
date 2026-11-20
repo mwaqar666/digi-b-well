@@ -1,8 +1,26 @@
 import { AssessmentLanguage, ParticipantType, QuestionType } from "@/pages/assessment-tool/store/assessment.enum";
 
-import type { ILocalizedQuestion, ILocalizedQuestionGroup, ILocalizedSection, IQuestion, IQuestionGroup, ISection, TLanguageCode, TParticipantType, TQuestionGroupId, TQuestionId } from "@/pages/assessment-tool/store/assessment.type";
+import type {
+	ILocalizedQuestion,
+	ILocalizedQuestionGroup,
+	ILocalizedSection,
+	IQuestion,
+	IQuestionGroup,
+	ISection,
+	TLanguageCode,
+	TParticipantType,
+	TQuestionGroupId,
+	TQuestionId,
+} from "@/pages/assessment-tool/store/assessment.type";
 
-const supportedLanguages: TLanguageCode[] = [AssessmentLanguage.English, AssessmentLanguage.Croatian, AssessmentLanguage.Slovenian, AssessmentLanguage.Slovakian, AssessmentLanguage.Polish, AssessmentLanguage.German];
+const supportedLanguages: TLanguageCode[] = [
+	AssessmentLanguage.English,
+	AssessmentLanguage.Croatian,
+	AssessmentLanguage.Slovenian,
+	AssessmentLanguage.Slovakian,
+	AssessmentLanguage.Polish,
+	AssessmentLanguage.German,
+];
 
 type TLocalizedInput = Record<TLanguageCode, string>;
 
@@ -36,7 +54,11 @@ const createLocalizedQuestionGroup = (sectionId: string, groupTitle: TLocalizedI
 	questionGroupQuestions: questions.map((questionTitle: TLocalizedInput, index: number) => createLocalizedQuestion(sectionId, groupType, questionTitle, index + 1)),
 });
 
-const createLocalizedSection = (sectionId: string, sectionTitle: TLocalizedInput, questionGroups: { groupTitle: TLocalizedInput; groupType: QuestionType; questions: TLocalizedInput[] }[]): ILocalizedSection => ({
+const createLocalizedSection = (
+	sectionId: string,
+	sectionTitle: TLocalizedInput,
+	questionGroups: { groupTitle: TLocalizedInput; groupType: QuestionType; questions: TLocalizedInput[] }[],
+): ILocalizedSection => ({
 	sectionId,
 	sectionTitle,
 	sectionQuestionGroups: questionGroups.map(({ groupTitle, groupType, questions }) => createLocalizedQuestionGroup(sectionId, groupTitle, groupType, questions)),
@@ -45,9 +67,30 @@ const createLocalizedSection = (sectionId: string, sectionTitle: TLocalizedInput
 const employeeSectionsSeed: ISectionSeed[] = [
 	{
 		sectionId: "technological-level",
-		sectionTitle: localized("Section 01: Technological Level", "Odjeljak 01: Tehnološka razina", "Razdelek 01: Tehnološka raven", "Sekcia 01: Technologická úroveň", "Sekcja 01: Poziom technologiczny", "Abschnitt 01: Technologisches Niveau"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 01: Technological Level",
+			"Odjeljak 01: Tehnološka razina",
+			"Razdelek 01: Tehnološka raven",
+			"Sekcia 01: Technologická úroveň",
+			"Sekcja 01: Poziom technologiczny",
+			"Abschnitt 01: Technologisches Niveau",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"My team has created clear digital workflows so that I knows how tasks should be carried out and in what format they should be delivered.",
@@ -135,9 +178,30 @@ const employeeSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "individual-level",
-		sectionTitle: localized("Section 02: Individual Level", "Odjeljak 02: Individualna razina", "Razdelek 02: Individualna raven", "Sekcia 02: Individuálna úroveň", "Sekcja 02: Poziom indywidualny", "Abschnitt 02: Individuelle Ebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 02: Individual Level",
+			"Odjeljak 02: Individualna razina",
+			"Razdelek 02: Individualna raven",
+			"Sekcia 02: Individuálna úroveň",
+			"Sekcja 02: Poziom indywidualny",
+			"Abschnitt 02: Individuelle Ebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"The rapid pace of digitalisation and AI adoption makes me feel anxious.",
@@ -228,9 +292,30 @@ const employeeSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "group-level",
-		sectionTitle: localized("Section 03: Group Level", "Odjeljak 03: Grupna razina", "Razdelek 03: Skupinska raven", "Sekcia 03: Skupinová úroveň", "Sekcja 03: Poziom grupowy", "Abschnitt 03: Gruppenebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 03: Group Level",
+			"Odjeljak 03: Grupna razina",
+			"Razdelek 03: Skupinska raven",
+			"Sekcia 03: Skupinová úroveň",
+			"Sekcja 03: Poziom grupowy",
+			"Abschnitt 03: Gruppenebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"Team members have very different levels of digital skills, making collaboration on digital tasks challenging.",
@@ -318,9 +403,30 @@ const employeeSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "leadership-level",
-		sectionTitle: localized("Section 04: Leadership Level", "Odjeljak 04: Razina vodstva", "Razdelek 04: Raven vodenja", "Sekcia 04: Úroveň vedenia", "Sekcja 04: Poziom przywództwa", "Abschnitt 04: Führungsebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 04: Leadership Level",
+			"Odjeljak 04: Razina vodstva",
+			"Razdelek 04: Raven vodenja",
+			"Sekcia 04: Úroveň vedenia",
+			"Sekcja 04: Poziom przywództwa",
+			"Abschnitt 04: Führungsebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"My supervisor frequently introduces new digital tools and processes and expects me to learn and use them quickly.",
@@ -408,9 +514,30 @@ const employeeSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "organizational-level",
-		sectionTitle: localized("Section 05: Organizational Level", "Odjeljak 05: Organizacijska razina", "Razdelek 05: Organizacijska raven", "Sekcia 05: Organizačná úroveň", "Sekcja 05: Poziom organizacyjny", "Abschnitt 05: Organisationsebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 05: Organizational Level",
+			"Odjeljak 05: Organizacijska razina",
+			"Razdelek 05: Organizacijska raven",
+			"Sekcia 05: Organizačná úroveň",
+			"Sekcja 05: Poziom organizacyjny",
+			"Abschnitt 05: Organisationsebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"My organisation often changes its digital tools or strategic priorities (e.g., switching platforms or redefining key digital projects), which makes it difficult to plan work effectively.",
@@ -501,9 +628,30 @@ const employeeSectionsSeed: ISectionSeed[] = [
 const managerSectionsSeed: ISectionSeed[] = [
 	{
 		sectionId: "technological-level",
-		sectionTitle: localized("Section 01: Technological Level", "Odjeljak 01: Tehnološka razina", "Razdelek 01: Tehnološka raven", "Sekcia 01: Technologická úroveň", "Sekcja 01: Poziom technologiczny", "Abschnitt 01: Technologisches Niveau"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 01: Technological Level",
+			"Odjeljak 01: Tehnološka razina",
+			"Razdelek 01: Tehnološka raven",
+			"Sekcia 01: Technologická úroveň",
+			"Sekcja 01: Poziom technologiczny",
+			"Abschnitt 01: Technologisches Niveau",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"I need to use multiple IT systems and software programs daily to complete my work.",
@@ -595,9 +743,30 @@ const managerSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "individual-level",
-		sectionTitle: localized("Section 02: Individual Level", "Odjeljak 02: Individualna razina", "Razdelek 02: Individualna raven", "Sekcia 02: Individuálna úroveň", "Sekcja 02: Poziom indywidualny", "Abschnitt 02: Individuelle Ebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 02: Individual Level",
+			"Odjeljak 02: Individualna razina",
+			"Razdelek 02: Individualna raven",
+			"Sekcia 02: Individuálna úroveň",
+			"Sekcja 02: Poziom indywidualny",
+			"Abschnitt 02: Individuelle Ebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"The rapid pace of digitalisation and AI adoption makes me feel anxious.",
@@ -687,9 +856,30 @@ const managerSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "group-level",
-		sectionTitle: localized("Section 03: Group Level", "Odjeljak 03: Grupna razina", "Razdelek 03: Skupinska raven", "Sekcia 03: Skupinová úroveň", "Sekcja 03: Poziom grupowy", "Abschnitt 03: Gruppenebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 03: Group Level",
+			"Odjeljak 03: Grupna razina",
+			"Razdelek 03: Skupinska raven",
+			"Sekcia 03: Skupinová úroveň",
+			"Sekcja 03: Poziom grupowy",
+			"Abschnitt 03: Gruppenebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"In my team, employees have very different levels of digital skills, which makes collaboration on digital tasks challenging.",
@@ -777,9 +967,30 @@ const managerSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "leadership-level",
-		sectionTitle: localized("Section 04: Leadership Level", "Odjeljak 04: Razina vodstva", "Razdelek 04: Raven vodenja", "Sekcia 04: Úroveň vedenia", "Sekcja 04: Poziom przywództwa", "Abschnitt 04: Führungsebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 04: Leadership Level",
+			"Odjeljak 04: Razina vodstva",
+			"Razdelek 04: Raven vodenja",
+			"Sekcia 04: Úroveň vedenia",
+			"Sekcja 04: Poziom przywództwa",
+			"Abschnitt 04: Führungsebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"To keep work moving, I introduce new digital tools or processes and expect my team to start using them within short timeframes.",
@@ -867,9 +1078,30 @@ const managerSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "organizational-level",
-		sectionTitle: localized("Section 05: Organizational Level", "Odjeljak 05: Organizacijska razina", "Razdelek 05: Organizacijska raven", "Sekcia 05: Organizačná úroveň", "Sekcja 05: Poziom organizacyjny", "Abschnitt 05: Organisationsebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 05: Organizational Level",
+			"Odjeljak 05: Organizacijska razina",
+			"Razdelek 05: Organizacijska raven",
+			"Sekcia 05: Organizačná úroveň",
+			"Sekcja 05: Poziom organizacyjny",
+			"Abschnitt 05: Organisationsebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"My organisation often changes its digital tools or strategic priorities (e.g., switching platforms or redefining key digital projects).",
@@ -957,9 +1189,30 @@ const managerSectionsSeed: ISectionSeed[] = [
 	},
 	{
 		sectionId: "overarching-level",
-		sectionTitle: localized("Section 06: Overarching Level", "Odjeljak 06: Sveobuhvatna razina", "Razdelek 06: Splošna raven", "Sekcia 06: Celková úroveň", "Sekcja 06: Poziom nadrzędny", "Abschnitt 06: Übergreifende Ebene"),
-		demandGroupTitle: localized("How will you rate your digital demands in this section?", "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?", "Kako bi ocenili svoje digitalne zahteve v tem sklopu?", "Ako by ste ohodnotili svoje digitálne nároky v tejto časti?", "Jak oceniasz swoje wymagania cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?"),
-		resourceGroupTitle: localized("How will you rate your digital resources in this section?", "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?", "Kako bi ocenili svoje digitalne vire v tem sklopu?", "Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?", "Jak oceniasz swoje zasoby cyfrowe w tej sekcji?", "Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?"),
+		sectionTitle: localized(
+			"Section 06: Overarching Level",
+			"Odjeljak 06: Sveobuhvatna razina",
+			"Razdelek 06: Splošna raven",
+			"Sekcia 06: Celková úroveň",
+			"Sekcja 06: Poziom nadrzędny",
+			"Abschnitt 06: Übergreifende Ebene",
+		),
+		demandGroupTitle: localized(
+			"How will you rate your digital demands in this section?",
+			"Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne zahteve v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne nároky v tejto časti?",
+			"Jak oceniasz swoje wymagania cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Anforderungen in diesem Abschnitt?",
+		),
+		resourceGroupTitle: localized(
+			"How will you rate your digital resources in this section?",
+			"Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?",
+			"Kako bi ocenili svoje digitalne vire v tem sklopu?",
+			"Ako by ste ohodnotili svoje digitálne zdroje v tejto časti?",
+			"Jak oceniasz swoje zasoby cyfrowe w tej sekcji?",
+			"Wie bewerten Sie Ihre digitalen Ressourcen in diesem Abschnitt?",
+		),
 		demandQuestions: [
 			localized(
 				"Frequent changes in laws and rules about data protection and digital technology make it harder for my organisation to run digital projects.",

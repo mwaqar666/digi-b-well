@@ -5,14 +5,14 @@ import type { Routes } from "@angular/router";
 
 export const AssessmentRoutes: Routes = [
 	{
-		path: "",
-		component: ToolIntro,
-		resolve: { reset: resetAssessmentResolver },
-	},
-	{
 		path: "section",
 		redirectTo: noSectionRedirect,
 		pathMatch: "full",
+	},
+	{
+		path: ":participantType",
+		component: ToolIntro,
+		resolve: { reset: resetAssessmentResolver },
 	},
 	{
 		path: "section/:sectionId",

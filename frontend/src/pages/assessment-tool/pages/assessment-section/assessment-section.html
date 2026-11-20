@@ -27,15 +27,29 @@
 		@if (activeQuestion) {
 			<div class="flex min-h-0 w-full flex-1 flex-col items-center justify-center">
 				<div #questionAnimation="reveal" appRevealAnimation class="flex w-full items-center justify-between gap-4 md:gap-8 3xl:w-3/4" [revealDirection]="revealDirection.RIGHT">
-					<button class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFFFFF] text-white transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white lg:h-16 lg:w-16" [disabled]="isFirstQuestion()" (click)="navigateToQuestion(-1)">
+					<button
+						class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFFFFF] text-white transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white lg:h-16 lg:w-16"
+						[disabled]="isFirstQuestion()"
+						(click)="navigateToQuestion(-1)"
+					>
 						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_left"></mat-icon>
 					</button>
 
 					<div class="fle x-1 w-full min-w-0">
-						<app-question-box [question]="activeQuestion" [questionCount]="activeQuestionGroup.questionGroupQuestions.length" [questionIndex]="questionNumber()" [selectedAnswer]="questionAnswers()[activeQuestion.questionId]" (answerSelected)="onAnswerSelected($event)" />
+						<app-question-box
+							[question]="activeQuestion"
+							[questionCount]="activeQuestionGroup.questionGroupQuestions.length"
+							[questionIndex]="questionNumber()"
+							[selectedAnswer]="questionAnswers()[activeQuestion.questionId]"
+							(answerSelected)="onAnswerSelected($event)"
+						/>
 					</div>
 
-					<button class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFFFFF] text-white transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white lg:h-16 lg:w-16" [disabled]="isLastQuestion()" (click)="navigateToQuestion(1)">
+					<button
+						class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFFFFF] text-white transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white lg:h-16 lg:w-16"
+						[disabled]="isLastQuestion()"
+						(click)="navigateToQuestion(1)"
+					>
 						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_right"></mat-icon>
 					</button>
 				</div>

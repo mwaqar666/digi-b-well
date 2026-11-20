@@ -2,7 +2,9 @@
 	<p class="w-fit font-heading text-xl font-bold text-white lg:text-3xl">Digital Well-being Assessment Results</p>
 
 	<div class="flex flex-col gap-4">
-		<p class="w-fit font-body text-white lg:text-xl">Thank you for completing the Digi-B-Well assessment. The matrix below shows your digital demand and digital resource position for each section.</p>
+		<p class="w-fit font-body text-white lg:text-xl">
+			Thank you for completing the Digi-B-Well assessment. The matrix below shows your digital demand and digital resource position for each section.
+		</p>
 	</div>
 
 	<div class="flex w-full flex-col gap-8 2xl:px-60">
@@ -19,7 +21,9 @@
 			<div class="relative grid grid-rows-[auto_auto_1fr_auto] gap-2 md:grid-cols-[3.8rem_1fr_15.5rem] md:grid-rows-[auto_auto_1fr] md:gap-2">
 				<div class="col-start-2 row-start-2 grid grid-cols-3 gap-2">
 					@for (colLabel of matrixColumns; track colLabel) {
-						<div class="flex min-h-[3.2rem] items-center justify-center rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] leading-[1.05] font-semibold md:min-h-[3.8rem] md:text-[1rem]">
+						<div
+							class="flex min-h-[3.2rem] items-center justify-center rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] leading-[1.05] font-semibold md:min-h-[3.8rem] md:text-[1rem]"
+						>
 							{{ colLabel }}
 						</div>
 					}
@@ -27,7 +31,9 @@
 
 				<div class="col-start-1 row-start-3 grid grid-rows-3 gap-2">
 					@for (rowLabel of matrixRows; track rowLabel) {
-						<div class="flex min-h-[3.2rem] items-center justify-center overflow-hidden rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] leading-[1.05] font-semibold md:min-h-[3.8rem] md:text-[1rem]">
+						<div
+							class="flex min-h-[3.2rem] items-center justify-center overflow-hidden rounded-lg border border-[#9cb4a6] bg-[#dceae2] px-2 text-center font-body text-[0.75rem] leading-[1.05] font-semibold md:min-h-[3.8rem] md:text-[1rem]"
+						>
 							<span class="inline-block origin-center -rotate-90 text-[0.75rem] leading-[1.05] whitespace-nowrap md:text-[1rem]">{{ rowLabel }}</span>
 						</div>
 					}
@@ -40,8 +46,14 @@
 								<div class="flex w-full flex-col items-center justify-center gap-[0.35rem]">
 									@for (section of getCellSections(rowLabel, colLabel); track section.sectionId) {
 										<div class="inline-flex items-center gap-[0.35rem]" [attr.title]="getSectionTooltip(section)">
-											<span class="font-body text-[0.64rem] leading-none font-semibold md:text-[0.72rem]">{{ section.demandScore.toFixed(2) }} / {{ section.resourceScore.toFixed(2) }}</span>
-											<span class="inline-block h-[0.95rem] w-[0.95rem] rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]" [attr.aria-label]="getSectionTooltip(section)" [style.background]="getSectionColor(section.sectionId)"></span>
+											<span class="font-body text-[0.64rem] leading-none font-semibold md:text-[0.72rem]"
+												>{{ section.demandScore.toFixed(2) }} / {{ section.resourceScore.toFixed(2) }}</span
+											>
+											<span
+												class="inline-block h-[0.95rem] w-[0.95rem] rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]"
+												[attr.aria-label]="getSectionTooltip(section)"
+												[style.background]="getSectionColor(section.sectionId)"
+											></span>
 										</div>
 									}
 								</div>
@@ -50,13 +62,18 @@
 					}
 				</div>
 
-				<div class="col-span-full row-start-4 flex flex-col items-center justify-center rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4">
+				<div
+					class="col-span-full row-start-4 flex flex-col items-center justify-center rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4"
+				>
 					<!-- class="col-span-full row-start-4 rounded-[0.7rem] border border-[#9cb4a6] bg-[#eef3f0] p-[0.6rem] md:col-span-1 md:col-start-3 md:row-start-2 md:row-end-4"> -->
 					<p class="m-0 font-body text-[1.05rem] leading-[1.1] font-semibold">Section Index</p>
 					<div class="mt-[0.55rem] grid gap-[0.35rem]">
 						@for (item of sectionLegendItems(); track item.sectionId) {
 							<div class="flex items-start gap-2" [attr.title]="item.sectionTitle">
-								<span class="mt-[0.2rem] inline-block h-[0.82rem] w-[0.82rem] shrink-0 rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]" [style.background]="item.color"></span>
+								<span
+									class="mt-[0.2rem] inline-block h-[0.82rem] w-[0.82rem] shrink-0 rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]"
+									[style.background]="item.color"
+								></span>
 								<span class="font-body text-[0.78rem] leading-tight">{{ item.sectionShortTitle }}</span>
 							</div>
 						}
@@ -79,14 +96,20 @@
 					@let legendItem = getSectionLegendItem(section.sectionId);
 					<div class="grid grid-cols-[1fr_10rem_1fr] items-center gap-1.5 md:grid-cols-[minmax(0,1fr)_17rem_minmax(0,1fr)] md:gap-3">
 						<div class="flex min-h-[2.35rem] items-center justify-end gap-[0.45rem]">
-							<span class="min-w-[2.3rem] text-right font-body text-[0.68rem] leading-none font-bold text-[#153047] md:min-w-[2.8rem] md:text-[0.78rem]">{{ section.demandScore.toFixed(2) }}</span>
+							<span class="min-w-[2.3rem] text-right font-body text-[0.68rem] leading-none font-bold text-[#153047] md:min-w-[2.8rem] md:text-[0.78rem]">{{
+								section.demandScore.toFixed(2)
+							}}</span>
 							<div class="h-[1.1rem] w-full max-w-full overflow-hidden rounded-full bg-[#e7ece8]">
 								<div class="mr-auto h-full rounded-full" [style.background]="legendItem?.color ?? '#165f8d'" [style.width]="getScoreWidth(section.demandScore)"></div>
 							</div>
 						</div>
 
 						<div class="grid justify-items-center gap-[0.35rem] text-center">
-							<span class="inline-block h-[0.9rem] w-[0.9rem] rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]" [attr.title]="section.sectionTitle" [style.background]="legendItem?.color ?? '#165f8d'"></span>
+							<span
+								class="inline-block h-[0.9rem] w-[0.9rem] rounded-full border border-[rgba(16,35,41,0.45)] shadow-[0_0_0_1px_rgba(255,255,255,0.55)]"
+								[attr.title]="section.sectionTitle"
+								[style.background]="legendItem?.color ?? '#165f8d'"
+							></span>
 							<span class="font-body text-[0.7rem] leading-[1.1] font-semibold md:text-[0.82rem]">S{{ legendItem?.index }}: {{ section.sectionShortTitle }}</span>
 						</div>
 
@@ -94,7 +117,9 @@
 							<div class="h-[1.1rem] w-full max-w-full overflow-hidden rounded-full bg-[#e7ece8]">
 								<div class="ml-auto h-full rounded-full" [style.background]="legendItem?.color ?? '#165f8d'" [style.width]="getScoreWidth(section.resourceScore)"></div>
 							</div>
-							<span class="min-w-[2.3rem] text-left font-body text-[0.68rem] leading-none font-bold text-[#153047] md:min-w-[2.8rem] md:text-[0.78rem]">{{ section.resourceScore.toFixed(2) }}</span>
+							<span class="min-w-[2.3rem] text-left font-body text-[0.68rem] leading-none font-bold text-[#153047] md:min-w-[2.8rem] md:text-[0.78rem]">{{
+								section.resourceScore.toFixed(2)
+							}}</span>
 						</div>
 					</div>
 				}
@@ -102,7 +127,12 @@
 		</div>
 	</div>
 
-	<button class="ml-auto inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border-2 border-[#153047] bg-[#D9E3DC] px-6 py-2 font-body font-bold text-[#153047] disabled:cursor-wait disabled:opacity-70" data-pdf-hide type="button" (click)="downloadPdf()">
+	<button
+		class="ml-auto inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border-2 border-[#153047] bg-[#D9E3DC] px-6 py-2 font-body font-bold text-[#153047] disabled:cursor-wait disabled:opacity-70"
+		data-pdf-hide
+		type="button"
+		(click)="downloadPdf()"
+	>
 		<span class="underline">{{ isDownloading ? "Preparing PDF..." : "Download PDF" }}</span>
 		<mat-icon [fontIcon]="isDownloading ? 'hourglass_top' : 'download_2'" />
 	</button>

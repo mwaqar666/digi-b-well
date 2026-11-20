@@ -6,6 +6,7 @@
     "source.fixAll.prettier": "always",
     "source.fixAll.ts": "always"
   },
+  "files.eol": "\n",
   "json.schemaDownload.trustedDomains": {
     "https://schemastore.azurewebsites.net/": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,

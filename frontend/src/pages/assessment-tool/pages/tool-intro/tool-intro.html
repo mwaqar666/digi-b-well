@@ -1,85 +1,24 @@
-<section class="flex flex-col gap-12 items-center p-8 md:p-12 h-screen radial-glow tool-intro">
-	<div class="flex flex-col lg:flex-row justify-between gap-4 w-full">
-		<p class="font-heading font-bold text-2xl text-white lg:text-4xl">Digital Well-being Assessment Tool for {{ participantTypeLabel() }}s</p>
-		<!-- <label class="flex items-center gap-2 font-body">
-			<span class="text-sm uppercase tracking-wide">Language</span>
-			<select class="border-2 rounded px-2 py-1 font-body" [value]="selectedLanguage()"
-				(change)="selectedLanguage.set($any($event.target).value)">
-				@for (option of languageOptions; track option.value) {
-				<option [value]="option.value">{{ option.label }}</option>
-				}
-			</select>
-		</label> -->
-	</div>
+<section class="flex w-full flex-1 bg-paper px-6 py-8 md:px-12 md:py-14">
+	<div class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-6 md:gap-8">
+		<!-- Top Context, Heading & Explanation -->
+		<div class="flex flex-col gap-3">
+			<p class="text-rebalance-heading">Employee Assessment</p>
 
-	<p class="font-body lg:text-xl text-white text-justify">This digital well-being assessment tool is intended to help you better understand how technology, digital aspects of your work, impact your personal well-being and job performance. Once submitted, you can easily download the results and recommendations.</p>
+			<!-- <h1 class="text-rebalance-heading">Choose your assessment language</h1> -->
 
-	<label class="flex items-center gap-2 font-body scale-150 mt-40">
-		<span class="text-sm text-white uppercase tracking-wide">Select assessment language</span>
-		<select class="border-2 rounded px-2 py-1 font-body bg-white" [value]="selectedLanguage()" (change)="selectedLanguage.set($any($event.target).value)">
-			@for (option of languageOptions; track option.value) {
-				<option [value]="option.value">{{ option.label }}</option>
-			}
-		</select>
-	</label>
+			<p class="text-rebalance-body">Answer questions about digital work and explore your results and recommendations.</p>
+		</div>
 
-	<!--	<div class="flex flex-col gap-8 w-full">-->
-	<!--		<div class="flex flex-col lg:flex-row gap-8">-->
-	<!--			<div class="flex flex-col w-full gap-1">-->
-	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_first_name">First Name</label>-->
-	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_first_name" name="assessment_first_name" type="text">-->
-	<!--			</div>-->
+		<!-- Action Buttons Row (Back on left, Continue on right) -->
+		<div class="flex items-center justify-between gap-4">
+			<button class="min-h-12 cursor-pointer rounded-lg border border-path-mist bg-white px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5" type="button">
+				Back
+			</button>
 
-	<!--			<div class="flex flex-col w-full gap-1">-->
-	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_last_name">Last Name</label>-->
-	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_last_name" name="assessment_last_name" type="text">-->
-	<!--			</div>-->
-	<!--		</div>-->
+			<button class="min-h-12 cursor-pointer rounded-lg bg-pivot-yellow px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5" type="button">Continue</button>
+		</div>
 
-	<!--		<div class="flex flex-col lg:flex-row gap-8">-->
-	<!--			<div class="flex flex-col w-full gap-1">-->
-	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_dept_name">Department/Team Name</label>-->
-	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_dept_name" name="assessment_dept_name" type="text">-->
-	<!--			</div>-->
-
-	<!--			<div class="flex flex-col w-full gap-1">-->
-	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_email">Email</label>-->
-	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_email" name="assessment_email" type="email">-->
-	<!--			</div>-->
-	<!--		</div>-->
-
-	<!--		<div class="flex flex-col lg:flex-row gap-8">-->
-	<!--			<div class="flex flex-col w-full gap-1">-->
-	<!--				<p class="font-body text-xl lg:text-2xl">Gender</p>-->
-	<!--				<div class="flex justify-between min-h-[3rem]">-->
-	<!--					<div class="flex items-center gap-1 cursor-pointer">-->
-	<!--						<input #m [class.check-mark]="m.checked" checked class="font-body lg:text-xl appearance-none w-[3rem] aspect-square bg-[#D9E3DC] cursor-[inherit] bg-contain" id="assessment_gender_m" name="assessment_gender" type="radio" value="m">-->
-	<!--						<label class="font-body text-lg cursor-[inherit]" for="assessment_gender_m">Male</label>-->
-	<!--					</div>-->
-
-	<!--					<div class="flex items-center gap-1 cursor-pointer">-->
-	<!--						<input #f [class.check-mark]="f.checked" class="font-body lg:text-xl appearance-none w-[3rem] aspect-square bg-[#D9E3DC] cursor-[inherit] bg-contain" id="assessment_gender_f" name="assessment_gender" type="radio" value="f">-->
-	<!--						<label class="font-body text-lg cursor-[inherit]" for="assessment_gender_f">Female</label>-->
-	<!--					</div>-->
-
-	<!--					<div class="flex items-center gap-1 cursor-pointer">-->
-	<!--						<input #d [class.check-mark]="d.checked" class="font-body lg:text-xl appearance-none w-[3rem] aspect-square bg-[#D9E3DC] cursor-[inherit] bg-contain" id="assessment_gender_d" name="assessment_gender" type="radio" value="d">-->
-	<!--						<label class="font-body text-lg cursor-[inherit]" for="assessment_gender_d">Diverse</label>-->
-	<!--					</div>-->
-	<!--				</div>-->
-	<!--			</div>-->
-
-	<!--			<div class="flex flex-col w-full gap-1">-->
-	<!--				<label class="font-body text-xl lg:text-2xl" for="assessment_age">Age</label>-->
-	<!--				<input class="font-body lg:text-xl min-h-[3rem] bg-[#D9E3DC] px-2" id="assessment_age" name="assessment_age" type="number">-->
-	<!--			</div>-->
-	<!--		</div>-->
-	<!--	</div>-->
-
-	<div class="flex justify-end w-full">
-		<button class="flex items-center rounded-lg border-2 py-2 px-6 font-body font-bold bg-[#D9E3DC] cursor-pointer" (click)="startAssessment()">
-			<span>Next</span>
-			<mat-icon fontIcon="chevron_right" />
-		</button>
+		<!-- Bottom Tagline -->
+		<p class="text-rebalance-body">Digital wellbeing at work</p>
 	</div>
 </section>

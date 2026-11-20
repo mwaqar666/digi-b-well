@@ -1,10 +1,43 @@
 <header class="w-full overflow-x-hidden bg-white px-6 py-4 md:px-12">
 	<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4">
-		<a #logoAnimation="group" #logoFade="fade" #logoSlide="slide" appFadeAnimation appSlideAnimation routerLink="/" slideDistance="-25%" triggerOnce [appAnimationGroup]="[logoSlide, logoFade]" [appInViewTrigger]="logoAnimation">
-			<p class="text-rebalance-heading text-ink">re : balance</p>
-		</a>
+		<div class="flex flex-col gap-4">
+			<a
+				#logoAnimation="group"
+				#logoFade="fade"
+				#logoSlide="slide"
+				appFadeAnimation
+				appSlideAnimation
+				routerLink="/"
+				slideDistance="-25%"
+				triggerOnce
+				[appAnimationGroup]="[logoSlide, logoFade]"
+				[appInViewTrigger]="logoAnimation"
+			>
+				<p class="text-rebalance-heading text-ink">re : balance</p>
+			</a>
 
-		<div #rebalanceAnimation="group" #rebalanceFade="fade" #rebalanceSlide="slide" appFadeAnimation appSlideAnimation class="flex w-48 justify-center sm:w-72 lg:w-96" slideDistance="25%" triggerOnce [appAnimationGroup]="[rebalanceSlide, rebalanceFade]" [appInViewTrigger]="rebalanceAnimation">
+			<select id="language" name="language" placeholder="Select a language" type="select">
+				<option disabled selected>Select a language</option>
+				@if (languages$ | async; as languages) {
+					@for (language of languages; track language.code) {
+						<option [value]="language.code">{{ language.name }}</option>
+					}
+				}
+			</select>
+		</div>
+
+		<div
+			#rebalanceAnimation="group"
+			#rebalanceFade="fade"
+			#rebalanceSlide="slide"
+			appFadeAnimation
+			appSlideAnimation
+			class="flex w-48 justify-center sm:w-72 lg:w-96"
+			slideDistance="25%"
+			triggerOnce
+			[appAnimationGroup]="[rebalanceSlide, rebalanceFade]"
+			[appInViewTrigger]="rebalanceAnimation"
+		>
 			<img alt="Interreg Central Europe - Co-funded by the European Union - Digi-B-Well" class="object-contain" height="533" ngSrc="images/logo-project.jpg" priority width="1256" />
 		</div>
 	</div>

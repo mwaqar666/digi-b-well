@@ -40,7 +40,9 @@ export class AssessmentSection {
 
 	public readonly questionNumber: Signal<number> = computed(() => this.questionIndex() + 1);
 	public readonly isFirstQuestion: Signal<boolean> = computed(() => this.assessmentService.checkIfIsFirstQuestion(this.sectionId(), this.questionGroupIndex(), this.questionIndex()));
-	public readonly isLastQuestion: Signal<boolean> = computed(() => this.assessmentService.checkIfIsLastQuestion(this.sectionId(), this.questionGroupIndex(), this.questionIndex(), this.questionGroups()));
+	public readonly isLastQuestion: Signal<boolean> = computed(() =>
+		this.assessmentService.checkIfIsLastQuestion(this.sectionId(), this.questionGroupIndex(), this.questionIndex(), this.questionGroups()),
+	);
 	public readonly sectionProgress: Signal<number> = computed(() => this.assessmentService.calculateSectionProgress(this.questionGroups(), this.questionGroupIndex(), this.questionIndex()));
 
 	private readonly sectionTitleAnimation: Signal<Optional<IAnimation>> = viewChild<IAnimation>("sectionTitleAnimation");

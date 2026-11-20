@@ -5,6 +5,8 @@ import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended"
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import tseslint from "typescript-eslint";
 
+import prettierrc from "./.prettierrc.json" with { type: "json" };
+
 export default defineConfig([
 	{
 		files: ["**/*.ts"],
@@ -66,6 +68,7 @@ export default defineConfig([
 					allowTernary: true,
 				},
 			],
+			"prettier/prettier": ["error", prettierrc],
 			"simple-import-sort/imports": [
 				"error",
 				{
