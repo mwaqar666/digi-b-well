@@ -34,35 +34,33 @@
 		</div>
 
 		<div class="flex flex-col gap-6 md:flex-row">
-			@if (participantTypes$ | async; as participantTypes) {
-				@for (participantType of participantTypes; track participantType.code; let first = $first) {
-					<div
-						#participantTypeCardFade="fade"
-						#participantTypeCardGroup="group"
-						#participantTypeCardSlide="slide"
-						appFadeAnimation
-						appSlideAnimation
-						class="flex flex-1 flex-col justify-between gap-3 rounded-xl border border-path-mist bg-white p-3 sm:gap-5 sm:p-6"
-						triggerOnce
-						[appAnimationGroup]="[participantTypeCardFade, participantTypeCardSlide]"
-						[appInViewTrigger]="participantTypeCardGroup"
-						[slideDistance]="first ? '-5%' : '5%'"
-					>
-						<div class="flex flex-col sm:gap-2">
-							<h2 class="text-rebalance-subheading">{{ participantType.name }}</h2>
-							<p class="text-rebalance-body">{{ participantType.description }}</p>
-						</div>
-
-						<div>
-							<button
-								class="min-h-12 cursor-pointer rounded-lg bg-pivot-yellow px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
-								[routerLink]="`/assessment-tool/${participantType.code}`"
-							>
-								Start as {{ participantType.name }}
-							</button>
-						</div>
+			@for (participantType of participantTypes(); track participantType.code; let first = $first) {
+				<div
+					#participantTypeCardFade="fade"
+					#participantTypeCardGroup="group"
+					#participantTypeCardSlide="slide"
+					appFadeAnimation
+					appSlideAnimation
+					class="flex flex-1 flex-col justify-between gap-3 rounded-xl border border-path-mist bg-white p-3 sm:gap-5 sm:p-6"
+					triggerOnce
+					[appAnimationGroup]="[participantTypeCardFade, participantTypeCardSlide]"
+					[appInViewTrigger]="participantTypeCardGroup"
+					[slideDistance]="first ? '-5%' : '5%'"
+				>
+					<div class="flex flex-col sm:gap-2">
+						<h2 class="text-rebalance-subheading">{{ participantType.name }}</h2>
+						<p class="text-rebalance-body">{{ participantType.description }}</p>
 					</div>
-				}
+
+					<div>
+						<button
+							class="min-h-12 cursor-pointer rounded-lg bg-pivot-yellow px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
+							[routerLink]="`/assessment-tool/${participantType.code}`"
+						>
+							Start as {{ participantType.name }}
+						</button>
+					</div>
+				</div>
 			}
 		</div>
 

@@ -1,34 +1,27 @@
-import { AsyncPipe } from "@angular/common";
-import { Component, effect, inject } from "@angular/core";
+import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
+import { dispatch, select } from "@ngxs/store";
 
 import { AnimationGroup, FadeAnimation, SlideAnimation } from "@/animations/animations";
 import { InViewTrigger } from "@/animations/triggers";
-import { ParticipantTypeService } from "@/api/services";
+import { ParticipantTypeActions, ParticipantTypeState } from "@/api/store";
 
-import type { Observable } from "rxjs";
+import type { OnInit, Signal } from "@angular/core";
 
 import type { ParticipantType } from "@/api/models";
-import type { Nullable } from "@/types";
 
 @Component({
 	selector: "app-intro",
 	templateUrl: "./intro.html",
 	styleUrl: "./intro.scss",
-	imports: [RouterLink, AsyncPipe, SlideAnimation, FadeAnimation, AnimationGroup, InViewTrigger],
+	imports: [RouterLink, SlideAnimation, FadeAnimation, AnimationGroup, InViewTrigger],
 })
-export class Intro {
-	public participantTypes$: Nullable<Observable<ParticipantType[]>> = null;
+export class Intro implements OnInit {
+	public readonly participantTypes: Signal<ParticipantType[]> = select(ParticipantTypeState.getParticipantTypes);
 
-	private readonly participantTypeService: ParticipantTypeService = inject(ParticipantTypeService);
+	private readonly fetchParticipantTypes = dispatch(ParticipantTypeActions.FetchAll);
 
-	public constructor() {
-		effect(() => {
-			this.fetchParticipantTypes();
-		});
-	}
-
-	private fetchParticipantTypes(): void {
-		this.participantTypes$ = this.participantTypeService.fetchParticipantTypes();
+	public ngOnInit(): void {
+		this.fetchParticipantTypes();
 	}
 }

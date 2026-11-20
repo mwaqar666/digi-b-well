@@ -1,8 +1,8 @@
+import { provideRouter, type Routes, withComponentInputBinding } from "@angular/router";
+
 import { Home } from "@/pages";
 
-import type { Routes } from "@angular/router";
-
-export const routes: Routes = [
+const routes: Routes = [
 	{
 		path: "",
 		component: Home,
@@ -13,3 +13,5 @@ export const routes: Routes = [
 		loadChildren: () => import("@/pages/assessment-tool/routes").then((m) => m.AssessmentRoutes),
 	},
 ];
+
+export const routerProvider = provideRouter(routes, withComponentInputBinding());

@@ -1,33 +1,27 @@
-import { AsyncPipe, NgOptimizedImage } from "@angular/common";
-import { Component, effect, inject } from "@angular/core";
+import { NgOptimizedImage } from "@angular/common";
+import { Component } from "@angular/core";
+import { dispatch, select } from "@ngxs/store";
 
 import { AnimationGroup, FadeAnimation, SlideAnimation } from "@/animations/animations";
 import { InViewTrigger } from "@/animations/triggers";
-import { LanguageService } from "@/api/services";
+import { LanguageActions, LanguageState } from "@/api/store";
 
-import type { Observable } from "rxjs";
+import type { OnInit, Signal } from "@angular/core";
 
 import type { Language } from "@/api/models";
-import type { Nullable } from "@/types";
 
 @Component({
 	selector: "app-header",
 	templateUrl: "./header.html",
 	styleUrl: "./header.scss",
-	imports: [NgOptimizedImage, AsyncPipe, FadeAnimation, SlideAnimation, AnimationGroup, InViewTrigger],
+	imports: [NgOptimizedImage, FadeAnimation, SlideAnimation, AnimationGroup, InViewTrigger],
 })
-export class Header {
-	public languages$: Nullable<Observable<Language[]>> = null;
+export class Header implements OnInit {
+	public readonly languages: Signal<Language[]> = select(LanguageState.getLanguages);
 
-	private readonly languageService: LanguageService = inject(LanguageService);
+	private readonly fetchLanguages = dispatch(LanguageActions.FetchAll);
 
-	public constructor() {
-		effect(() => {
-			this.fetchLanguages();
-		});
-	}
-
-	private fetchLanguages(): void {
-		this.languages$ = this.languageService.fetchLanguages();
+	public ngOnInit(): void {
+		this.fetchLanguages();
 	}
 }

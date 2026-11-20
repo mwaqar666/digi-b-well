@@ -39,15 +39,14 @@
 		"paths": {
 			"@/animations/*": ["./src/animations/*"],
 			"@/api/*": ["./src/api/*"],
-			"@/common/*": ["./src/common/*"],
 			"@/layout/*": ["./src/layout/*"],
 			"@/pages/*": ["./src/pages/*"],
 			"@/root/*": ["./src/root/*"],
 			"@/environment": ["./src/environment/index.ts"],
 			"@/layout": ["./src/layout/index.ts"],
 			"@/pages": ["./src/pages/index.ts"],
+			"@/providers": ["./src/providers/index.ts"],
 			"@/root": ["./src/root/index.ts"],
-			"@/router": ["./src/router/index.ts"],
 			"@/types": ["./src/types/index.ts"]
 		},
 		"strict": true,
