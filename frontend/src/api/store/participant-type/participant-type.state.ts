@@ -1,7 +1,7 @@
 import { inject, Service } from "@angular/core";
-import { Action, Selector, State, StateToken } from "@ngxs/store";
+import { Action, createPropertySelectors, Selector, State, StateToken } from "@ngxs/store";
 
-import { createCachedDefaults, createCachedSelectors, fetchWithCache } from "@/api/cache";
+import { createCachedDefaults, fetchWithCache } from "@/api/cache";
 import { ParticipantTypeService } from "@/api/services";
 import { ParticipantTypeActions } from "./participant-type.actions";
 
@@ -20,7 +20,7 @@ const ParticipantTypeToken = new StateToken<CachedStateModel<ParticipantType[]>>
 })
 @Service({ autoProvided: false })
 export class ParticipantTypeState {
-	public static slices = createCachedSelectors(ParticipantTypeToken);
+	public static slices = createPropertySelectors(ParticipantTypeToken);
 
 	private readonly participantTypeService: ParticipantTypeService = inject(ParticipantTypeService);
 

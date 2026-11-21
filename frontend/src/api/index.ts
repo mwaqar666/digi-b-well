@@ -1,11 +1,29 @@
 import { provideHttpClient, withInterceptors } from "@angular/common/http";
+import { makeEnvironmentProviders, provideAppInitializer } from "@angular/core";
+import { dispatch } from "@ngxs/store";
 
 import { environment } from "@/environment";
 import { API_BASE_URL, apiFormatInterceptor, baseUrlInterceptor, retryInterceptor } from "./interceptors";
+import { LanguageActions } from "./store";
 
-import type { EnvironmentProviders, ValueProvider } from "@angular/core";
+import type { EnvironmentProviders } from "@angular/core";
 
-const baseUrlProvider: ValueProvider = { provide: API_BASE_URL, useValue: environment.apiUrl };
-const httpClientProvider: EnvironmentProviders = provideHttpClient(withInterceptors([baseUrlInterceptor, retryInterceptor, apiFormatInterceptor]));
+export const provideApi = (): EnvironmentProviders => {
+	return makeEnvironmentProviders([
+		// Register all the things provided by Apis here
+		{ provide: API_BASE_URL, useValue: environment.apiUrl },
+		provideAppInitializer(() => {
+			const fetchLanguages = dispatch(LanguageActions.FetchAll);
 
-export const apiProviders = [baseUrlProvider, httpClientProvider];
+			fetchLanguages();
+		}),
+		provideHttpClient(
+			withInterceptors([
+				// Register Api interceptors here
+				baseUrlInterceptor,
+				retryInterceptor,
+				apiFormatInterceptor,
+			]),
+		),
+	]);
+};

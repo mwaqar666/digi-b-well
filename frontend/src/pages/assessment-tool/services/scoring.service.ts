@@ -56,7 +56,9 @@ export class ScoringService {
 
 	private calculateGroupScores(questionGroups: IQuestionGroup[], questionAnswers: Record<string, AnswerOption>): void {
 		const finalScores = questionGroups.reduce((scores: Record<string, number>, group: IQuestionGroup) => {
-			const groupAnswers = group.questionGroupQuestions.map((question: IQuestion) => questionAnswers[question.questionId]).filter((answer: Optional<AnswerOption>): answer is AnswerOption => !!answer);
+			const groupAnswers = group.questionGroupQuestions
+				.map((question: IQuestion) => questionAnswers[question.questionId])
+				.filter((answer: Optional<AnswerOption>): answer is AnswerOption => !!answer);
 
 			if (groupAnswers.length !== group.questionGroupQuestions.length || groupAnswers.length === 0) return scores;
 

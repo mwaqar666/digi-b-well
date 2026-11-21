@@ -1,13 +1,10 @@
-import { createPropertySelectors } from "@ngxs/store";
 import { catchError, defer, of, tap } from "rxjs";
 
-import type { StateContext, StateToken } from "@ngxs/store";
+import type { StateContext } from "@ngxs/store";
 import type { Observable } from "rxjs";
 
 import type { Nullable } from "@/types";
 import type { CachedStateModel, CacheOptions } from "./cache.interface";
-
-export const createCachedSelectors = <T>(token: StateToken<CachedStateModel<T>>) => createPropertySelectors(token);
 
 export const createCachedDefaults = <T>(data: T): CachedStateModel<T> => ({
 	data: data,

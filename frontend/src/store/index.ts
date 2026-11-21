@@ -1,1 +1,1 @@
-export { storeProvider } from "./store.provider";
+export { provideAppStore } from "./store.provider";

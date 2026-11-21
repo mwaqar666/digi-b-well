@@ -1,2 +1,2 @@
 export { requireRouteParam } from "./router.guards";
-export { routerProvider } from "./router.provider";
+export { provideAppRouter } from "./router.provider";

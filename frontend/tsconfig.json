@@ -41,6 +41,7 @@
 			"@/api/*": ["./src/api/*"],
 			"@/layout/*": ["./src/layout/*"],
 			"@/pages/*": ["./src/pages/*"],
+			"@/router/*": ["./src/router/*"],
 			"@/api": ["./src/api/index.ts"],
 			"@/environment": ["./src/environment/index.ts"],
 			"@/layout": ["./src/layout/index.ts"],

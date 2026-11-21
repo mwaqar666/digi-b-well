@@ -1,7 +1,7 @@
 import { inject, Service } from "@angular/core";
-import { Action, State, StateToken } from "@ngxs/store";
+import { Action, createPropertySelectors, State, StateToken } from "@ngxs/store";
 
-import { createCachedDefaults, createCachedSelectors, fetchWithCache } from "@/api/cache";
+import { createCachedDefaults, fetchWithCache } from "@/api/cache";
 import { SectionService } from "@/api/services";
 import { SectionActions } from "./section.actions";
 
@@ -20,7 +20,7 @@ const SectionToken = new StateToken<CachedStateModel<Section[]>>("SectionStateTo
 })
 @Service({ autoProvided: false })
 export class SectionState {
-	public static slices = createCachedSelectors(SectionToken);
+	public static slices = createPropertySelectors(SectionToken);
 
 	private readonly sectionService: SectionService = inject(SectionService);
 

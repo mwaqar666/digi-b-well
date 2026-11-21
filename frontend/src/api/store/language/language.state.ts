@@ -1,7 +1,7 @@
 import { inject, Service } from "@angular/core";
-import { Action, State, StateToken } from "@ngxs/store";
+import { Action, createPropertySelectors, State, StateToken } from "@ngxs/store";
 
-import { createCachedDefaults, createCachedSelectors, fetchWithCache } from "@/api/cache";
+import { createCachedDefaults, fetchWithCache } from "@/api/cache";
 import { LanguageService } from "@/api/services";
 import { LanguageActions } from "./language.actions";
 
@@ -20,7 +20,7 @@ const LanguageToken = new StateToken<CachedStateModel<Language[]>>("LanguageStat
 })
 @Service({ autoProvided: false })
 export class LanguageState {
-	public static slices = createCachedSelectors(LanguageToken);
+	public static slices = createPropertySelectors(LanguageToken);
 
 	private readonly languageService: LanguageService = inject(LanguageService);
 

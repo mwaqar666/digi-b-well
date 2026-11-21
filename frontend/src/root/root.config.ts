@@ -1,11 +1,18 @@
 import { provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from "@angular/core";
 
-import { apiProviders } from "@/api";
-import { routerProvider } from "@/router";
-import { storeProvider } from "@/store";
+import { provideApi } from "@/api";
+import { provideAppRouter } from "@/router";
+import { provideAppStore } from "@/store";
 
 import type { ApplicationConfig } from "@angular/core";
 
 export const rootConfig: ApplicationConfig = {
-	providers: [provideBrowserGlobalErrorListeners(), provideZonelessChangeDetection(), routerProvider, ...apiProviders, storeProvider],
+	providers: [
+		// Application-wide providers go here
+		provideBrowserGlobalErrorListeners(),
+		provideZonelessChangeDetection(),
+		provideAppRouter(),
+		provideApi(),
+		provideAppStore(),
+	],
 };
