@@ -2,7 +2,8 @@ import { Component } from "@angular/core";
 import { select } from "@ngxs/store";
 
 import { ParticipantTypeState } from "@/api/store";
-import { Footer, Header } from "@/layout";
+import { Footer } from "@/layout/footer/footer";
+import { Header } from "@/layout/header/header";
 import { Intro, ProjectPartners } from "@/pages/home/sections";
 
 @Component({
@@ -11,6 +12,6 @@ import { Intro, ProjectPartners } from "@/pages/home/sections";
 	styleUrl: "./home.scss",
 	imports: [Header, Intro, ProjectPartners, Footer],
 })
-export class Home {
+export default class Home {
 	public readonly participantTypes = select(ParticipantTypeState.slices.data);
 }

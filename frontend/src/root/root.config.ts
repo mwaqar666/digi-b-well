@@ -1,6 +1,6 @@
 import { provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from "@angular/core";
 
-import { apiProviders } from "@/api/providers";
+import { apiProviders } from "@/api";
 import { routerProvider } from "@/router";
 import { storeProvider } from "@/store";
 

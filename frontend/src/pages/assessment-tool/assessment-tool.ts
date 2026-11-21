@@ -1,7 +1,8 @@
 import { Component } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 
-import { Footer, Header } from "@/layout";
+import { Footer } from "@/layout/footer/footer";
+import { Header } from "@/layout/header/header";
 
 @Component({
 	selector: "app-assessment-tool",
@@ -9,4 +10,4 @@ import { Footer, Header } from "@/layout";
 	templateUrl: "./assessment-tool.html",
 	styleUrl: "./assessment-tool.scss",
 })
-export class AssessmentTool {}
+export default class AssessmentTool {}

@@ -1,7 +1,7 @@
 import { provideHttpClient, withInterceptors } from "@angular/common/http";
 
-import { API_BASE_URL, apiFormatInterceptor, baseUrlInterceptor, retryInterceptor } from "@/api/interceptors";
 import { environment } from "@/environment";
+import { API_BASE_URL, apiFormatInterceptor, baseUrlInterceptor, retryInterceptor } from "./interceptors";
 
 import type { EnvironmentProviders, ValueProvider } from "@angular/core";
 

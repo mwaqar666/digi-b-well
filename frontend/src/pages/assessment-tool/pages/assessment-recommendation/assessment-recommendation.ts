@@ -8,4 +8,4 @@ import { RouterLink } from "@angular/router";
 	styleUrl: "./assessment-recommendation.scss",
 	imports: [NgOptimizedImage, RouterLink],
 })
-export class AssessmentRecommendation {}
+export default class AssessmentRecommendation {}

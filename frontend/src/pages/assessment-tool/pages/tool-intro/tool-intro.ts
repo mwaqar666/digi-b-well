@@ -8,7 +8,7 @@ import { ParticipantTypeState } from "@/api/store";
 	templateUrl: "./tool-intro.html",
 	styleUrl: "./tool-intro.scss",
 })
-export class ToolIntro {
+export default class ToolIntro {
 	@HostBinding("class") public readonly hostClass = "flex flex-1";
 
 	public readonly participantTypeByCode = select(ParticipantTypeState.participantTypeByCode);

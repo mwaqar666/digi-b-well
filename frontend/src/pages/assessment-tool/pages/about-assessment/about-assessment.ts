@@ -8,4 +8,4 @@ import { RouterLink } from "@angular/router";
 	styleUrl: "./about-assessment.scss",
 	imports: [MatIconModule, RouterLink],
 })
-export class AboutAssessment {}
+export default class AboutAssessment {}

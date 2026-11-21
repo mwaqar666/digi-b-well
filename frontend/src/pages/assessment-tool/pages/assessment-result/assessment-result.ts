@@ -42,7 +42,7 @@ interface ISectionLegendItem {
 	styleUrl: "./assessment-result.scss",
 	imports: [MatIconModule],
 })
-export class AssessmentResult {
+export default class AssessmentResult {
 	private readonly assessmentService: AssessmentService = inject(AssessmentService);
 	private readonly scoringService: ScoringService = inject(ScoringService);
 

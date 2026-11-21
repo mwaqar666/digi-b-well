@@ -1,7 +1,5 @@
 import { participantTypeStateResolver, sectionStateResolver } from "@/api/resolvers";
-import { AssessmentSection, ToolIntro } from "@/pages/assessment-tool/pages";
 import { requireRouteParam } from "@/router";
-import { sectionResolver } from "./resolvers";
 
 import type { Routes } from "@angular/router";
 
@@ -13,7 +11,7 @@ export const AssessmentRoutes: Routes = [
 	},
 	{
 		path: ":participantType",
-		component: ToolIntro,
+		loadComponent: () => import("@/pages/assessment-tool/pages/tool-intro/tool-intro"),
 		canActivate: [requireRouteParam("participantType")],
 		resolve: {
 			participantTypeState: participantTypeStateResolver,
@@ -21,26 +19,21 @@ export const AssessmentRoutes: Routes = [
 	},
 	{
 		path: ":participantType/:section",
-		component: AssessmentSection,
+		loadComponent: () => import("@/pages/assessment-tool/pages/assessment-section/assessment-section"),
 		resolve: {
 			sectionState: sectionStateResolver,
 		},
 	},
 	{
-		path: "section/:sectionId",
-		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AssessmentSection),
-		resolve: { section: sectionResolver },
-	},
-	{
 		path: "result",
-		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AssessmentResult),
+		loadComponent: () => import("@/pages/assessment-tool/pages/assessment-result/assessment-result"),
 	},
 	{
 		path: "recommendation",
-		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AssessmentRecommendation),
+		loadComponent: () => import("@/pages/assessment-tool/pages/assessment-recommendation/assessment-recommendation"),
 	},
 	{
 		path: "about-assessment",
-		loadComponent: () => import("@/pages/assessment-tool/pages").then((m) => m.AboutAssessment),
+		loadComponent: () => import("@/pages/assessment-tool/pages/about-assessment/about-assessment"),
 	},
 ];

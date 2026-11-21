@@ -22,7 +22,7 @@ import type { Nullable, Optional } from "@/types";
 	styleUrl: "./assessment-section.scss",
 	imports: [QuestionBoxComponent, MatIconModule, AnimationGroup, AnimationSequence, RevealAnimation, ScaleAnimation, SlideAnimation],
 })
-export class AssessmentSection {
+export default class AssessmentSection {
 	private readonly router: Router = inject(Router);
 	private readonly assessmentService: AssessmentService = inject(AssessmentService);
 
