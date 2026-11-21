@@ -1,6 +1,7 @@
-import { Component, HostBinding, input } from "@angular/core";
+import { Component, computed, HostBinding, input } from "@angular/core";
+import { select } from "@ngxs/store";
 
-import type { InputSignal } from "@angular/core";
+import { ParticipantTypeState } from "@/api/store";
 
 @Component({
 	selector: "app-tool-intro",
@@ -10,5 +11,14 @@ import type { InputSignal } from "@angular/core";
 export class ToolIntro {
 	@HostBinding("class") public readonly hostClass = "flex flex-1";
 
-	public readonly participantType: InputSignal<string> = input.required<string>();
+	public readonly participantTypeByCode = select(ParticipantTypeState.participantTypeByCode);
+
+	public readonly participantType = input.required<string>();
+
+	public readonly currentParticipantType = computed(() => {
+		const participantType = this.participantType();
+		const participantTypeByCode = this.participantTypeByCode();
+
+		return participantTypeByCode(participantType);
+	});
 }

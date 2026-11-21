@@ -10,10 +10,9 @@ import type { Observable } from "rxjs";
 
 import type { CachedStateModel } from "@/api/cache";
 import type { Language } from "@/api/models";
+import type { Nullable } from "@/types";
 
 const LanguageToken = new StateToken<CachedStateModel<Language[]>>("LanguageStateToken");
-
-export const LanguageSelectors = createCachedSelectors(LanguageToken);
 
 @State({
 	name: LanguageToken,
@@ -21,10 +20,12 @@ export const LanguageSelectors = createCachedSelectors(LanguageToken);
 })
 @Service({ autoProvided: false })
 export class LanguageState {
+	public static slices = createCachedSelectors(LanguageToken);
+
 	private readonly languageService: LanguageService = inject(LanguageService);
 
 	@Action(LanguageActions.FetchAll, { cancelUncompleted: true })
-	public fetchLanguages(context: StateContext<CachedStateModel<Language[]>>): Observable<Language[]> {
+	public fetchLanguages(context: StateContext<CachedStateModel<Language[]>>): Observable<Nullable<Language[]>> {
 		const request$ = this.languageService.fetchLanguages();
 
 		return fetchWithCache(context, request$);

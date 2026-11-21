@@ -13,6 +13,7 @@
         "@angular/material": "^22.2.7",
         "@angular/platform-browser": "^22.2.6",
         "@angular/router": "^22.2.6",
+        "@ngxs/devtools-plugin": "^22.0.0",
         "@ngxs/store": "^22.0.0",
         "rxjs": "~7.8.2",
         "tslib": "^2.9.1",
@@ -348,6 +349,8 @@
     "@napi-rs/nice-win32-x64-msvc": ["@napi-rs/nice-win32-x64-msvc@1.1.1", "", { "os": "win32", "cpu": "x64" }, "sha512-vB+4G/jBQCAh0jelMTY3+kgFy00Hlx2f2/1zjMoH821IbplbWZOkLiTYXQkygNTzQJTq5cvwBDgn2ppHD+bglQ=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.7", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3", "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3" } }, "sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ=="],
+
+    "@ngxs/devtools-plugin": ["@ngxs/devtools-plugin@22.0.0", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/core": ">=22.0.0 <23.0.0", "@ngxs/store": "^22.0.0 || ^22.0.0-dev", "rxjs": ">=7.0.0" } }, "sha512-M/WiWNZ6JIvirMpyYSYle2EUEc6qBPg3EJTCZ+jJD1PkaCRBBPSFAs6K3JcEMLIhDIjgJNwcJD4b06TDarqXng=="],
 
     "@ngxs/store": ["@ngxs/store@22.0.0", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/core": ">=22.0.0 <23.0.0", "rxjs": ">=7.0.0" } }, "sha512-RJyEaFAE4lwAvseuNC9sHqXw9K3z4k0i46BeDGmy2oLurrrGdkT39RyGfNN9BlpFkjmTWtXTuB6A+heOffiBVg=="],
 

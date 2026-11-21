@@ -1,11 +1,17 @@
-import { provideRouter, type Routes, withComponentInputBinding } from "@angular/router";
+import { provideRouter, withComponentInputBinding } from "@angular/router";
 
+import { participantTypeStateResolver } from "@/api/resolvers";
 import { Home } from "@/pages";
+
+import type { Routes } from "@angular/router";
 
 const routes: Routes = [
 	{
 		path: "",
 		component: Home,
+		resolve: {
+			participantTypeState: participantTypeStateResolver,
+		},
 	},
 	{
 		path: "assessment-tool",

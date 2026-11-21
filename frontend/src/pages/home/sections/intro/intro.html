@@ -34,7 +34,7 @@
 		</div>
 
 		<div class="flex flex-col gap-6 md:flex-row">
-			@for (participantType of participantTypeState.data(); track participantType.code; let first = $first) {
+			@for (participantType of participantTypes(); track participantType.code; let first = $first) {
 				<div
 					#participantTypeCardFade="fade"
 					#participantTypeCardGroup="group"

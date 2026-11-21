@@ -21,7 +21,7 @@ export const noSectionRedirect: RedirectFunction = (): MaybeAsync<string | UrlTr
 	const firstSection: Optional<ISection> = assessmentService.getCurrentSections()[0];
 	if (!firstSection) throw new Error("No sections found");
 
-	return `/assessment-tool/section/${firstSection.sectionId}`;
+	return `/`;
 };
 
 export const sectionResolver: ResolveFn<ISection> = (route: ActivatedRouteSnapshot): MaybeAsync<ISection | RedirectCommand> => {
