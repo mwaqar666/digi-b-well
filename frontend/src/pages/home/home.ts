@@ -6,6 +6,10 @@ import { Footer } from "@/layout/footer/footer";
 import { Header } from "@/layout/header/header";
 import { Intro, ProjectPartners } from "@/pages/home/sections";
 
+import type { Signal } from "@angular/core";
+
+import type { ParticipantType } from "@/api/models";
+
 @Component({
 	selector: "app-home",
 	templateUrl: "./home.html",
@@ -13,5 +17,5 @@ import { Intro, ProjectPartners } from "@/pages/home/sections";
 	imports: [Header, Intro, ProjectPartners, Footer],
 })
 export default class Home {
-	public readonly participantTypes = select(ParticipantTypeState.slices.data);
+	public readonly participantTypes: Signal<ParticipantType[]> = select(ParticipantTypeState.slices.data);
 }

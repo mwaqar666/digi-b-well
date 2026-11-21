@@ -4,6 +4,8 @@ import { Component, input } from "@angular/core";
 import { AnimationGroup, FadeAnimation, SlideAnimation } from "@/animations/animations";
 import { InViewTrigger } from "@/animations/triggers";
 
+import type { InputSignal } from "@angular/core";
+
 interface IProjectPartner {
 	readonly src: string;
 	readonly alt: string;
@@ -34,7 +36,7 @@ const Partners: readonly IProjectPartner[] = [
 	imports: [NgOptimizedImage, SlideAnimation, FadeAnimation, AnimationGroup, InViewTrigger],
 })
 export class ProjectPartners {
-	public readonly scrollSpeedSeconds = input<number>(30);
+	public readonly scrollSpeedSeconds: InputSignal<number> = input<number>(30);
 
 	public readonly partners: readonly IProjectPartnerWithId[] = Partners.concat(Partners).map((partner, index) => ({ ...partner, index: index + 1 }));
 }

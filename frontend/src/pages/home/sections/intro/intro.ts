@@ -4,6 +4,8 @@ import { RouterLink } from "@angular/router";
 import { AnimationGroup, FadeAnimation, SlideAnimation } from "@/animations/animations";
 import { InViewTrigger } from "@/animations/triggers";
 
+import type { InputSignal } from "@angular/core";
+
 import type { ParticipantType } from "@/api/models";
 
 @Component({
@@ -13,5 +15,5 @@ import type { ParticipantType } from "@/api/models";
 	imports: [RouterLink, SlideAnimation, FadeAnimation, AnimationGroup, InViewTrigger],
 })
 export class Intro {
-	public readonly participantTypes = input.required<ParticipantType[]>();
+	public readonly participantTypes: InputSignal<ParticipantType[]> = input.required<ParticipantType[]>();
 }

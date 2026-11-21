@@ -11,11 +11,21 @@
 
 		<!-- Action Buttons Row (Back on left, Continue on right) -->
 		<div class="flex items-center justify-between gap-4">
-			<button class="min-h-12 cursor-pointer rounded-lg border border-path-mist bg-white px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5" type="button">
+			<button
+				appBackNavigation
+				class="min-h-12 cursor-pointer rounded-lg border border-path-mist bg-white px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
+				type="button"
+			>
 				Back
 			</button>
 
-			<button class="min-h-12 cursor-pointer rounded-lg bg-pivot-yellow px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5" type="button">Continue</button>
+			<button
+				class="min-h-12 cursor-pointer rounded-lg bg-pivot-yellow px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
+				type="button"
+				(click)="startAssessment()"
+			>
+				Continue
+			</button>
 		</div>
 
 		<!-- Bottom Tagline -->

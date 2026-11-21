@@ -12,8 +12,9 @@ export const AssessmentRoutes: Routes = [
 	{
 		path: ":participantType",
 		loadComponent: () => import("@/pages/assessment-tool/pages/tool-intro/tool-intro"),
-		canActivate: [requireRouteParam("participantType")],
+		canActivate: [requireRouteParam("participantType", "/")],
 		resolve: {
+			sectionState: sectionStateResolver,
 			participantTypeState: participantTypeStateResolver,
 		},
 	},
