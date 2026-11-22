@@ -1,11 +1,12 @@
 import { HttpClient } from "@angular/common/http";
-import { inject } from "@angular/core";
+import { inject, Service } from "@angular/core";
 import { map } from "rxjs";
 
 import type { Observable } from "rxjs";
 
 import type { AnswerOption, AnswerOptionResponse, Language, LanguageResponse, ParticipantType, ParticipantTypeResponse, QuestionGroup, QuestionResponse, Section, SectionResponse } from "@/api/models";
 
+@Service()
 export class ApiService {
 	private readonly http = inject(HttpClient);
 

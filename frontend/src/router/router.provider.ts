@@ -1,7 +1,6 @@
 import { inject, makeEnvironmentProviders, provideAppInitializer } from "@angular/core";
 import { provideRouter, withComponentInputBinding } from "@angular/router";
 
-import { participantTypeStateResolver } from "@/api/resolvers";
 import { NavigationService } from "./services";
 
 import type { EnvironmentProviders } from "@angular/core";
@@ -11,9 +10,6 @@ const routes: Routes = [
 	{
 		path: "",
 		loadComponent: () => import("@/pages/home/home"),
-		resolve: {
-			participantTypeState: participantTypeStateResolver,
-		},
 	},
 	{
 		path: "assessment-tool",

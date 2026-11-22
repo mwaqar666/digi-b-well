@@ -4,7 +4,7 @@ import { dispatch } from "@ngxs/store";
 
 import { environment } from "@/environment";
 import { ApiBaseUrlInjectionToken, apiFormatInterceptor, baseUrlInterceptor, retryInterceptor } from "./interceptors";
-import { LanguageActions } from "./store";
+import { AnswerOptionActions, LanguageActions, ParticipantTypeActions } from "./store";
 
 import type { EnvironmentProviders } from "@angular/core";
 
@@ -14,8 +14,12 @@ export const provideApi = (): EnvironmentProviders => {
 		{ provide: ApiBaseUrlInjectionToken, useValue: environment.apiUrl },
 		provideAppInitializer(() => {
 			const fetchLanguages = dispatch(LanguageActions.FetchAll);
+			const fetchParticipantTypes = dispatch(ParticipantTypeActions.FetchAll);
+			const fetchAnswerOptions = dispatch(AnswerOptionActions.FetchAll);
 
 			fetchLanguages();
+			fetchParticipantTypes();
+			fetchAnswerOptions();
 		}),
 		provideHttpClient(
 			withInterceptors([
