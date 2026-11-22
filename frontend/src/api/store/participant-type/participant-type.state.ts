@@ -2,7 +2,7 @@ import { inject, Service } from "@angular/core";
 import { Action, createPropertySelectors, Selector, State, StateToken } from "@ngxs/store";
 
 import { createCachedDefaults, fetchWithCache } from "@/api/cache";
-import { ParticipantTypeService } from "@/api/services";
+import { ApiService } from "@/api/services";
 import { ParticipantTypeActions } from "./participant-type.actions";
 
 import type { StateContext } from "@ngxs/store";
@@ -12,7 +12,7 @@ import type { CachedStateModel } from "@/api/cache";
 import type { ParticipantType } from "@/api/models";
 import type { Delegate, Nullable, Optional } from "@/types";
 
-const ParticipantTypeToken = new StateToken<CachedStateModel<ParticipantType[]>>("ParticipantTypeStateToken");
+const ParticipantTypeToken = new StateToken<CachedStateModel<ParticipantType[]>>("ParticipantTypeToken");
 
 @State({
 	name: ParticipantTypeToken,
@@ -22,7 +22,7 @@ const ParticipantTypeToken = new StateToken<CachedStateModel<ParticipantType[]>>
 export class ParticipantTypeState {
 	public static slices = createPropertySelectors(ParticipantTypeToken);
 
-	private readonly participantTypeService: ParticipantTypeService = inject(ParticipantTypeService);
+	private readonly apiService: ApiService = inject(ApiService);
 
 	@Selector([ParticipantTypeState.slices.data])
 	public static participantTypeByCode(participantTypes: ParticipantType[]): Delegate<ParticipantType, [string]> {
@@ -37,7 +37,7 @@ export class ParticipantTypeState {
 
 	@Action(ParticipantTypeActions.FetchAll, { cancelUncompleted: true })
 	public fetchParticipantTypes(context: StateContext<CachedStateModel<ParticipantType[]>>): Observable<Nullable<ParticipantType[]>> {
-		const request$ = this.participantTypeService.fetchParticipantTypes();
+		const request$ = this.apiService.fetchParticipantTypes();
 
 		return fetchWithCache(context, request$);
 	}

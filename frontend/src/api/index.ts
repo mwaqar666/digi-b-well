@@ -3,7 +3,7 @@ import { makeEnvironmentProviders, provideAppInitializer } from "@angular/core";
 import { dispatch } from "@ngxs/store";
 
 import { environment } from "@/environment";
-import { API_BASE_URL, apiFormatInterceptor, baseUrlInterceptor, retryInterceptor } from "./interceptors";
+import { ApiBaseUrlInjectionToken, apiFormatInterceptor, baseUrlInterceptor, retryInterceptor } from "./interceptors";
 import { LanguageActions } from "./store";
 
 import type { EnvironmentProviders } from "@angular/core";
@@ -11,7 +11,7 @@ import type { EnvironmentProviders } from "@angular/core";
 export const provideApi = (): EnvironmentProviders => {
 	return makeEnvironmentProviders([
 		// Register all the things provided by Apis here
-		{ provide: API_BASE_URL, useValue: environment.apiUrl },
+		{ provide: ApiBaseUrlInjectionToken, useValue: environment.apiUrl },
 		provideAppInitializer(() => {
 			const fetchLanguages = dispatch(LanguageActions.FetchAll);
 

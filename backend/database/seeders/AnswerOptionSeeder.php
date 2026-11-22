@@ -103,11 +103,11 @@ class AnswerOptionSeeder extends Seeder
             ],
         ];
 
-        foreach ($answerOptions as $answerOption) {
+        foreach ($answerOptions as $answerOptionContent) {
             /** @var AnswerOption $answerOption */
-            $answerOption = AnswerOption::create($answerOption["answerOption"]);
+            $answerOption = AnswerOption::create($answerOptionContent["answerOption"]);
 
-            $answerOption->translations()->createMany($answerOption["translations"]);
+            $answerOption->translations()->createMany($answerOptionContent["translations"]);
         }
     }
 }

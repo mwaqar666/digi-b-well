@@ -1,10 +1,12 @@
 export interface SectionTranslation {
+	section_id: number;
 	language_code: string;
 	title: string;
 	description: string;
 }
 
 export interface Section {
+	section_id: number;
 	code: string;
 	translations: SectionTranslation[];
 }

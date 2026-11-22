@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnswerOptionController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\ParticipantTypeController;
 use App\Http\Controllers\SectionController;
@@ -20,4 +21,8 @@ Route::prefix("participant-type")->controller(ParticipantTypeController::class)-
 Route::prefix("section")->controller(SectionController::class)->group(function () {
     Route::get("/{participantType:code}", "index");
     Route::get("/{participantType:code}/{section:code}", "questions");
+});
+
+Route::prefix("answer-option")->controller(AnswerOptionController::class)->group(function () {
+    Route::get("/", "index");
 });
