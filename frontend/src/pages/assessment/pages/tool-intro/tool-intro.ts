@@ -37,6 +37,6 @@ export default class ToolIntro {
 		const firstSection: Optional<Section> = this.sections().at(0);
 		if (!firstSection) throw new Error("No sections found");
 
-		this.router.navigate(["assessment-tool", this.participantType(), firstSection.code]);
+		this.router.navigate(["assessment", this.participantType(), firstSection.code]);
 	}
 }

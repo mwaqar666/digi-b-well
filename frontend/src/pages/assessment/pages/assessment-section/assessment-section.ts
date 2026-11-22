@@ -5,22 +5,22 @@ import { Router } from "@angular/router";
 import { concat, defer, EMPTY, exhaustMap, filter, map, Subject, switchMap, take, tap } from "rxjs";
 
 import { AnimationGroup, AnimationSequence, RevealAnimation, RevealDirection, ScaleAnimation, SlideAnimation, SlideDirection } from "@/animations/animations";
-import { QuestionBoxComponent } from "@/pages/assessment-tool/components";
-import { AssessmentService } from "@/pages/assessment-tool/services";
+import { QuestionBox } from "@/pages/assessment/components";
+import { AssessmentService } from "@/pages/assessment/services";
 
 import type { Signal, WritableSignal } from "@angular/core";
 import type { Observable } from "rxjs";
 
 import type { IAnimation, TAnimationDirection } from "@/animations/types";
-import type { AnswerOption } from "@/pages/assessment-tool/store";
-import type { IQuestionGroup, ISection } from "@/pages/assessment-tool/store";
+import type { AnswerOption } from "@/pages/assessment/store";
+import type { IQuestionGroup, ISection } from "@/pages/assessment/store";
 import type { Nullable, Optional } from "@/types";
 
 @Component({
 	selector: "app-assessment-section",
 	templateUrl: "./assessment-section.html",
 	styleUrl: "./assessment-section.scss",
-	imports: [QuestionBoxComponent, MatIconModule, AnimationGroup, AnimationSequence, RevealAnimation, ScaleAnimation, SlideAnimation],
+	imports: [QuestionBox, MatIconModule, AnimationGroup, AnimationSequence, RevealAnimation, ScaleAnimation, SlideAnimation],
 })
 export default class AssessmentSection {
 	private readonly router: Router = inject(Router);
@@ -158,7 +158,7 @@ export default class AssessmentSection {
 		const sectionIndex = assessmentSections.findIndex((section) => section.sectionId === this.sectionId());
 		const newSection = assessmentSections[sectionIndex + delta];
 
-		this.router.navigate(newSection ? ["/assessment-tool/section", newSection.sectionId] : ["/assessment-tool/result"]);
+		this.router.navigate(newSection ? ["/assessment/section", newSection.sectionId] : ["/assessment/result"]);
 	}
 
 	private animateQuestion(direction: TAnimationDirection): Observable<void> {

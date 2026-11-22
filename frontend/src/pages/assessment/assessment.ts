@@ -5,9 +5,9 @@ import { Footer } from "@/layout/footer/footer";
 import { Header } from "@/layout/header/header";
 
 @Component({
-	selector: "app-assessment-tool",
+	selector: "app-assessment",
 	imports: [RouterOutlet, Header, Footer],
-	templateUrl: "./assessment-tool.html",
-	styleUrl: "./assessment-tool.scss",
+	templateUrl: "./assessment.html",
+	styleUrl: "./assessment.scss",
 })
-export default class AssessmentTool {}
+export default class Assessment {}

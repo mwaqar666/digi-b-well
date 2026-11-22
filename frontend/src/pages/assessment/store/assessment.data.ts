@@ -1,6 +1,6 @@
-import { QuestionType } from "@/pages/assessment-tool/store/assessment.enum";
+import { QuestionType } from "./assessment.enum";
 
-import type { IQuestion, IQuestionGroup, ISection, TQuestionGroupId, TQuestionId } from "@/pages/assessment-tool/store/assessment.type";
+import type { IQuestion, IQuestionGroup, ISection, TQuestionGroupId, TQuestionId } from "./assessment.type";
 
 interface IQuestionGroupFactoryParam {
 	groupTitle: string;

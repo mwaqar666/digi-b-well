@@ -1,11 +1,11 @@
 import { effect, inject, Injectable, signal } from "@angular/core";
 
-import { AssessmentService } from "@/pages/assessment-tool/services/assessment.service";
-import { AnswerOption } from "@/pages/assessment-tool/store";
+import { AssessmentService } from "@/pages/assessment/services";
+import { AnswerOption } from "@/pages/assessment/store";
 
 import type { Signal, WritableSignal } from "@angular/core";
 
-import type { IQuestion, IQuestionGroup } from "@/pages/assessment-tool/store";
+import type { IQuestion, IQuestionGroup } from "@/pages/assessment/store";
 import type { Optional } from "@/types";
 
 @Injectable({

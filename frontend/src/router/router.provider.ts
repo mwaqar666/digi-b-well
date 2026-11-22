@@ -12,9 +12,9 @@ const routes: Routes = [
 		loadComponent: () => import("@/pages/home/home"),
 	},
 	{
-		path: "assessment-tool",
-		loadComponent: () => import("@/pages/assessment-tool/assessment-tool"),
-		loadChildren: () => import("@/pages/assessment-tool/routes").then((m) => m.AssessmentRoutes),
+		path: "assessment",
+		loadComponent: () => import("@/pages/assessment/assessment"),
+		loadChildren: () => import("@/pages/assessment/routes").then((m) => m.AssessmentRoutes),
 	},
 ];
 

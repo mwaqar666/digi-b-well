@@ -1,4 +1,4 @@
-import type { AssessmentLanguage, ParticipantType, QuestionType } from "@/pages/assessment-tool/store/assessment.enum";
+import type { AssessmentLanguage, ParticipantType, QuestionType } from "./assessment.enum";
 
 export type TQuestionGroupId = `${string}-${QuestionType}`;
 export type TQuestionId = `${TQuestionGroupId}-Q${number}`;

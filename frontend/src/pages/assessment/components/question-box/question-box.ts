@@ -1,11 +1,11 @@
 import { Component, input, output } from "@angular/core";
 
-import { AnswerOptionPipe } from "@/pages/assessment-tool/pipes";
-import { AnswerOption } from "@/pages/assessment-tool/store";
+import { AnswerOptionPipe } from "@/pages/assessment/pipes";
+import { AnswerOption } from "@/pages/assessment/store";
 
 import type { InputSignal, OutputEmitterRef } from "@angular/core";
 
-import type { IQuestion } from "@/pages/assessment-tool/store";
+import type { IQuestion } from "@/pages/assessment/store";
 import type { Optional } from "@/types";
 
 @Component({
@@ -14,7 +14,7 @@ import type { Optional } from "@/types";
 	styleUrl: "./question-box.scss",
 	imports: [AnswerOptionPipe],
 })
-export class QuestionBoxComponent {
+export class QuestionBox {
 	public readonly question: InputSignal<IQuestion> = input.required<IQuestion>();
 	public readonly questionIndex: InputSignal<number> = input.required<number>();
 	public readonly questionCount: InputSignal<number> = input.required<number>();

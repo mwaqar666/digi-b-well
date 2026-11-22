@@ -27,5 +27,11 @@
   },
   "[php]": {
     "editor.defaultFormatter": "laravel.vscode-laravel"
+  },
+  "angular-schematics.schematicsDefaultOptions": {
+    "angular-*": {
+      "style": "scss",
+      "externalTemplate": true
+    }
   }
 }

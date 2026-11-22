@@ -1,4 +1,4 @@
-import { AssessmentLanguage, ParticipantType, QuestionType } from "@/pages/assessment-tool/store/assessment.enum";
+import { AssessmentLanguage, ParticipantType, QuestionType } from "./assessment.enum";
 
 import type {
 	ILocalizedQuestion,
@@ -11,7 +11,7 @@ import type {
 	TParticipantType,
 	TQuestionGroupId,
 	TQuestionId,
-} from "@/pages/assessment-tool/store/assessment.type";
+} from "./assessment.type";
 
 const supportedLanguages: TLanguageCode[] = [
 	AssessmentLanguage.English,

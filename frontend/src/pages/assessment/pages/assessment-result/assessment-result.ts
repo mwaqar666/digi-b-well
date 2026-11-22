@@ -1,13 +1,12 @@
 import { Component, computed, inject } from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
 
-import { AssessmentService } from "@/pages/assessment-tool/services/assessment.service";
-import { ScoringService } from "@/pages/assessment-tool/services/scoring.service";
-import { QuestionType } from "@/pages/assessment-tool/store";
+import { AssessmentService, ScoringService } from "@/pages/assessment/services";
+import { QuestionType } from "@/pages/assessment/store";
 
 import type { Signal } from "@angular/core";
 
-import type { IQuestionGroup, ISection } from "@/pages/assessment-tool/store";
+import type { IQuestionGroup, ISection } from "@/pages/assessment/store";
 
 interface IScoreBand {
 	label: "Low" | "Proportional" | "High";

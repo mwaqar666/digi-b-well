@@ -11,7 +11,7 @@ export const AssessmentRoutes: Routes = [
 	},
 	{
 		path: ":participantType",
-		loadComponent: () => import("@/pages/assessment-tool/pages/tool-intro/tool-intro"),
+		loadComponent: () => import("@/pages/assessment/pages/tool-intro/tool-intro"),
 		canActivate: [requireRouteParam("participantType", "/")],
 		resolve: {
 			sections: sectionsResolver,
@@ -19,7 +19,7 @@ export const AssessmentRoutes: Routes = [
 	},
 	{
 		path: ":participantType/:section",
-		loadComponent: () => import("@/pages/assessment-tool/pages/assessment-section/assessment-section"),
+		loadComponent: () => import("@/pages/assessment/pages/assessment-section/assessment-section"),
 		canActivate: [requireRouteParam(["participantType", "section"], "/")],
 		resolve: {
 			questions: questionsResolver,
@@ -27,14 +27,14 @@ export const AssessmentRoutes: Routes = [
 	},
 	{
 		path: "result",
-		loadComponent: () => import("@/pages/assessment-tool/pages/assessment-result/assessment-result"),
+		loadComponent: () => import("@/pages/assessment/pages/assessment-result/assessment-result"),
 	},
 	{
 		path: "recommendation",
-		loadComponent: () => import("@/pages/assessment-tool/pages/assessment-recommendation/assessment-recommendation"),
+		loadComponent: () => import("@/pages/assessment/pages/assessment-recommendation/assessment-recommendation"),
 	},
 	{
 		path: "about-assessment",
-		loadComponent: () => import("@/pages/assessment-tool/pages/about-assessment/about-assessment"),
+		loadComponent: () => import("@/pages/assessment/pages/about-assessment/about-assessment"),
 	},
 ];
