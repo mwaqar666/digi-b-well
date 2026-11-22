@@ -1,2 +1,5 @@
+import { AssessmentRoutes } from "./routes";
+
 export { noSectionRedirect, resetAssessmentResolver, sectionResolver } from "./resolvers";
-export { AssessmentRoutes } from "./routes";
+
+export default AssessmentRoutes;

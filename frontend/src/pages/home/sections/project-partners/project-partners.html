@@ -34,9 +34,16 @@
 
 		<div class="w-full overflow-hidden py-2" [style.--partner-scroll-speed]="`${scrollSpeedSeconds()}s`">
 			<div class="animate-partner-marquee flex w-max gap-4">
-				@for (partner of partners; track partner.index) {
+				@for (partner of partners; track partner.index; let index = $index) {
 					<div class="flex h-20 w-36 items-center justify-center rounded-xl border border-path-mist bg-white p-5 md:h-28 md:w-56 lg:h-36 lg:w-76">
-						<img class="h-auto max-h-full w-auto max-w-full object-contain" [alt]="partner.alt" [height]="partner.height" [ngSrc]="partner.src" [width]="partner.width" />
+						<img
+							class="h-auto max-h-full w-auto max-w-full object-contain"
+							[alt]="partner.alt"
+							[height]="partner.height"
+							[ngSrc]="partner.src"
+							[priority]="index < 3"
+							[width]="partner.width"
+						/>
 					</div>
 				}
 			</div>

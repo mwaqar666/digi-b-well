@@ -14,7 +14,7 @@ const routes: Routes = [
 	{
 		path: "assessment",
 		loadComponent: () => import("@/pages/assessment/assessment"),
-		loadChildren: () => import("@/pages/assessment/routes").then((m) => m.AssessmentRoutes),
+		loadChildren: () => import("@/pages/assessment/routes"),
 	},
 ];
 

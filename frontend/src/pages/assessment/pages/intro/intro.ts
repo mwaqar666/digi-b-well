@@ -11,12 +11,12 @@ import type { ParticipantType, Section } from "@/api/models";
 import type { Delegate, Optional } from "@/types";
 
 @Component({
-	selector: "app-tool-intro",
-	templateUrl: "./tool-intro.html",
-	styleUrl: "./tool-intro.scss",
+	selector: "app-intro",
+	templateUrl: "./intro.html",
+	styleUrl: "./intro.scss",
 	imports: [BackNavigation],
 })
-export default class ToolIntro {
+export default class Intro {
 	@HostBinding("class") public readonly hostClass = "flex flex-1";
 
 	public readonly participantTypeByCode: Signal<Delegate<ParticipantType, [string]>> = select(ParticipantTypeState.participantTypeByCode);

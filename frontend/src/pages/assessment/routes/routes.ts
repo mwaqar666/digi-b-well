@@ -11,7 +11,7 @@ export const AssessmentRoutes: Routes = [
 	},
 	{
 		path: ":participantType",
-		loadComponent: () => import("@/pages/assessment/pages/tool-intro/tool-intro"),
+		loadComponent: () => import("@/pages/assessment/pages/intro/intro"),
 		canActivate: [requireRouteParam("participantType", "/")],
 		resolve: {
 			sections: sectionsResolver,
@@ -19,7 +19,7 @@ export const AssessmentRoutes: Routes = [
 	},
 	{
 		path: ":participantType/:section",
-		loadComponent: () => import("@/pages/assessment/pages/assessment-section/assessment-section"),
+		loadComponent: () => import("@/pages/assessment/pages/section/section"),
 		canActivate: [requireRouteParam(["participantType", "section"], "/")],
 		resolve: {
 			questions: questionsResolver,

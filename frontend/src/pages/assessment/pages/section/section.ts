@@ -17,12 +17,12 @@ import type { IQuestionGroup, ISection } from "@/pages/assessment/store";
 import type { Nullable, Optional } from "@/types";
 
 @Component({
-	selector: "app-assessment-section",
-	templateUrl: "./assessment-section.html",
-	styleUrl: "./assessment-section.scss",
+	selector: "app-section",
+	templateUrl: "./section.html",
+	styleUrl: "./section.scss",
 	imports: [QuestionBox, MatIconModule, AnimationGroup, AnimationSequence, RevealAnimation, ScaleAnimation, SlideAnimation],
 })
-export default class AssessmentSection {
+export default class Section {
 	private readonly router: Router = inject(Router);
 	private readonly assessmentService: AssessmentService = inject(AssessmentService);
 
