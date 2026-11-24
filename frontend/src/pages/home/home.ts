@@ -1,9 +1,9 @@
 import { Component } from "@angular/core";
 
-import { ParticipantTypeFeature } from "@/api/store/participant-type";
 import { Footer } from "@/layout/footer/footer";
 import { Header } from "@/layout/header/header";
 import { Intro, ProjectPartners } from "@/pages/home/sections";
+import { ParticipantTypeFeature } from "@/store/states/participant-type";
 
 @Component({
 	selector: "app-home",

@@ -1,16 +1,15 @@
 import { Component, computed, inject, input } from "@angular/core";
 import { Router } from "@angular/router";
-import { select } from "@ngxs/store";
 
-import { ParticipantTypeState } from "@/api/store/participant-type";
-import { SectionFeature } from "@/api/store/section";
 import { BackNavigation } from "@/router/directives";
+import { ParticipantTypeFeature } from "@/store/states/participant-type";
+import { SectionFeature } from "@/store/states/section";
 
 import type { InputSignal, Signal } from "@angular/core";
 
-import type { ParticipantType } from "@/api/store/participant-type";
-import type { Section } from "@/api/store/section";
-import type { Delegate, Optional } from "@/types";
+import type { ParticipantType } from "@/store/states/participant-type";
+import type { Section } from "@/store/states/section";
+import type { Optional } from "@/types";
 
 @Component({
 	selector: "app-intro",
@@ -24,14 +23,17 @@ import type { Delegate, Optional } from "@/types";
 export default class Intro {
 	public readonly participantType: InputSignal<string> = input.required<string>();
 
-	public readonly participantTypeByCode: Signal<Delegate<ParticipantType, [string]>> = select(ParticipantTypeState.participantTypeByCode);
 	public readonly sections = SectionFeature.state(() => [this.participantType()]);
+	public readonly participantTypes = ParticipantTypeFeature.state();
 
 	public readonly currentParticipantType: Signal<ParticipantType> = computed(() => {
 		const participantType = this.participantType();
-		const participantTypeByCode = this.participantTypeByCode();
+		const participantTypes = this.participantTypes.data();
 
-		return participantTypeByCode(participantType);
+		const currentParticipantType = participantTypes.participantTypes.find((pt) => pt.code === participantType) || null;
+		if (currentParticipantType) return currentParticipantType;
+
+		throw new Error(`Participant type with code "${participantType}" not found`);
 	});
 
 	private readonly router: Router = inject(Router);

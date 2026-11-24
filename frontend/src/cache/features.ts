@@ -3,10 +3,10 @@ import { inject } from "@angular/core";
 
 import { environment } from "@/environment";
 import { HttpCacheAdapter, IndexedDbCacheAdapter, WebStorageCacheAdapter } from "./adapters";
-import { CACHE_ADAPTER } from "./cache.models";
+import { CACHE_ADAPTER } from "./models";
 
 import type { HttpAdapterConfig, IndexedDbAdapterConfig, WebStorageAdapterConfig } from "./adapters";
-import type { CacheAdapterFeature } from "./cache.models";
+import type { CacheAdapterFeature } from "./models";
 
 export const withLocalStorageAdapter = (options?: Partial<WebStorageAdapterConfig>): CacheAdapterFeature => {
 	return {

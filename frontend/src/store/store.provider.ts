@@ -2,8 +2,8 @@ import { makeEnvironmentProviders } from "@angular/core";
 import { withNgxsReduxDevtoolsPlugin } from "@ngxs/devtools-plugin";
 import { provideStore } from "@ngxs/store";
 
-import { apiStates } from "@/api/store";
 import { environment } from "@/environment";
+import { apiStates } from "@/store/states";
 
 import type { EnvironmentProviders } from "@angular/core";
 import type { NgxsDevtoolsOptions } from "@ngxs/devtools-plugin";

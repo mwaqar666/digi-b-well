@@ -2,15 +2,15 @@ import { effect, inject, untracked } from "@angular/core";
 import { createSelectMap, createSelector, dispatch, StateToken } from "@ngxs/store";
 import { catchError, defer, of, switchMap, tap } from "rxjs";
 
-import { CacheService } from "@/cache";
+import { CacheService } from "@/cache/service";
 
 import type { ActionDef, StateContext } from "@ngxs/store";
 import type { Observable } from "rxjs";
 
 import type { Delegate } from "@/types";
-import type { CachedFeature, CachedFeatureModel, CachedFeatureOptions, CachedFetcher, CachedSelectors, FetchCall } from "./interfaces";
+import type { CachedFeature, CachedFeatureModel, CachedFeatureOptions, CachedFetcher, CachedSelectors, CachedStateMap, FetchCall, StateDeps } from "./interfaces";
 
-export const createCachedFeature = <T, S extends CachedFeatureModel<T> = CachedFeatureModel<T>, TArgs extends unknown[] = [], Action extends ActionDef<TArgs> = ActionDef<TArgs>>(
+export const createApiFeatureWithCache = <T, S extends CachedFeatureModel<T> = CachedFeatureModel<T>, TArgs extends unknown[] = [], Action extends ActionDef<TArgs> = ActionDef<TArgs>>(
 	options: CachedFeatureOptions<T, TArgs, Action>,
 ): CachedFeature<T, S, TArgs> => {
 	const createCacheKey = (args: TArgs) => [options.name, ...args].join(":");
@@ -35,8 +35,8 @@ export const createCachedFeature = <T, S extends CachedFeatureModel<T> = CachedF
 	};
 
 	// 2. Reactive signal hook for components (auto-fetches on mount or key change)
-	const state = (...argsOrFactory: TArgs | [Delegate<TArgs, []>]) => {
-		const stateMap = createSelectMap(selectors);
+	const state: Delegate<CachedStateMap<T, S>, StateDeps<TArgs>> = (...argsOrFactory: StateDeps<TArgs>): CachedStateMap<T, S> => {
+		const stateMap: CachedStateMap<T, S> = createSelectMap(selectors);
 		const triggerFetch = dispatch(options.fetchAction);
 
 		const isReactiveFactory = argsOrFactory.length === 1 && typeof argsOrFactory[0] === "function";

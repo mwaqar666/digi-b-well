@@ -1,13 +1,13 @@
 import { makeEnvironmentProviders } from "@angular/core";
 
 import { environment } from "@/environment";
-import { withHttpAdapter, withIndexedDbAdapter, withLocalStorageAdapter, withSessionStorageAdapter } from "./cache.features";
-import { CACHE_CONFIG } from "./cache.models";
-import { CacheService } from "./cache.service";
+import { withHttpAdapter, withIndexedDbAdapter, withLocalStorageAdapter, withSessionStorageAdapter } from "./features";
+import { CACHE_CONFIG } from "./models";
+import { CacheService } from "./service";
 
 import type { EnvironmentProviders } from "@angular/core";
 
-import type { CacheAdapterFeature, CacheConfig } from "./cache.models";
+import type { CacheAdapterFeature, CacheConfig } from "./models";
 
 const loadCacheAdapter = (): CacheAdapterFeature => {
 	switch (environment.cache.adapter) {
@@ -22,10 +22,6 @@ const loadCacheAdapter = (): CacheAdapterFeature => {
 			return withLocalStorageAdapter();
 	}
 };
-
-export { withHttpAdapter, withIndexedDbAdapter, withLocalStorageAdapter, withSessionStorageAdapter } from "./cache.features";
-export type { AdapterConfig, CacheAdapter, CacheAdapterFeature, CacheConfig, CacheEntry, CacheParser } from "./cache.models";
-export { CacheService } from "./cache.service";
 
 export const provideCache = (): EnvironmentProviders => {
 	const cacheConfig: CacheConfig = {

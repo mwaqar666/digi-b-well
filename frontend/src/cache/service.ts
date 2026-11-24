@@ -1,12 +1,12 @@
 import { inject, Service } from "@angular/core";
 import { catchError, defer, from, isObservable, map, of, switchMap } from "rxjs";
 
-import { CACHE_ADAPTER, CACHE_CONFIG } from "./cache.models";
+import { CACHE_ADAPTER, CACHE_CONFIG } from "./models";
 
 import type { Observable } from "rxjs";
 
 import type { Asyncable, Nullable } from "@/types";
-import type { CacheAdapter, CacheConfig, CacheEntry } from "./cache.models";
+import type { CacheAdapter, CacheConfig, CacheEntry } from "./models";
 
 function normalizeToObservable<T>(value: Asyncable<T>): Observable<T> {
 	if (isObservable(value)) return value;

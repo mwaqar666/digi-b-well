@@ -6,28 +6,6 @@ import { ApiBaseUrlInjectionToken, apiFormatInterceptor, baseUrlInterceptor, ret
 
 import type { EnvironmentProviders } from "@angular/core";
 
-export { ApiError, ApiValidationError } from "./errors";
-export type {
-	ApiErrorPayload,
-	ApiErrorResponse,
-	ApiResponse,
-	ApiSuccessfulResponse,
-	ApiValidationErrorPayload,
-	CachedFeature,
-	CachedFeatureModel,
-	CachedFeatureOptions,
-	CachedFetcher,
-	CachedFetchOptions,
-	CachedSelectors,
-	CachedStateMap,
-	CacheOptions,
-	FetchCall,
-	RetryPolicy,
-	StateDeps,
-} from "./interfaces";
-export { createCachedFeature } from "./operators";
-export { questionsResolver, sectionsResolver } from "./resolvers";
-
 export const provideApi = (): EnvironmentProviders => {
 	return makeEnvironmentProviders([
 		// Register all the things provided by Apis here

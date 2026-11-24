@@ -8,7 +8,7 @@ import type { HttpClient } from "@angular/common/http";
 import type { Observable } from "rxjs";
 
 import type { Nullable } from "@/types";
-import type { AdapterConfig, CacheAdapter } from "../cache.models";
+import type { AdapterConfig, CacheAdapter } from "../models";
 
 export type HttpMethods = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 

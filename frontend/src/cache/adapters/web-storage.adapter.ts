@@ -1,7 +1,7 @@
 import { AbstractCacheAdapter } from "./abstract.adapter";
 
 import type { Nullable } from "@/types";
-import type { AdapterConfig } from "../cache.models";
+import type { AdapterConfig } from "../models";
 
 export interface WebStorageAdapterConfig extends AdapterConfig {
 	storage: Storage;

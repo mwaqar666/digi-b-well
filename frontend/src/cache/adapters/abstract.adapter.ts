@@ -1,5 +1,5 @@
 import type { Asyncable, Nullable } from "@/types";
-import type { AdapterConfig, CacheAdapter } from "../cache.models";
+import type { AdapterConfig, CacheAdapter } from "../models";
 
 export abstract class AbstractCacheAdapter<TConfig extends AdapterConfig> implements CacheAdapter {
 	protected constructor(protected readonly config: TConfig) {

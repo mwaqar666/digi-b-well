@@ -1,4 +1,3 @@
-import { questionsResolver, sectionsResolver } from "@/api/resolvers";
 import { requireRouteParam } from "@/router";
 
 import type { Routes } from "@angular/router";
@@ -13,18 +12,11 @@ export const AssessmentRoutes: Routes = [
 		path: ":participantType",
 		loadComponent: () => import("@/pages/assessment/pages/intro/intro"),
 		canActivate: [requireRouteParam("participantType", "/")],
-		resolve: {
-			sections: sectionsResolver,
-		},
 	},
 	{
 		path: ":participantType/:section",
 		loadComponent: () => import("@/pages/assessment/pages/section/section"),
 		canActivate: [requireRouteParam(["participantType", "section"], "/")],
-		resolve: {
-			sections: sectionsResolver,
-			questions: questionsResolver,
-		},
 	},
 	{
 		path: "result",

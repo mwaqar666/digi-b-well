@@ -1,5 +1,4 @@
 import type { CachedFeatureModel } from "@/api/interfaces";
-import type { Nullable } from "@/types";
 
 export interface Language {
 	code: string;
@@ -11,5 +10,5 @@ export interface LanguageResponse {
 }
 
 export interface LanguageStateModel extends CachedFeatureModel<LanguageResponse> {
-	selectedLanguage: Nullable<string>;
+	selectedLanguage: Language;
 }

@@ -6,7 +6,7 @@ import { InViewTrigger } from "@/animations/triggers";
 
 import type { InputSignal } from "@angular/core";
 
-import type { ParticipantType } from "@/api/store/participant-type";
+import type { ParticipantType } from "@/store/states/participant-type";
 
 @Component({
 	selector: "app-intro",

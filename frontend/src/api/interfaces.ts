@@ -50,9 +50,7 @@ export interface CachedFeature<T, S extends CachedFeatureModel<T> = CachedFeatur
 	fetcher: Delegate<CachedFetcher<T, S, TArgs>>;
 }
 
-export type CachedSelectors<T, S extends CachedFeatureModel<T> = CachedFeatureModel<T>> = {
-	[K in Key<CachedFeatureModel<T>>]: Delegate<S[K], [S]>;
-};
+export type CachedSelectors<T, S extends CachedFeatureModel<T> = CachedFeatureModel<T>> = { [K in Key<CachedFeatureModel<T>>]: Delegate<S[K], [S]> };
 
 export type FetchCall<TArgs extends unknown[] = unknown[]> = TArgs extends [] ? [args?: TArgs, execOptions?: Partial<CachedFetchOptions>] : [args: TArgs, execOptions?: Partial<CachedFetchOptions>];
 

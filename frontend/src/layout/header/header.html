@@ -25,9 +25,9 @@
 				[value]="selectedLanguage()?.code"
 				(change)="setLanguage(languageSelect.value)"
 			>
-				<option disabled [selected]="!selectedLanguageCode()">Select a language</option>
+				<option disabled [selected]="!selectedLanguage()">Select a language</option>
 
-				@for (language of languages().languages; track language.code) {
+				@for (language of languages.data().languages; track language.code) {
 					<option [selected]="selectedLanguage()?.code === language.code" [value]="language.code">{{ language.name }} ({{ language.code }})</option>
 				}
 			</select>
@@ -45,7 +45,7 @@
 			[appAnimationGroup]="[rebalanceSlide, rebalanceFade]"
 			[appInViewTrigger]="rebalanceAnimation"
 		>
-			<img alt="Interreg Central Europe - Co-funded by the European Union - Digi-B-Well" class="object-contain" height="533" ngSrc="images/logo-project.jpg" priority width="1256" />
+			<img alt="Interreg Central Europe - Co-funded by the European Union - Digi-B-Well" class="object-contain" height="533" ngSrc="images/logo-project-white.jpg" priority width="1256" />
 		</div>
 	</div>
 </header>

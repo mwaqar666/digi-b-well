@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
 import { Action, State } from "@ngxs/store";
 
-import { createCachedFeature } from "@/api/operators";
+import { createApiFeatureWithCache } from "@/api/operators";
 import { AnswerOptionActions } from "./answer-option.actions";
 
 import type { StateContext } from "@ngxs/store";
@@ -11,7 +11,7 @@ import type { Observable } from "rxjs";
 import type { CachedFeatureModel } from "@/api/interfaces";
 import type { AnswerOptionResponse } from "./answer-option.models";
 
-export const AnswerOptionFeature = createCachedFeature<AnswerOptionResponse, CachedFeatureModel<AnswerOptionResponse>, [], typeof AnswerOptionActions.FetchAll>({
+export const AnswerOptionFeature = createApiFeatureWithCache<AnswerOptionResponse, CachedFeatureModel<AnswerOptionResponse>, [], typeof AnswerOptionActions.FetchAll>({
 	name: "answerOptions",
 	initialData: {
 		answerOptions: [],

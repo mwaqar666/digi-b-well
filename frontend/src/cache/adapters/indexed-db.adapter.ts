@@ -1,7 +1,7 @@
 import { AbstractCacheAdapter } from "./abstract.adapter";
 
 import type { Nullable, Optional } from "@/types";
-import type { AdapterConfig } from "../cache.models";
+import type { AdapterConfig } from "../models";
 
 export interface IndexedDbAdapterConfig extends AdapterConfig {
 	dbName: string;
