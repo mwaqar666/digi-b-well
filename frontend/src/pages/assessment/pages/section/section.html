@@ -1,66 +1,34 @@
-<section class="radial-glow assessment-section relative flex flex-col p-8 md:p-12 xl:h-screen">
-	<div class="relative z-10 flex shrink-0 flex-col gap-6">
-		@if (sectionTitle()) {
-			<div #sectionTitleAnimation="sequence" class="flex shrink-0 justify-center" [appAnimationSequence]="[revealTitle, slideScaleTitle]">
-				<div #slideTitle="slide" appSlideAnimation slideDistance="calc(50vh - 100%)" [slideDirection]="slideDirection.SLIDE_VERTICAL">
-					<div #scaleTitle="scale" #slideScaleTitle="group" appScaleAnimation [appAnimationGroup]="[slideTitle, scaleTitle]" [scaleFrom]="3" [scaleTo]="1.5">
-						<p #revealTitle="reveal" appRevealAnimation class="w-fit font-heading text-xl font-bold text-white lg:text-3xl">{{ sectionTitle() }}</p>
-					</div>
-				</div>
-			</div>
-		}
+<section class="flex w-full flex-1 bg-paper px-6 py-8 md:px-12 md:py-14">
+	<div class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-6 md:gap-8">
+		<!-- Section Number, Title & Short Explanation -->
+		<div class="flex flex-col gap-3">
+			<h1 class="text-rebalance-heading">{{ sectionTranslation().title }}</h1>
 
-		@let activeQuestionGroup = questionGroups().at(questionGroupIndex());
+			<p class="text-rebalance-subheading">{{ sectionTranslation().description }}</p>
 
-		@if (activeQuestionGroup) {
-			<div #questionGroupTitleAnimation="sequence" class="flex shrink-0 justify-center" [appAnimationSequence]="[revealGroupTitle, slideGroupTitle]">
-				<div #slideGroupTitle="slide" appSlideAnimation class="w-full" slideDistance="calc(50vh - 300%)" [slideDirection]="slideDirection.SLIDE_VERTICAL">
-					<p #revealGroupTitle="reveal" appRevealAnimation class="mx-auto w-fit font-heading font-bold text-white lg:text-2xl">{{ activeQuestionGroup.questionGroupTitle }}</p>
-				</div>
-			</div>
-		}
-	</div>
-
-	@if (activeQuestionGroup) {
-		@let activeQuestion = activeQuestionGroup.questionGroupQuestions.at(questionIndex());
-
-		@if (activeQuestion) {
-			<div class="flex min-h-0 w-full flex-1 flex-col items-center justify-center">
-				<div #questionAnimation="reveal" appRevealAnimation class="flex w-full items-center justify-between gap-4 md:gap-8 3xl:w-3/4" [revealDirection]="revealDirection.RIGHT">
-					<button
-						class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFFFFF] text-white transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white lg:h-16 lg:w-16"
-						[disabled]="isFirstQuestion()"
-						(click)="navigateToQuestion(-1)"
-					>
-						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_left"></mat-icon>
-					</button>
-
-					<div class="fle x-1 w-full min-w-0">
-						<app-question-box
-							[question]="activeQuestion"
-							[questionCount]="activeQuestionGroup.questionGroupQuestions.length"
-							[questionIndex]="questionNumber()"
-							[selectedAnswer]="questionAnswers()[activeQuestion.questionId]"
-							(answerSelected)="onAnswerSelected($event)"
-						/>
-					</div>
-
-					<button
-						class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFFFFF] text-white transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white lg:h-16 lg:w-16"
-						[disabled]="isLastQuestion()"
-						(click)="navigateToQuestion(1)"
-					>
-						<mat-icon class="scale-125 lg:scale-150" fontIcon="chevron_right"></mat-icon>
-					</button>
-				</div>
-			</div>
-		}
-	}
-
-	<!-- Progress Bar -->
-	<div class="relative z-10 mx-auto mt-auto w-full flex-none pt-8 pb-4 md:w-3/4 lg:w-2/3 xl:w-1/2">
-		<div class="h-1.5 w-full overflow-hidden rounded-full bg-white/30 shadow-inner">
-			<div class="h-full bg-white transition-all duration-500 ease-out" [style.width.%]="sectionProgress()"></div>
+			<p class="text-rebalance-body">Use the answer scale shown with each statement.</p>
 		</div>
+
+		<!-- Back & Continue Actions -->
+		<div class="flex items-center justify-between gap-4 pt-2">
+			<button
+				class="min-h-12 min-w-28 cursor-pointer rounded-lg border border-ink bg-white px-6 py-2.5 font-semibold text-ink transition hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-evidence-blue"
+				type="button"
+				/* (click)="back.emit()" */
+			>
+				Back
+			</button>
+
+			<button
+				class="min-h-12 min-w-36 cursor-pointer rounded-lg bg-pivot-yellow px-8 py-2.5 font-semibold text-ink transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-evidence-blue"
+				type="button"
+				/* (click)="continueToQuestions.emit()" */
+			>
+				Continue
+			</button>
+		</div>
+
+		<!-- Assessment Progress Bar -->
+		<app-progress-bar [progressPercent]="30" />
 	</div>
 </section>

@@ -2,7 +2,8 @@ import { inject } from "@angular/core";
 import { RedirectCommand, Router } from "@angular/router";
 import { dispatch } from "@ngxs/store";
 
-import { QuestionActions, SectionActions } from "@/api/store";
+import { QuestionActions } from "./store/question";
+import { SectionActions } from "./store/section";
 
 import type { ActivatedRouteSnapshot, MaybeAsync, ResolveFn } from "@angular/router";
 import type { AsyncReturnType } from "@ngxs/store";

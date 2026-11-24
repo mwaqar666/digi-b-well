@@ -1,7 +1,7 @@
 <app-header />
 
 <main class="flex flex-col overflow-x-hidden">
-	<app-intro [participantTypes]="participantTypes()" />
+	<app-intro [participantTypes]="participantTypes.data().participantTypes" />
 
 	<app-project-partners />
 </main>

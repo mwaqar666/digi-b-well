@@ -1,33 +1,38 @@
+import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
-import { Action, createPropertySelectors, State, StateToken } from "@ngxs/store";
+import { Action, State } from "@ngxs/store";
 
-import { createCachedDefaults, fetchWithCache } from "@/api/cache";
-import { ApiService } from "@/api/services";
+import { createCachedFeature } from "@/api/operators";
 import { QuestionActions } from "./question.actions";
 
 import type { StateContext } from "@ngxs/store";
 import type { Observable } from "rxjs";
 
-import type { CachedStateModel } from "@/api/cache";
-import type { QuestionGroup } from "@/api/models";
-import type { Nullable } from "@/types";
+import type { CachedFeatureModel } from "@/api/interfaces";
+import type { QuestionResponse } from "./question.models";
 
-const QuestionToken = new StateToken<CachedStateModel<QuestionGroup[]>>("QuestionToken");
+export const QuestionFeature = createCachedFeature<QuestionResponse, CachedFeatureModel<QuestionResponse>, [string, string], typeof QuestionActions.FetchAll>({
+	name: "questions",
+	initialData: {
+		questionGroups: [],
+	},
+	fetchAction: QuestionActions.FetchAll,
+});
 
 @State({
-	name: QuestionToken,
-	defaults: createCachedDefaults<QuestionGroup[]>([]),
+	name: QuestionFeature.token,
+	defaults: QuestionFeature.defaults,
 })
 @Service({ autoProvided: false })
 export class QuestionState {
-	public static slices = createPropertySelectors(QuestionToken);
-
-	private readonly apiService: ApiService = inject(ApiService);
+	private readonly http = inject(HttpClient);
+	private readonly fetch = QuestionFeature.fetcher();
 
 	@Action(QuestionActions.FetchAll)
-	public fetchQuestions(context: StateContext<CachedStateModel<QuestionGroup[]>>, action: InstanceType<typeof QuestionActions.FetchAll>): Observable<Nullable<QuestionGroup[]>> {
-		const request$ = this.apiService.fetchQuestions(action.participantType, action.section);
+	public fetchQuestions(context: StateContext<CachedFeatureModel<QuestionResponse>>, action: InstanceType<typeof QuestionActions.FetchAll>): Observable<void> {
+		const { participantType, section } = action;
+		const request$ = this.http.get<QuestionResponse>(`/api/section/${participantType}/${section}`);
 
-		return fetchWithCache(context, request$);
+		return this.fetch(context, request$, [participantType, section]);
 	}
 }

@@ -1,2 +1,2 @@
 export { environment } from "./environment";
-export type { IEnvironment } from "./environment.type";
+export type { AppEnv } from "./environment.type";

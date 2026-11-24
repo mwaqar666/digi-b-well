@@ -1,33 +1,37 @@
+import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
-import { Action, createPropertySelectors, State, StateToken } from "@ngxs/store";
+import { Action, State } from "@ngxs/store";
 
-import { createCachedDefaults, fetchWithCache } from "@/api/cache";
-import { ApiService } from "@/api/services";
+import { createCachedFeature } from "@/api/operators";
 import { AnswerOptionActions } from "./answer-option.actions";
 
 import type { StateContext } from "@ngxs/store";
 import type { Observable } from "rxjs";
 
-import type { CachedStateModel } from "@/api/cache";
-import type { AnswerOption } from "@/api/models";
-import type { Nullable } from "@/types";
+import type { CachedFeatureModel } from "@/api/interfaces";
+import type { AnswerOptionResponse } from "./answer-option.models";
 
-const AnswerOptionToken = new StateToken<CachedStateModel<AnswerOption[]>>("AnswerOptionToken");
+export const AnswerOptionFeature = createCachedFeature<AnswerOptionResponse, CachedFeatureModel<AnswerOptionResponse>, [], typeof AnswerOptionActions.FetchAll>({
+	name: "answerOptions",
+	initialData: {
+		answerOptions: [],
+	},
+	fetchAction: AnswerOptionActions.FetchAll,
+});
 
 @State({
-	name: AnswerOptionToken,
-	defaults: createCachedDefaults<AnswerOption[]>([]),
+	name: AnswerOptionFeature.token,
+	defaults: AnswerOptionFeature.defaults,
 })
 @Service({ autoProvided: false })
 export class AnswerOptionState {
-	public static slices = createPropertySelectors(AnswerOptionToken);
-
-	private readonly apiService: ApiService = inject(ApiService);
+	private readonly http = inject(HttpClient);
+	private readonly fetcher = AnswerOptionFeature.fetcher();
 
 	@Action(AnswerOptionActions.FetchAll, { cancelUncompleted: true })
-	public fetchAnswerOptions(context: StateContext<CachedStateModel<AnswerOption[]>>): Observable<Nullable<AnswerOption[]>> {
-		const request$ = this.apiService.fetchAnswerOptions();
+	public fetchAll(context: StateContext<CachedFeatureModel<AnswerOptionResponse>>): Observable<void> {
+		const request$ = this.http.get<AnswerOptionResponse>("/api/answer-option");
 
-		return fetchWithCache(context, request$);
+		return this.fetcher(context, request$);
 	}
 }

@@ -1,7 +1,13 @@
-const ActionScope = "[Language API]";
+const ActionScope = "[Language]";
 
 class FetchAll {
 	public static readonly type = `${ActionScope} Fetch All`;
 }
 
-export const LanguageActions = { FetchAll };
+class SetLanguage {
+	public static readonly type = `${ActionScope} Set Selected Language`;
+
+	public constructor(public readonly languageCode: string) {}
+}
+
+export const LanguageActions = { FetchAll, SetLanguage };

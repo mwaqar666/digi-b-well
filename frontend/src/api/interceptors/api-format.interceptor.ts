@@ -1,12 +1,12 @@
 import { HttpResponse } from "@angular/common/http";
 import { map } from "rxjs";
 
-import { ApiError, ApiValidationError } from "@/api/errors";
+import { ApiError, ApiValidationError } from "../errors";
 
 import type { HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest } from "@angular/common/http";
 import type { Observable } from "rxjs";
 
-import type { ApiErrorPayload, ApiResponse, ApiValidationErrorPayload } from "@/api/models";
+import type { ApiErrorPayload, ApiResponse, ApiValidationErrorPayload } from "../interfaces";
 
 const isApiEnvelope = (body: unknown): body is ApiResponse<unknown> => {
 	return typeof body === "object" && body !== null && "data" in body && "error" in body;

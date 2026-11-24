@@ -1,34 +1,38 @@
+import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
-import { Action, createPropertySelectors, Selector, State, StateToken } from "@ngxs/store";
+import { Action, Selector, State } from "@ngxs/store";
 
-import { createCachedDefaults, fetchWithCache } from "@/api/cache";
-import { ApiService } from "@/api/services";
+import { createCachedFeature } from "@/api/operators";
 import { ParticipantTypeActions } from "./participant-type.actions";
 
 import type { StateContext } from "@ngxs/store";
 import type { Observable } from "rxjs";
 
-import type { CachedStateModel } from "@/api/cache";
-import type { ParticipantType } from "@/api/models";
-import type { Delegate, Nullable, Optional } from "@/types";
+import type { CachedFeatureModel } from "@/api/interfaces";
+import type { Delegate, Optional } from "@/types";
+import type { ParticipantType, ParticipantTypeResponse } from "./participant-type.models";
 
-const ParticipantTypeToken = new StateToken<CachedStateModel<ParticipantType[]>>("ParticipantTypeToken");
+export const ParticipantTypeFeature = createCachedFeature<ParticipantTypeResponse, CachedFeatureModel<ParticipantTypeResponse>, [], typeof ParticipantTypeActions.FetchAll>({
+	name: "participantTypes",
+	initialData: {
+		participantTypes: [],
+	},
+	fetchAction: ParticipantTypeActions.FetchAll,
+});
 
 @State({
-	name: ParticipantTypeToken,
-	defaults: createCachedDefaults<ParticipantType[]>([]),
+	name: ParticipantTypeFeature.token,
+	defaults: ParticipantTypeFeature.defaults,
 })
 @Service({ autoProvided: false })
 export class ParticipantTypeState {
-	public static slices = createPropertySelectors(ParticipantTypeToken);
+	private readonly http = inject(HttpClient);
+	private readonly fetch = ParticipantTypeFeature.fetcher();
 
-	private readonly apiService: ApiService = inject(ApiService);
-
-	@Selector([ParticipantTypeState.slices.data])
-	public static participantTypeByCode(participantTypes: ParticipantType[]): Delegate<ParticipantType, [string]> {
+	@Selector([ParticipantTypeFeature.selectors.data])
+	public static participantTypeByCode(response: ParticipantTypeResponse): Delegate<ParticipantType, [string]> {
 		return (code: string): ParticipantType => {
-			const participantType: Optional<ParticipantType> = participantTypes.find((type) => type.code === code);
-
+			const participantType: Optional<ParticipantType> = response.participantTypes.find((type) => type.code === code);
 			if (participantType) return participantType;
 
 			throw new Error(`Participant type with code "${code}" not found`);
@@ -36,9 +40,9 @@ export class ParticipantTypeState {
 	}
 
 	@Action(ParticipantTypeActions.FetchAll, { cancelUncompleted: true })
-	public fetchParticipantTypes(context: StateContext<CachedStateModel<ParticipantType[]>>): Observable<Nullable<ParticipantType[]>> {
-		const request$ = this.apiService.fetchParticipantTypes();
+	public fetchParticipantTypes(context: StateContext<CachedFeatureModel<ParticipantTypeResponse>>): Observable<void> {
+		const request$ = this.http.get<ParticipantTypeResponse>("/api/participant-type");
 
-		return fetchWithCache(context, request$);
+		return this.fetch(context, request$);
 	}
 }

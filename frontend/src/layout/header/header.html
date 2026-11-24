@@ -16,11 +16,19 @@
 				<p class="text-rebalance-heading text-ink">re : balance</p>
 			</a>
 
-			<select class="min-h-10 rounded border border-path-mist px-2 text-rebalance-body" id="language" name="language" placeholder="Select a language">
-				<option disabled selected>Select a language</option>
+			<select
+				#languageSelect
+				class="min-h-10 rounded border border-path-mist px-2 text-rebalance-body"
+				id="language"
+				name="language"
+				placeholder="Select a language"
+				[value]="selectedLanguage()?.code"
+				(change)="setLanguage(languageSelect.value)"
+			>
+				<option disabled [selected]="!selectedLanguageCode()">Select a language</option>
 
-				@for (language of languages(); track language.code) {
-					<option [value]="language.code">{{ language.name }}</option>
+				@for (language of languages().languages; track language.code) {
+					<option [selected]="selectedLanguage()?.code === language.code" [value]="language.code">{{ language.name }} ({{ language.code }})</option>
 				}
 			</select>
 		</div>

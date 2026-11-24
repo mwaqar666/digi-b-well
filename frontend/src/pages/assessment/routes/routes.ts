@@ -22,6 +22,7 @@ export const AssessmentRoutes: Routes = [
 		loadComponent: () => import("@/pages/assessment/pages/section/section"),
 		canActivate: [requireRouteParam(["participantType", "section"], "/")],
 		resolve: {
+			sections: sectionsResolver,
 			questions: questionsResolver,
 		},
 	},

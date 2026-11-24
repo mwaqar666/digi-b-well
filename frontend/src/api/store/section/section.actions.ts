@@ -1,4 +1,4 @@
-const ActionScope = "[Section API]";
+const ActionScope = "[Section]";
 
 class FetchAll {
 	public static readonly type = `${ActionScope} Fetch All`;

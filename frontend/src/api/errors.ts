@@ -1,4 +1,4 @@
-import type { ApiErrorPayload } from "@/api/models";
+import type { ApiErrorPayload } from "./interfaces";
 
 export class ApiError<E extends ApiErrorPayload = ApiErrorPayload> extends Error {
 	public constructor(

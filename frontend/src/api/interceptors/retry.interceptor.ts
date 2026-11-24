@@ -1,12 +1,12 @@
 import { HttpContextToken, HttpErrorResponse } from "@angular/common/http";
 import { retry, timer } from "rxjs";
 
-import { ApiError } from "@/api/errors";
+import { ApiError } from "../errors";
 
 import type { HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest } from "@angular/common/http";
 import type { Observable } from "rxjs";
 
-import type { RetryPolicy } from "@/api/models";
+import type { RetryPolicy } from "../interfaces";
 
 // Default: retry safe GET requests twice with exponential backoff (1s, 2s)
 export const retryPolicy: HttpContextToken<RetryPolicy> = new HttpContextToken<RetryPolicy>(() => ({

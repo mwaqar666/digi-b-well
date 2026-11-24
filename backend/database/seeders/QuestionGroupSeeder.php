@@ -25,13 +25,13 @@ class QuestionGroupSeeder extends Seeder
                 "questionGroup" => ["code" => QuestionGroup::DEMAND, "sort_order" => 1],
                 "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
-                        "en" => ["title" => "Digital Demand", "description" => "Digital Demand"],
-                        "hr" => ["title" => "Digitalni zahtjevi", "description" => "Digitalni zahtjevi"],
-                        "sl" => ["title" => "Digitalne zahteve", "description" => "Digitalne zahteve"],
-                        "sk" => ["title" => "Digitálne nároky", "description" => "Digitálne nároky"],
-                        "pl" => ["title" => "Wymagania cyfrowe", "description" => "Wymagania cyfrowe"],
-                        "de" => ["title" => "Digitale Anforderungen", "description" => "Digitale Anforderungen"],
-                        "it" => ["title" => "Domande digitali", "description" => "Domande digitali"],
+                        "en" => ["title" => "Digital Demand", "description" => "How would you rate your digital demands in this section?"],
+                        "hr" => ["title" => "Digitalni zahtjevi", "description" => "Kako biste ocijenili svoje digitalne zahtjeve u ovom odjeljku?"],
+                        "sl" => ["title" => "Digitalne zahteve", "description" => "Kako bi ocenili svoje digitalne zahteve v tem razdelku?"],
+                        "sk" => ["title" => "Digitálne nároky", "description" => "Ako by ste ohodnotili svoje digitálne požiadavky v tejto sekcii?"],
+                        "pl" => ["title" => "Wymagania cyfrowe", "description" => "Jak oceniłbyś swoje wymagania cyfrowe w tej sekcji?"],
+                        "de" => ["title" => "Digitale Anforderungen", "description" => "Wie würden Sie Ihre digitalen Anforderungen in diesem Bereich bewerten?"],
+                        "it" => ["title" => "Domande digitali", "description" => "Come valuteresti le tue esigenze digitali in questa sezione?"],
                     };
 
                     return ["language_code" => $language->code, ...$translation];
@@ -41,13 +41,13 @@ class QuestionGroupSeeder extends Seeder
                 "questionGroup" => ["code" => QuestionGroup::RESOURCE, "sort_order" => 2],
                 "translations" => $languages->map(function (Language $language) {
                     $translation = match ($language->code) {
-                        "en" => ["title" => "Digital Resource", "description" => "Digital Resource"],
-                        "hr" => ["title" => "Digitalni resursi", "description" => "Digitalni resursi"],
-                        "sl" => ["title" => "Digitalni viri", "description" => "Digitalni viri"],
-                        "sk" => ["title" => "Digitálne zdroje", "description" => "Digitálne zdroje"],
-                        "pl" => ["title" => "Zasoby cyfrowe", "description" => "Zasoby cyfrowe"],
-                        "de" => ["title" => "Digitale Ressourcen", "description" => "Digitale Ressourcen"],
-                        "it" => ["title" => "Risorse digitali", "description" => "Risorse digitali"],
+                        "en" => ["title" => "Digital Resource", "description" => "How would you rate your digital resources in this section?"],
+                        "hr" => ["title" => "Digitalni resursi", "description" => "Kako biste ocijenili svoje digitalne resurse u ovom odjeljku?"],
+                        "sl" => ["title" => "Digitalni viri", "description" => "Kako bi ocenili svoje digitalne vire v tem razdelku?"],
+                        "sk" => ["title" => "Digitálne zdroje", "description" => "Ako by ste ohodnotili svoje digitálne zdroje v tejto sekcii?"],
+                        "pl" => ["title" => "Zasoby cyfrowe", "description" => "Jak oceniłbyś swoje zasoby cyfrowe w tej sekcji?"],
+                        "de" => ["title" => "Digitale Ressourcen", "description" => "Wie würden Sie Ihre digitalen Ressourcen in diesem Bereich bewerten?"],
+                        "it" => ["title" => "Risorse digitali", "description" => "Come valuteresti le tue risorse digitali in questa sezione?"],
                     };
 
                     return ["language_code" => $language->code, ...$translation];

@@ -1,33 +1,65 @@
+import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
-import { Action, createPropertySelectors, State, StateToken } from "@ngxs/store";
+import { Action, Selector, State } from "@ngxs/store";
+import { of, switchMap } from "rxjs";
 
-import { createCachedDefaults, fetchWithCache } from "@/api/cache";
-import { ApiService } from "@/api/services";
+import { createCachedFeature } from "@/api/operators";
 import { LanguageActions } from "./language.actions";
 
 import type { StateContext } from "@ngxs/store";
 import type { Observable } from "rxjs";
 
-import type { CachedStateModel } from "@/api/cache";
-import type { Language } from "@/api/models";
 import type { Nullable } from "@/types";
+import type { Language, LanguageResponse, LanguageStateModel } from "./language.models";
 
-const LanguageToken = new StateToken<CachedStateModel<Language[]>>("LanguageToken");
+export const LanguageFeature = createCachedFeature<LanguageResponse, LanguageStateModel, [], typeof LanguageActions.FetchAll>({
+	name: "languages",
+	initialData: {
+		languages: [],
+	},
+	fetchAction: LanguageActions.FetchAll,
+});
 
 @State({
-	name: LanguageToken,
-	defaults: createCachedDefaults<Language[]>([]),
+	name: LanguageFeature.token,
+	defaults: {
+		...LanguageFeature.defaults,
+		selectedLanguage: null,
+	},
 })
 @Service({ autoProvided: false })
 export class LanguageState {
-	public static slices = createPropertySelectors(LanguageToken);
+	private readonly http = inject(HttpClient);
+	private readonly fetch = LanguageFeature.fetcher();
 
-	private readonly apiService: ApiService = inject(ApiService);
+	@Selector([LanguageFeature.token])
+	public static selectedLanguage(state: LanguageStateModel): Nullable<Language> {
+		const languageCode = state.selectedLanguage;
+
+		return state.data.languages.find((language) => language.code === languageCode) ?? null;
+	}
+
+	@Action(LanguageActions.SetLanguage)
+	public setLanguage(context: StateContext<LanguageStateModel>, action: InstanceType<typeof LanguageActions.SetLanguage>): void {
+		context.patchState({
+			selectedLanguage: action.languageCode,
+		});
+	}
 
 	@Action(LanguageActions.FetchAll, { cancelUncompleted: true })
-	public fetchLanguages(context: StateContext<CachedStateModel<Language[]>>): Observable<Nullable<Language[]>> {
-		const request$ = this.apiService.fetchLanguages();
+	public fetchLanguages(context: StateContext<LanguageStateModel>): Observable<void> {
+		const request$ = this.http.get<LanguageResponse>("/api/language");
 
-		return fetchWithCache(context, request$);
+		return this.fetch(context, request$).pipe(
+			switchMap(() => {
+				const state = context.getState();
+				if (state.selectedLanguage) return of(void 0);
+
+				const firstLanguage = state.data.languages.at(0);
+				if (!firstLanguage) return of(void 0);
+
+				return context.dispatch(new LanguageActions.SetLanguage(firstLanguage.code));
+			}),
+		);
 	}
 }

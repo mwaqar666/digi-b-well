@@ -1,6 +1,10 @@
+import type { Observable } from "rxjs";
+
 export type Nullable<T> = T | null;
 
 export type Optional<T> = T | undefined;
+
+export type Asyncable<T> = T | Observable<T> | Promise<T>;
 
 export type Key<T> = keyof T;
 
