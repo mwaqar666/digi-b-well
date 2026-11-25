@@ -3,6 +3,7 @@ import { inject, Service } from "@angular/core";
 import { Action, State } from "@ngxs/store";
 
 import { createApiFeatureWithCache } from "@/api/operators";
+import { environment } from "@/environment";
 import { AnswerOptionActions } from "./answer-option.actions";
 
 import type { StateContext } from "@ngxs/store";
@@ -30,7 +31,7 @@ export class AnswerOptionState {
 
 	@Action(AnswerOptionActions.FetchAll, { cancelUncompleted: true })
 	public fetchAll(context: StateContext<CachedFeatureModel<AnswerOptionResponse>>): Observable<void> {
-		const request$ = this.http.get<AnswerOptionResponse>("/api/answer-option");
+		const request$ = this.http.get<AnswerOptionResponse>(environment.api.endpoints.answerOptions);
 
 		return this.fetcher(context, request$);
 	}

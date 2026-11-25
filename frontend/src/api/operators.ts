@@ -70,7 +70,7 @@ export const createApiFeatureWithCache = <T, S extends CachedFeatureModel<T> = C
 	};
 
 	// 3. State-class fetcher factory (only needs the API call inside @Action)
-	const fetcher: CachedFeature<T, S, TArgs>["fetcher"] = (): CachedFetcher<T, S, TArgs> => {
+	const fetcher: Delegate<CachedFetcher<T, S, TArgs>> = () => {
 		const cache = inject(CacheService);
 
 		const fetch = (context: StateContext<S>, request$: Observable<T>, ...fetchCall: FetchCall<TArgs>): Observable<void> => {

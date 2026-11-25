@@ -2,9 +2,9 @@ import { Component, computed, input } from "@angular/core";
 import { select } from "@ngxs/store";
 
 import { ProgressBar, SectionIntro } from "@/pages/assessment/components";
+import { SectionFeature } from "@/pages/assessment/states/section";
 import { LanguageState } from "@/store/states/language";
 import { ParticipantTypeFeature } from "@/store/states/participant-type";
-import { SectionFeature } from "@/store/states/section";
 
 @Component({
 	selector: "app-section",

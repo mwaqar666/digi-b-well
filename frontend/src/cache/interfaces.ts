@@ -1,11 +1,14 @@
-import { InjectionToken } from "@angular/core";
-
-import type { Provider } from "@angular/core";
-
 import type { Asyncable, Nullable } from "@/types";
 
 export interface CacheEntry<T> {
+	/**
+	 * Cached value.
+	 */
 	value: T;
+
+	/**
+	 * Expiry time in milliseconds since the Unix epoch.
+	 */
 	expiresAt: number;
 }
 
@@ -63,11 +66,3 @@ export interface AdapterConfig {
 	 */
 	keyPrefix: string;
 }
-
-export interface CacheAdapterFeature {
-	readonly kind: "adapter";
-	readonly providers: Provider[];
-}
-
-export const CACHE_ADAPTER = new InjectionToken<CacheAdapter>("CACHE_ADAPTER");
-export const CACHE_CONFIG = new InjectionToken<CacheConfig>("CACHE_CONFIG");

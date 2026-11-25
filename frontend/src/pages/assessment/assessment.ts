@@ -1,14 +1,13 @@
 import { Component } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 
-// import { Footer } from "@/layout/footer/footer";
-import { Header } from "@/layout/header/header";
-
 @Component({
 	selector: "app-assessment",
-	// imports: [RouterOutlet, Header, Footer],
-	imports: [RouterOutlet, Header],
+	imports: [RouterOutlet],
 	templateUrl: "./assessment.html",
 	styleUrl: "./assessment.scss",
+	host: {
+		class: "flex flex-1 flex-col overflow-x-hidden",
+	},
 })
 export default class Assessment {}

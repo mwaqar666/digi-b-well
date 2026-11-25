@@ -1,12 +1,13 @@
 import { inject, Service } from "@angular/core";
 import { catchError, defer, from, isObservable, map, of, switchMap } from "rxjs";
 
-import { CACHE_ADAPTER, CACHE_CONFIG } from "./models";
+import { environment } from "@/environment";
+import { HttpAdapter, IndexedDbAdapter, WebStorageAdapter } from "./adapters";
 
 import type { Observable } from "rxjs";
 
 import type { Asyncable, Nullable } from "@/types";
-import type { CacheAdapter, CacheConfig, CacheEntry } from "./models";
+import type { CacheAdapter, CacheEntry } from "./interfaces";
 
 function normalizeToObservable<T>(value: Asyncable<T>): Observable<T> {
 	if (isObservable(value)) return value;
@@ -16,8 +17,7 @@ function normalizeToObservable<T>(value: Asyncable<T>): Observable<T> {
 
 @Service({ autoProvided: false })
 export class CacheService {
-	private readonly config: CacheConfig = inject(CACHE_CONFIG);
-	private readonly adapter: CacheAdapter = inject(CACHE_ADAPTER);
+	private readonly adapter: CacheAdapter = this.injectAdapter();
 
 	public get<T>(key: string): Observable<Nullable<T>> {
 		return defer(() => {
@@ -39,7 +39,7 @@ export class CacheService {
 
 	public set<T>(key: string, value: T, overrideTtlMs?: number): Observable<void> {
 		return defer(() => {
-			const ttl = overrideTtlMs ?? this.config.ttlMs;
+			const ttl = overrideTtlMs ?? environment.cache.ttlMs;
 
 			const entry: CacheEntry<T> = { value, expiresAt: ttl + Date.now() };
 			const result = this.adapter.set(key, entry);
@@ -62,5 +62,18 @@ export class CacheService {
 
 			return normalizeToObservable(result);
 		});
+	}
+
+	private injectAdapter(): CacheAdapter {
+		switch (environment.cache.adapter) {
+			case "webStorage":
+				return inject(WebStorageAdapter);
+
+			case "indexedDb":
+				return inject(IndexedDbAdapter);
+
+			case "http":
+				return inject(HttpAdapter);
+		}
 	}
 }

@@ -1,5 +1,3 @@
-import { requireRouteParam } from "@/router";
-
 import type { Routes } from "@angular/router";
 
 export const AssessmentRoutes: Routes = [
@@ -11,12 +9,10 @@ export const AssessmentRoutes: Routes = [
 	{
 		path: ":participantType",
 		loadComponent: () => import("@/pages/assessment/pages/intro/intro"),
-		canActivate: [requireRouteParam("participantType", "/")],
 	},
 	{
 		path: ":participantType/:section",
 		loadComponent: () => import("@/pages/assessment/pages/section/section"),
-		canActivate: [requireRouteParam(["participantType", "section"], "/")],
 	},
 	{
 		path: "result",

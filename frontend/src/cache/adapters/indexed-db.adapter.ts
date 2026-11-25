@@ -1,7 +1,10 @@
-import { AbstractCacheAdapter } from "./abstract.adapter";
+import { Service } from "@angular/core";
+
+import { environment } from "@/environment";
+import { AbstractAdapter } from "./abstract.adapter";
 
 import type { Nullable, Optional } from "@/types";
-import type { AdapterConfig } from "../models";
+import type { AdapterConfig } from "../interfaces";
 
 export interface IndexedDbAdapterConfig extends AdapterConfig {
 	dbName: string;
@@ -9,12 +12,11 @@ export interface IndexedDbAdapterConfig extends AdapterConfig {
 	version: number;
 }
 
-export class IndexedDbCacheAdapter extends AbstractCacheAdapter<IndexedDbAdapterConfig> {
+@Service({ autoProvided: false })
+export class IndexedDbAdapter extends AbstractAdapter<IndexedDbAdapterConfig> {
 	private connection: Nullable<Promise<IDBDatabase>> = null;
 
-	public constructor(protected override readonly config: IndexedDbAdapterConfig) {
-		super(config);
-	}
+	protected override readonly config: IndexedDbAdapterConfig = environment.cache.adapters.indexedDb;
 
 	public async get<T = unknown>(key: string): Promise<Nullable<T>> {
 		const storageKey = this.formatKey(key);

@@ -1,14 +1,15 @@
-// core/cache/adapters/http-cache.adapter.ts
 import { HttpHeaders, HttpParams } from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
+import { inject, Service } from "@angular/core";
 import { catchError, map, of } from "rxjs";
 
-import { AbstractCacheAdapter } from "./abstract.adapter";
+import { environment } from "@/environment";
+import { AbstractAdapter } from "./abstract.adapter";
 
-import type { HttpClient } from "@angular/common/http";
 import type { Observable } from "rxjs";
 
 import type { Nullable } from "@/types";
-import type { AdapterConfig, CacheAdapter } from "../models";
+import type { AdapterConfig, CacheAdapter } from "../interfaces";
 
 export type HttpMethods = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
@@ -27,19 +28,14 @@ export interface HttpAdapterConfig extends AdapterConfig {
 	actions: HttpAdapterActionsConfig;
 }
 
-export class HttpCacheAdapter extends AbstractCacheAdapter<HttpAdapterConfig> {
-	private readonly baseUrl: string;
-	private readonly headers: HttpHeaders;
+@Service({ autoProvided: false })
+export class HttpAdapter extends AbstractAdapter<HttpAdapterConfig> {
+	protected override readonly config: HttpAdapterConfig = environment.cache.adapters.http;
 
-	public constructor(
-		private readonly http: HttpClient,
-		protected override readonly config: HttpAdapterConfig,
-	) {
-		super(config);
+	private readonly baseUrl: string = this.config.endpointUrl.replace(/\/+$/, "");
+	private readonly headers: HttpHeaders = new HttpHeaders(this.config.headers);
 
-		this.baseUrl = this.config.endpointUrl.replace(/\/+$/, "");
-		this.headers = new HttpHeaders(this.config.headers);
-	}
+	private readonly http: HttpClient = inject(HttpClient);
 
 	public get<T = unknown>(key: string): Observable<Nullable<T>> {
 		const storageKey = this.formatKey(key);

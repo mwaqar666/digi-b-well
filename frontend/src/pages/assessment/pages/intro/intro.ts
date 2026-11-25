@@ -1,14 +1,14 @@
 import { Component, computed, inject, input } from "@angular/core";
 import { Router } from "@angular/router";
 
+import { SectionFeature } from "@/pages/assessment/states/section";
 import { BackNavigation } from "@/router/directives";
 import { ParticipantTypeFeature } from "@/store/states/participant-type";
-import { SectionFeature } from "@/store/states/section";
 
 import type { InputSignal, Signal } from "@angular/core";
 
+import type { Section } from "@/pages/assessment/states/section";
 import type { ParticipantType } from "@/store/states/participant-type";
-import type { Section } from "@/store/states/section";
 import type { Optional } from "@/types";
 
 @Component({

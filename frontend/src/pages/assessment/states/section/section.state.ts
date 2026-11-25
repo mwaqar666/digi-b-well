@@ -3,6 +3,7 @@ import { inject, Service } from "@angular/core";
 import { Action, State } from "@ngxs/store";
 
 import { createApiFeatureWithCache } from "@/api/operators";
+import { environment } from "@/environment";
 import { SectionActions } from "./section.actions";
 
 import type { StateContext } from "@ngxs/store";
@@ -31,7 +32,8 @@ export class SectionState {
 	@Action(SectionActions.FetchAll, { cancelUncompleted: true })
 	public fetchSections(context: StateContext<CachedFeatureModel<SectionResponse>>, action: InstanceType<typeof SectionActions.FetchAll>): Observable<void> {
 		const { participantType } = action;
-		const request$ = this.http.get<SectionResponse>(`/api/section/${participantType}`);
+		const url = environment.api.endpoints.sections.replace("{participantType}", participantType);
+		const request$ = this.http.get<SectionResponse>(url);
 
 		return this.fetch(context, request$, [participantType]);
 	}

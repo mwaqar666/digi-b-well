@@ -3,8 +3,7 @@ import { map } from "rxjs";
 
 import { ApiError, ApiValidationError } from "../errors";
 
-import type { HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest } from "@angular/common/http";
-import type { Observable } from "rxjs";
+import type { HttpInterceptorFn } from "@angular/common/http";
 
 import type { ApiErrorPayload, ApiResponse, ApiValidationErrorPayload } from "../interfaces";
 
@@ -16,7 +15,7 @@ const isValidationError = (error: ApiErrorPayload): error is ApiValidationErrorP
 	return "details" in error && error.details === "object" && error.details !== null;
 };
 
-export const apiFormatInterceptor: HttpInterceptorFn = (request: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> => {
+export const apiFormatInterceptor: HttpInterceptorFn = (request, next) => {
 	const response = next(request);
 
 	return response.pipe(

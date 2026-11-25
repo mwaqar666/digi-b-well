@@ -1,10 +1,8 @@
 import type { Asyncable, Nullable } from "@/types";
-import type { AdapterConfig, CacheAdapter } from "../models";
+import type { AdapterConfig, CacheAdapter } from "../interfaces";
 
-export abstract class AbstractCacheAdapter<TConfig extends AdapterConfig> implements CacheAdapter {
-	protected constructor(protected readonly config: TConfig) {
-		//
-	}
+export abstract class AbstractAdapter<TConfig extends AdapterConfig> implements CacheAdapter {
+	protected abstract readonly config: TConfig;
 
 	public abstract get<T = unknown>(key: string): Asyncable<Nullable<T>>;
 

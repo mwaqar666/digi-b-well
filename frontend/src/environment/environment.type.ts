@@ -3,13 +3,25 @@ import type { Key } from "@/types";
 
 export interface AppEnv {
 	readonly production: boolean;
-	readonly apiUrl: string;
+	readonly api: {
+		baseUrl: string;
+		retryPolicy: {
+			maxRetries: number;
+			delayMs: number;
+		};
+		endpoints: {
+			languages: string;
+			answerOptions: string;
+			participantTypes: string;
+			sections: string;
+			questions: string;
+		};
+	};
 	readonly cache: {
 		readonly ttlMs: number;
 		readonly adapter: Key<AppEnv["cache"]["adapters"]>;
 		readonly adapters: {
-			readonly localStorage: WebStorageAdapterConfig;
-			readonly sessionStorage: WebStorageAdapterConfig;
+			readonly webStorage: WebStorageAdapterConfig;
 			readonly indexedDb: IndexedDbAdapterConfig;
 			readonly http: HttpAdapterConfig;
 		};

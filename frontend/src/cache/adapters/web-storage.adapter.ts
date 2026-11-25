@@ -1,16 +1,18 @@
-import { AbstractCacheAdapter } from "./abstract.adapter";
+import { Service } from "@angular/core";
+
+import { environment } from "@/environment";
+import { AbstractAdapter } from "./abstract.adapter";
 
 import type { Nullable } from "@/types";
-import type { AdapterConfig } from "../models";
+import type { AdapterConfig } from "../interfaces";
 
 export interface WebStorageAdapterConfig extends AdapterConfig {
 	storage: Storage;
 }
 
-export class WebStorageCacheAdapter extends AbstractCacheAdapter<WebStorageAdapterConfig> {
-	public constructor(protected override readonly config: WebStorageAdapterConfig) {
-		super(config);
-	}
+@Service({ autoProvided: false })
+export class WebStorageAdapter extends AbstractAdapter<WebStorageAdapterConfig> {
+	protected override readonly config: WebStorageAdapterConfig = environment.cache.adapters.webStorage;
 
 	public get<T>(key: string): Nullable<T> {
 		const storageKey = this.formatKey(key);

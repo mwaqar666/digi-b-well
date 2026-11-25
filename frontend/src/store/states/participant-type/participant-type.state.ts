@@ -3,6 +3,7 @@ import { inject, Service } from "@angular/core";
 import { Action, State } from "@ngxs/store";
 
 import { createApiFeatureWithCache } from "@/api/operators";
+import { environment } from "@/environment";
 import { ParticipantTypeActions } from "./participant-type.actions";
 
 import type { StateContext } from "@ngxs/store";
@@ -30,7 +31,7 @@ export class ParticipantTypeState {
 
 	@Action(ParticipantTypeActions.FetchAll, { cancelUncompleted: true })
 	public fetchParticipantTypes(context: StateContext<CachedFeatureModel<ParticipantTypeResponse>>): Observable<void> {
-		const request$ = this.http.get<ParticipantTypeResponse>("/api/participant-type");
+		const request$ = this.http.get<ParticipantTypeResponse>(environment.api.endpoints.participantTypes);
 
 		return this.fetch(context, request$);
 	}

@@ -1,46 +1,33 @@
-import { HttpContextToken, HttpErrorResponse } from "@angular/common/http";
+import { HttpErrorResponse } from "@angular/common/http";
 import { retry, timer } from "rxjs";
 
+import { environment } from "@/environment";
 import { ApiError } from "../errors";
 
-import type { HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest } from "@angular/common/http";
-import type { Observable } from "rxjs";
+import type { HttpInterceptorFn } from "@angular/common/http";
 
-import type { RetryPolicy } from "../interfaces";
-
-// Default: retry safe GET requests twice with exponential backoff (1s, 2s)
-export const retryPolicy: HttpContextToken<RetryPolicy> = new HttpContextToken<RetryPolicy>(() => ({
-	count: 3,
-	baseDelayMs: 1000,
-}));
-
+const safeMethods = ["GET", "HEAD", "OPTIONS"];
 const retryableStatuses = new Set([0, 408, 429, 502, 503, 504]);
 
-export const retryInterceptor: HttpInterceptorFn = (request: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> => {
-	const policy = request.context.get(retryPolicy);
-
+export const retryInterceptor: HttpInterceptorFn = (request, next) => {
 	// Skip if disabled or if the HTTP method is not safe to retry (e.g., POST/PATCH/DELETE)
-	const isSafeMethod = ["GET", "HEAD", "OPTIONS"].includes(request.method.toUpperCase());
+	const isSafeMethod = safeMethods.includes(request.method.toUpperCase());
 	if (!isSafeMethod) return next(request);
 
 	return next(request).pipe(
 		retry({
-			count: policy.count,
+			count: environment.api.retryPolicy.maxRetries,
 			delay: (error: unknown, retryCount: number) => {
 				// Never retry application-level { data: null, error: ... } responses
-				if (error instanceof ApiError) {
-					throw error;
-				}
+				if (error instanceof ApiError) throw error;
 
 				// Only retry transient network or gateway errors
-				if (error instanceof HttpErrorResponse && retryableStatuses.has(error.status)) {
-					// Exponential backoff with small jitter: ~1s, ~2s, ~4s...
-					const jitter = Math.random() * 250;
-					const backoffMs = policy.baseDelayMs * Math.pow(2, retryCount - 1) + jitter;
-					return timer(backoffMs);
-				}
+				if (!(error instanceof HttpErrorResponse) || !retryableStatuses.has(error.status)) throw error;
 
-				throw error;
+				return timer(
+					// x2 Exponential backoff: ~1s, ~2s, ~4s...
+					environment.api.retryPolicy.delayMs * Math.pow(2, retryCount - 1),
+				);
 			},
 		}),
 	);

@@ -2,20 +2,28 @@ import type { AppEnv } from "./environment.type";
 
 export const environment: AppEnv = {
 	production: false,
-	apiUrl: "http://localhost:8000",
+	api: {
+		baseUrl: "http://localhost:8000/api",
+		retryPolicy: {
+			maxRetries: 3,
+			delayMs: 1000,
+		},
+		endpoints: {
+			languages: "/language",
+			answerOptions: "/answer-option",
+			participantTypes: "/participant-type",
+			sections: "/section/{participantType}",
+			questions: "/question/{participantType}/{section}",
+		},
+	},
 	cache: {
 		ttlMs: 5 * 60 * 1000, // 5 minutes
-		adapter: "localStorage",
+		adapter: "webStorage",
 		adapters: {
-			localStorage: {
+			webStorage: {
 				parser: JSON,
 				keyPrefix: "rebalance",
-				storage: window.localStorage,
-			},
-			sessionStorage: {
-				parser: JSON,
-				keyPrefix: "rebalance",
-				storage: window.sessionStorage,
+				storage: localStorage,
 			},
 			indexedDb: {
 				parser: JSON,

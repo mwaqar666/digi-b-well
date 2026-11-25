@@ -5,6 +5,7 @@ import { of, switchMap, tap } from "rxjs";
 
 import { createApiFeatureWithCache } from "@/api/operators";
 import { CacheService } from "@/cache/service";
+import { environment } from "@/environment";
 import { LanguageActions } from "./language.actions";
 
 import type { NgxsOnInit, StateContext } from "@ngxs/store";
@@ -72,7 +73,7 @@ export class LanguageState implements NgxsOnInit {
 
 	@Action(LanguageActions.FetchAll, { cancelUncompleted: true })
 	public fetchLanguages(context: StateContext<LanguageStateModel>): Observable<void> {
-		const request$ = this.http.get<LanguageResponse>("/api/language");
+		const request$ = this.http.get<LanguageResponse>(environment.api.endpoints.languages);
 
 		return this.fetch(context, request$).pipe(
 			switchMap(() => {

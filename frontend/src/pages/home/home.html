@@ -1,9 +1,3 @@
-<app-header />
+<app-intro [participantTypes]="participantTypes.data().participantTypes" />
 
-<main class="flex flex-col overflow-x-hidden">
-	<app-intro [participantTypes]="participantTypes.data().participantTypes" />
-
-	<app-project-partners />
-</main>
-
-<app-footer />
+<app-project-partners />

@@ -1,7 +1,5 @@
 import { Component } from "@angular/core";
 
-import { Footer } from "@/layout/footer/footer";
-import { Header } from "@/layout/header/header";
 import { Intro, ProjectPartners } from "@/pages/home/sections";
 import { ParticipantTypeFeature } from "@/store/states/participant-type";
 
@@ -9,7 +7,10 @@ import { ParticipantTypeFeature } from "@/store/states/participant-type";
 	selector: "app-home",
 	templateUrl: "./home.html",
 	styleUrl: "./home.scss",
-	imports: [Header, Intro, ProjectPartners, Footer],
+	imports: [Intro, ProjectPartners],
+	host: {
+		class: "flex flex-1 flex-col overflow-x-hidden",
+	},
 })
 export default class Home {
 	public readonly participantTypes = ParticipantTypeFeature.state();
