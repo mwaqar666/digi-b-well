@@ -1,10 +1,10 @@
 import { inject } from "@angular/core";
 
-import { AssessmentService, ScoringService } from "@/pages/assessment/services";
+import { AssessmentService, ScoringService } from "@/assessment/services";
 
 import type { ActivatedRouteSnapshot, MaybeAsync, RedirectCommand, RedirectFunction, ResolveFn, UrlTree } from "@angular/router";
 
-import type { ISection } from "@/pages/assessment/store";
+import type { ISection } from "@/assessment/store";
 import type { Nullable, Optional } from "@/types";
 
 export const resetAssessmentResolver: ResolveFn<void> = (): MaybeAsync<void | RedirectCommand> => {

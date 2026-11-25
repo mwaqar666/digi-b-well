@@ -1,6 +1,6 @@
 import { Component, input } from "@angular/core";
 
-import type { SectionTranslation } from "@/pages/assessment/states/section";
+import type { SectionTranslation } from "@/assessment/states/section";
 
 @Component({
 	selector: "app-section-intro",

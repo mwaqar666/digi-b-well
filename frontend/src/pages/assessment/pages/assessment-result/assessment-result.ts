@@ -1,12 +1,12 @@
 import { Component, computed, inject } from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
 
-import { AssessmentService, ScoringService } from "@/pages/assessment/services";
-import { QuestionType } from "@/pages/assessment/store";
+import { AssessmentService, ScoringService } from "@/assessment/services";
+import { QuestionType } from "@/assessment/store";
 
 import type { Signal } from "@angular/core";
 
-import type { IQuestionGroup, ISection } from "@/pages/assessment/store";
+import type { IQuestionGroup, ISection } from "@/assessment/store";
 
 interface IScoreBand {
 	label: "Low" | "Proportional" | "High";

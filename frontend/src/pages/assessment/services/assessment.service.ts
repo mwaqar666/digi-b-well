@@ -1,10 +1,10 @@
 import { effect, Service, signal } from "@angular/core";
 
-import { AssessmentLanguage, getAssessmentSections, ParticipantType } from "@/pages/assessment/store";
+import { AssessmentLanguage, getAssessmentSections, ParticipantType } from "@/assessment/store";
 
 import type { Signal, WritableSignal } from "@angular/core";
 
-import type { AnswerOption, IQuestionGroup, TLanguageCode, TParticipantType } from "@/pages/assessment/store";
+import type { AnswerOption, IQuestionGroup, TLanguageCode, TParticipantType } from "@/assessment/store";
 
 @Service()
 export class AssessmentService {

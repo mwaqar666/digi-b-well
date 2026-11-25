@@ -1,6 +1,6 @@
 import { Pipe } from "@angular/core";
 
-import { AnswerOption } from "@/pages/assessment/store";
+import { AnswerOption } from "@/assessment/store";
 
 import type { PipeTransform } from "@angular/core";
 

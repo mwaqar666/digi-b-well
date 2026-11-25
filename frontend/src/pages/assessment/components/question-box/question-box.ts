@@ -1,11 +1,11 @@
 import { Component, input, output } from "@angular/core";
 
-import { AnswerOptionPipe } from "@/pages/assessment/pipes";
-import { AnswerOption } from "@/pages/assessment/store";
+import { AnswerOptionPipe } from "@/assessment/pipes";
+import { AnswerOption } from "@/assessment/store";
 
 import type { InputSignal, OutputEmitterRef } from "@angular/core";
 
-import type { IQuestion } from "@/pages/assessment/store";
+import type { IQuestion } from "@/assessment/store";
 import type { Optional } from "@/types";
 
 @Component({

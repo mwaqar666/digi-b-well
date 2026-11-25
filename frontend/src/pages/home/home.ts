@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 
-import { Intro, ProjectPartners } from "@/pages/home/sections";
+import { Intro, ProjectPartners } from "@/home/sections";
 import { ParticipantTypeFeature } from "@/store/states/participant-type";
 
 @Component({

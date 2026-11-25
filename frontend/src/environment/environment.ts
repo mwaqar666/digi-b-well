@@ -5,7 +5,7 @@ export const environment: AppEnv = {
 	api: {
 		baseUrl: "https://api.rebalance.dev/api",
 		retryPolicy: {
-			maxRetries: 3,
+			maxRetries: 10,
 			delayMs: 1000,
 		},
 		endpoints: {

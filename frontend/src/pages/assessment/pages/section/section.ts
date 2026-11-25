@@ -1,8 +1,8 @@
 import { Component, computed, input } from "@angular/core";
 import { select } from "@ngxs/store";
 
-import { ProgressBar, SectionIntro } from "@/pages/assessment/components";
-import { SectionFeature } from "@/pages/assessment/states/section";
+import { ProgressBar, SectionIntro } from "@/assessment/components";
+import { SectionFeature } from "@/assessment/states/section";
 import { LanguageState } from "@/store/states/language";
 import { ParticipantTypeFeature } from "@/store/states/participant-type";
 

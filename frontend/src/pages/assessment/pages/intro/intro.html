@@ -2,7 +2,12 @@
 	<div class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-6 md:gap-8">
 		<!-- Top Context, Heading & Explanation -->
 		<div class="flex flex-col gap-3">
-			<p class="text-rebalance-heading">{{ currentParticipantType().name }} Assessment</p>
+			<p class="text-rebalance-heading">
+				@if (currentParticipantType(); as pt) {
+					<span>{{ pt.name }}</span>
+				}
+				<span> Assessment</span>
+			</p>
 
 			<!-- <h1 class="text-rebalance-heading">Choose your assessment language</h1> -->
 
@@ -12,7 +17,7 @@
 		<!-- Action Buttons Row (Back on left, Continue on right) -->
 		<div class="flex items-center justify-between gap-4">
 			<button
-				appBackNavigation
+				appBackwardNavigation
 				class="min-h-12 cursor-pointer rounded-lg border border-path-mist bg-white px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
 				type="button"
 			>
