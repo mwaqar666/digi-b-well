@@ -1,4 +1,4 @@
-import { Component, input } from "@angular/core";
+import { Component, input, output } from "@angular/core";
 
 import type { SectionTranslation } from "@/assessment/states/section";
 
@@ -9,4 +9,7 @@ import type { SectionTranslation } from "@/assessment/states/section";
 })
 export class SectionIntro {
 	public readonly sectionTranslation = input.required<SectionTranslation>();
+
+	public readonly back = output<void>();
+	public readonly continue = output<void>();
 }

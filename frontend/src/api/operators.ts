@@ -73,7 +73,7 @@ export const createApiFeatureWithCache = <T, S extends CachedFeatureModel<T> = C
 	const fetcher: Delegate<CachedFetcher<T, S, TArgs>> = () => {
 		const cache = inject(CacheService);
 
-		const fetch = (context: StateContext<S>, request$: Observable<T>, ...fetchCall: FetchCall<TArgs>): Observable<void> => {
+		return (context: StateContext<S>, request$: Observable<T>, ...fetchCall: FetchCall<TArgs>): Observable<void> => {
 			const [providedArgs, execOptions = {}] = fetchCall;
 
 			// The public FetchCall type enforces the arguments;
@@ -146,8 +146,6 @@ export const createApiFeatureWithCache = <T, S extends CachedFeatureModel<T> = C
 				);
 			});
 		};
-
-		return fetch;
 	};
 
 	return {

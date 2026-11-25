@@ -1,0 +1,32 @@
+<div class="flex w-full flex-col gap-10">
+	<!-- Section Number, Title & Short Explanation -->
+
+	<div class="flex flex-col gap-8">
+		<div class="flex flex-col gap-6">
+			<div class="flex flex-col gap-4">
+				<p class="text-rebalance-body">{{ sectionTranslation().title }}</p>
+
+				<h1 class="text-rebalance-heading">{{ sectionTranslation().title }}</h1>
+			</div>
+
+			<p class="text-rebalance-subheading">{{ sectionTranslation().description }}</p>
+		</div>
+
+		<p class="text-rebalance-body">Use the answer scale shown with each statement.</p>
+	</div>
+
+	<!-- Back & Continue Actions -->
+	<div class="flex items-center justify-between gap-4">
+		<button
+			class="min-h-12 cursor-pointer rounded-lg border border-path-mist bg-white px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
+			type="button"
+			(click)="back.emit()"
+		>
+			Back
+		</button>
+
+		<button class="min-h-12 cursor-pointer rounded-lg bg-pivot-yellow px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5" type="button" (click)="continue.emit()">
+			Continue
+		</button>
+	</div>
+</div>

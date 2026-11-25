@@ -1,7 +1,11 @@
-<section class="flex w-full flex-1 bg-paper px-6 py-8 md:px-12 md:py-14">
-	<div class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-6 md:gap-8">
+<section class="flex w-full bg-paper px-6 py-8 md:px-12 md:py-14">
+	<div class="mx-auto flex w-full max-w-7xl flex-col justify-center gap-6 md:gap-8">
 		<!-- Section Intro -->
-		<app-section-intro [sectionTranslation]="sectionTranslation()" />
+		@if (sectionTranslation(); as st) {
+			<app-section-intro [sectionTranslation]="st" (back)="(void 0)" (forward)="(void 0)" />
+		}
+
+		<!-- Question Groups -->
 
 		<!-- Assessment Progress Bar -->
 		<app-progress-bar [progressPercent]="30" />

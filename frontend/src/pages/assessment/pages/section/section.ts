@@ -1,10 +1,10 @@
 import { Component, computed, input } from "@angular/core";
 import { select } from "@ngxs/store";
 
-import { ProgressBar, SectionIntro } from "@/assessment/components";
-import { SectionFeature } from "@/assessment/states/section";
-import { LanguageState } from "@/store/states/language";
+import { QuestionFeature } from "@/assessment/states/question";
+import { SectionFeature, SectionState } from "@/assessment/states/section";
 import { ParticipantTypeFeature } from "@/store/states/participant-type";
+import { ProgressBar, SectionIntro } from "./components";
 
 @Component({
 	selector: "app-section",
@@ -19,23 +19,16 @@ export default class SectionComponent {
 	public readonly section = input.required<string>();
 	public readonly participantType = input.required<string>();
 
-	public readonly sections = SectionFeature.state(() => [this.participantType()]);
 	public readonly participantTypes = ParticipantTypeFeature.state();
+	public readonly sections = SectionFeature.state(() => [this.participantType()]);
+	public readonly questionGroups = QuestionFeature.state(() => [this.participantType(), this.section()]);
 
-	public readonly selectedLanguage = select(LanguageState.selectedLanguage);
+	public readonly selectSectionByCode = select(SectionState.sectionByCode);
+	public readonly selectTranslationBySelectedLanguage = select(SectionState.translationBySelectedLanguage);
 
 	public readonly sectionTranslation = computed(() => {
-		const section = this.section();
-		const sections = this.sections.data();
+		const bySelectedLanguage = this.selectTranslationBySelectedLanguage();
 
-		const selectedLanguage = this.selectedLanguage();
-
-		const selectedSection = sections.sections.find((s) => s.code === section);
-		if (!selectedSection) throw new Error(`Section with code "${section}" not found.`);
-
-		const sectionTranslation = selectedSection.translations.find((t) => t.language_code === selectedLanguage.code);
-		if (!sectionTranslation) throw new Error(`Section translation not found for language code "${selectedLanguage.code}".`);
-
-		return sectionTranslation;
+		return bySelectedLanguage(this.section());
 	});
 }

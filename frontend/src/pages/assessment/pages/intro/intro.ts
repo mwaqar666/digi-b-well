@@ -1,14 +1,12 @@
 import { Component, computed, inject, input } from "@angular/core";
 import { Router } from "@angular/router";
+import { select } from "@ngxs/store";
 
-import { SectionFeature } from "@/assessment/states/section";
+import { SectionFeature, SectionState } from "@/assessment/states/section";
 import { BackwardNavigation } from "@/router/directives";
-import { ParticipantTypeFeature } from "@/store/states/participant-type";
+import { ParticipantTypeFeature, ParticipantTypeState } from "@/store/states/participant-type";
 
 import type { InputSignal } from "@angular/core";
-
-import type { Section } from "@/assessment/states/section";
-import type { Optional } from "@/types";
 
 @Component({
 	selector: "app-intro",
@@ -25,17 +23,21 @@ export default class Intro {
 	public readonly sections = SectionFeature.state(() => [this.participantType()]);
 	public readonly participantTypes = ParticipantTypeFeature.state();
 
+	public readonly firstSection = select(SectionState.firstSection);
+	public readonly sectionByCode = select(SectionState.sectionByCode);
+	public readonly participantTypeByCode = select(ParticipantTypeState.participantTypeByCode);
+
 	public readonly currentParticipantType = computed(() => {
 		const participantType = this.participantType();
-		const participantTypes = this.participantTypes.data();
+		const byCode = this.participantTypeByCode();
 
-		return participantTypes.participantTypes.find((pt) => pt.code === participantType) ?? null;
+		return byCode(participantType);
 	});
 
 	private readonly router: Router = inject(Router);
 
 	public startAssessment(): void {
-		const firstSection: Optional<Section> = this.sections.data().sections.at(0);
+		const firstSection = this.firstSection();
 		if (!firstSection) throw new Error("No sections found");
 
 		this.router.navigate(["assessment", this.participantType(), firstSection.code]);
