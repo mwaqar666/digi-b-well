@@ -3,5 +3,7 @@
 
 	<router-outlet />
 
-	<app-footer />
+	@if (showFooter()) {
+		<app-footer />
+	}
 </div>

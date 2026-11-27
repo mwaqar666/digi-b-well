@@ -1,0 +1,37 @@
+<!-- Top Context, Heading & Explanation -->
+<section class="flex w-full bg-paper px-6 py-8 md:px-12 md:py-14">
+	<div class="mx-auto flex w-full max-w-7xl flex-col justify-between gap-30 md:gap-50">
+		<div class="flex flex-col gap-3">
+			<p class="text-rebalance-heading">
+				<span>{{ participantType().name }}</span>
+				<span> Assessment</span>
+			</p>
+
+			<p class="text-rebalance-body">Answer questions about digital work and explore your results and recommendations.</p>
+		</div>
+
+		<!-- Action Buttons Row (Back on left, Continue on right) -->
+		<div class="flex flex-col gap-4">
+			<div class="flex items-center justify-between gap-4">
+				<button
+					appBackwardNavigation
+					class="min-h-12 cursor-pointer rounded-lg border border-path-mist bg-white px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
+					type="button"
+				>
+					Back
+				</button>
+
+				<button
+					class="min-h-12 cursor-pointer rounded-lg bg-pivot-yellow px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
+					type="button"
+					(click)="start.emit()"
+				>
+					Continue
+				</button>
+			</div>
+
+			<!-- Bottom Tagline -->
+			<p class="text-rebalance-body">Digital wellbeing at work</p>
+		</div>
+	</div>
+</section>

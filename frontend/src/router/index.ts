@@ -9,12 +9,14 @@ const routes: Routes = [
 	{
 		path: "",
 		loadComponent: () => import("@/home/home"),
+		data: { footer: true },
 	},
 	{
-		path: "assessment",
+		path: ":participantType",
 		loadComponent: () => import("@/assessment/assessment"),
 		loadChildren: () => import("@/assessment/routes"),
 		canActivate: [lazyProvider(() => import("@/assessment/states"))],
+		data: { footer: false },
 	},
 ];
 

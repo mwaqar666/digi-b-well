@@ -55,7 +55,7 @@
 					<div>
 						<button
 							class="min-h-12 cursor-pointer rounded-lg bg-pivot-yellow px-4 py-1.5 font-semibold text-ink transition hover:brightness-95 sm:px-6 sm:py-2.5"
-							[routerLink]="`/assessment/${participantType.code}`"
+							[routerLink]="participantType.code"
 						>
 							Start as {{ participantType.name }}
 						</button>

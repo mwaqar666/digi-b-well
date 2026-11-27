@@ -13,4 +13,9 @@ export interface Section {
 
 export interface SectionResponse {
 	sections: Section[];
+	questionsCount: number;
+}
+
+export interface SectionWithOneTranslation extends Omit<Section, "translations"> {
+	translation: SectionTranslation;
 }

@@ -13,12 +13,13 @@ import type { Observable } from "rxjs";
 import type { CachedFeatureModel } from "@/api/interfaces";
 import type { Language } from "@/store/states/language";
 import type { Delegate, Nullable } from "@/types";
-import type { Section, SectionResponse, SectionTranslation } from "./section.models";
+import type { Section, SectionResponse, SectionWithOneTranslation } from "./section.models";
 
 export const SectionFeature = createApiFeatureWithCache<SectionResponse, CachedFeatureModel<SectionResponse>, [string], typeof SectionActions.FetchAll>({
 	name: "sections",
 	initialData: {
 		sections: [],
+		questionsCount: 0,
 	},
 	fetchAction: SectionActions.FetchAll,
 });
@@ -33,35 +34,44 @@ export class SectionState {
 	private readonly fetch = SectionFeature.fetcher();
 
 	@Selector([SectionFeature.selectors.data])
-	public static sectionByCode(response: SectionResponse): Delegate<Nullable<Section>, [string]> {
-		return (code: string) => {
-			return response.sections.find((s) => s.code === code) ?? null;
-		};
+	public static allSections(response: SectionResponse): Section[] {
+		return response.sections;
 	}
 
 	@Selector([SectionFeature.selectors.data])
-	public static firstSection(response: SectionResponse): Nullable<Section> {
-		return response.sections.at(0) ?? null;
+	public static sectionQuestionCount(response: SectionResponse): number {
+		return response.questionsCount;
 	}
 
-	@Selector([SectionState.sectionByCode])
-	public static translationByLanguage(sectionByCode: Delegate<Nullable<Section>, [string]>): Delegate<Nullable<SectionTranslation>, [string, string]> {
-		return (code: string, languageCode: string) => {
-			const section = sectionByCode(code);
-			if (!section) return null;
-
-			return section.translations.find((t) => t.language_code === languageCode) ?? null;
-		};
-	}
-
-	@Selector([SectionState.translationByLanguage, LanguageState.selectedLanguage])
-	public static translationBySelectedLanguage(
-		translationByLanguage: Delegate<Nullable<SectionTranslation>, [string, string]>,
-		selectedLanguage: Language,
-	): Delegate<Nullable<SectionTranslation>, [string]> {
+	@Selector([SectionState.allSections])
+	public static sectionByCode(sections: Section[]): Delegate<Nullable<Section>, [string]> {
 		return (code: string) => {
-			return translationByLanguage(code, selectedLanguage.code) ?? null;
+			return sections.find((s) => s.code === code) ?? null;
 		};
+	}
+
+	@Selector([SectionState.allSections])
+	public static firstSection(sections: Section[]): Nullable<Section> {
+		return sections.at(0) ?? null;
+	}
+
+	@Selector([SectionState.allSections])
+	public static sectionsWithOneTranslation(sections: Section[]): Delegate<SectionWithOneTranslation[], [string]> {
+		return (languageCode: string) => {
+			return sections.map((s): SectionWithOneTranslation => {
+				const { code, section_id, translations } = s;
+
+				const translation = translations.find((t) => t.language_code === languageCode);
+				if (!translation) throw new Error("No translation found for section with code: " + code + " and language: " + languageCode);
+
+				return { code, section_id, translation };
+			});
+		};
+	}
+
+	@Selector([SectionState.sectionsWithOneTranslation, LanguageState.selectedLanguage])
+	public static sectionsWithSelectedLanguageTranslation(sectionsWithOneTranslation: Delegate<SectionWithOneTranslation[], [string]>, selectedLanguage: Language): SectionWithOneTranslation[] {
+		return sectionsWithOneTranslation(selectedLanguage.code);
 	}
 
 	@Action(SectionActions.FetchAll, { cancelUncompleted: true })

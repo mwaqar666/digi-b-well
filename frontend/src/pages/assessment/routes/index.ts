@@ -5,16 +5,7 @@ import type { Routes } from "@angular/router";
 export default [
 	{
 		path: "",
-		redirectTo: "/",
-		pathMatch: "full",
-	},
-	{
-		path: ":participantType",
-		loadComponent: () => import("@/assessment/pages/intro/intro"),
-	},
-	{
-		path: ":participantType/:section",
-		loadComponent: () => import("@/assessment/pages/section/section"),
+		loadComponent: () => import("@/assessment/pages/questionnaire/questionnaire"),
 	},
 	{
 		path: "result",
