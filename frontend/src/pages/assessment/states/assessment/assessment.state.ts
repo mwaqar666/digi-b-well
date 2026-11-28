@@ -1,12 +1,15 @@
+import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
 import { Action, Selector, State, StateToken, Store } from "@ngxs/store";
 
 import { QuestionState } from "@/assessment/states/question";
 import { SectionState } from "@/assessment/states/section";
+import { environment } from "@/environment";
 import { AnswerOptionState } from "@/store/states/answer-option";
 import { AssessmentActions } from "./assessment.actions";
 
 import type { StateContext } from "@ngxs/store";
+import type { Observable } from "rxjs";
 
 import type { Delegate, Nullable } from "@/types";
 import type { IAssessment } from "./assessment.models";
@@ -23,6 +26,7 @@ const AssessmentToken = new StateToken<IAssessment>("assessment");
 @Service({ autoProvided: false })
 export class AssessmentState {
 	private readonly store = inject(Store);
+	private readonly http = inject(HttpClient);
 
 	@Selector([AssessmentToken])
 	public static getAnswerOption(state: IAssessment): Delegate<Nullable<number>, [number, string, string]> {
@@ -81,9 +85,9 @@ export class AssessmentState {
 	}
 
 	@Action(AssessmentActions.CalculateResult, { cancelUncompleted: true })
-	public calculateResult(context: StateContext<IAssessment>): void {
+	public calculateResult(context: StateContext<IAssessment>): Observable<void> {
 		const state = context.getState();
 
-		console.log(state.answers);
+		return this.http.post<void>(environment.api.endpoints.assessmentSubmit, state);
 	}
 }

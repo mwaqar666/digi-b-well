@@ -14,6 +14,7 @@ export const environment: AppEnv = {
 			participantTypes: "/participant-type",
 			sections: "/section/{participantType}",
 			questions: "/question/{participantType}/{section}",
+			assessmentSubmit: "/assessment/submit",
 		},
 	},
 	cache: {

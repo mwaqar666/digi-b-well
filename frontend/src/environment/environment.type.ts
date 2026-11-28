@@ -15,6 +15,7 @@ export interface AppEnv {
 			participantTypes: string;
 			sections: string;
 			questions: string;
+			assessmentSubmit: string;
 		};
 	};
 	readonly cache: {

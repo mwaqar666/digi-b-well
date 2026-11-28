@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnswerOptionController;
+use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\ParticipantTypeController;
 use App\Http\Controllers\QuestionController;
@@ -29,4 +30,8 @@ Route::prefix("question")->controller(QuestionController::class)->group(function
 
 Route::prefix("answer-option")->controller(AnswerOptionController::class)->group(function () {
     Route::get("/", "index");
+});
+
+Route::prefix("assessment")->controller(AssessmentController::class)->group(function () {
+    Route::post("/submit", "submit");
 });
