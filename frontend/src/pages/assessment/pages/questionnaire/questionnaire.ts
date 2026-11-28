@@ -1,8 +1,10 @@
-import { Component, computed, input, signal } from "@angular/core";
-import { select } from "@ngxs/store";
+import { Component, computed, effect, input, signal } from "@angular/core";
+import { dispatch, select } from "@ngxs/store";
 
-import { QuestionnaireIntro, SectionComponent } from "@/assessment/components";
-import { SectionFeature, SectionState } from "@/assessment/states/section";
+import { QuestionnaireIntro } from "@/assessment/components/questionnaire-intro/questionnaire-intro";
+import { QuestionnaireSection } from "@/assessment/components/questionnaire-section/questionnaire-section";
+import { AssessmentActions } from "@/assessment/states/assessment";
+import { SectionFeature } from "@/assessment/states/section";
 import { ParticipantTypeFeature, ParticipantTypeState } from "@/store/states/participant-type";
 
 enum QuestionnaireStage {
@@ -12,9 +14,12 @@ enum QuestionnaireStage {
 
 @Component({
 	selector: "app-questionnaire",
-	imports: [QuestionnaireIntro, SectionComponent],
+	imports: [QuestionnaireIntro, QuestionnaireSection],
 	templateUrl: "./questionnaire.html",
 	styleUrl: "./questionnaire.scss",
+	host: {
+		class: "flex flex-1",
+	},
 })
 export default class Questionnaire {
 	// Inputs
@@ -29,8 +34,6 @@ export default class Questionnaire {
 	public readonly questionnaireStage = signal(QuestionnaireStage.Introduction);
 
 	// Selectors
-	public readonly allSectionsSelector = select(SectionState.allSections);
-	public readonly sectionQuestionCountSelector = select(SectionState.sectionQuestionCount);
 	public readonly participantTypeByCodeSelector = select(ParticipantTypeState.participantTypeByCode);
 
 	// Computed (Used in templates)
@@ -41,8 +44,22 @@ export default class Questionnaire {
 		return byCode(participantType);
 	});
 
+	// Actions
+	private readonly setParticipantTypeDispatcher = dispatch(AssessmentActions.SetParticipantType);
+
+	public constructor() {
+		effect(() => {
+			const participantType = this.participantType();
+			this.setParticipantTypeDispatcher(participantType);
+		});
+	}
+
 	// Methods
-	public startSectionQuestionnaire(): void {
+	public toSectionQuestionnaire(): void {
 		this.questionnaireStage.set(QuestionnaireStage.Sections);
+	}
+
+	public toQuestionnaireIntro(): void {
+		this.questionnaireStage.set(QuestionnaireStage.Introduction);
 	}
 }

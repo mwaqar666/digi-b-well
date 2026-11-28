@@ -27,3 +27,17 @@ export interface QuestionGroup {
 export interface QuestionResponse {
 	questionGroups: QuestionGroup[];
 }
+
+export interface QuestionWithOneTranslation extends Omit<Question, "translations"> {
+	translation: QuestionTranslation;
+}
+
+export interface QuestionGroupWithOneTranslation extends Omit<QuestionGroup, "translations" | "questions"> {
+	translation: QuestionGroupTranslation;
+	questions: QuestionWithOneTranslation[];
+}
+
+export interface QuestionGroupWithQuestion {
+	question: Question;
+	questionGroup: QuestionGroup;
+}

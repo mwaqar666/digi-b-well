@@ -12,8 +12,8 @@ import type { Observable } from "rxjs";
 
 import type { CachedFeatureModel } from "@/api/interfaces";
 import type { Language } from "@/store/states/language";
-import type { Delegate, Nullable } from "@/types";
-import type { Question, QuestionGroup, QuestionGroupTranslation, QuestionResponse, QuestionTranslation } from "./question.models";
+import type { Delegate } from "@/types";
+import type { QuestionGroup, QuestionGroupWithOneTranslation, QuestionGroupWithQuestion, QuestionResponse, QuestionWithOneTranslation } from "./question.models";
 
 export const QuestionFeature = createApiFeatureWithCache<QuestionResponse, CachedFeatureModel<QuestionResponse>, [string, string], typeof QuestionActions.FetchAll>({
 	name: "questions",
@@ -33,62 +33,44 @@ export class QuestionState {
 	private readonly fetch = QuestionFeature.fetcher();
 
 	@Selector([QuestionFeature.selectors.data])
-	public static questionGroupByCode(response: QuestionResponse): Delegate<Nullable<QuestionGroup>, [string]> {
-		return (code: string) => {
-			return response.questionGroups.find((qg) => qg.code === code) ?? null;
+	public static allQuestionGroups(response: QuestionResponse): QuestionGroup[] {
+		return response.questionGroups;
+	}
+
+	@Selector([QuestionState.allQuestionGroups])
+	public static questionGroupsWithOneTranslation(questionGroups: QuestionGroup[]): Delegate<QuestionGroupWithOneTranslation[], [string]> {
+		return (languageCode: string) => {
+			return questionGroups.map((qg): QuestionGroupWithOneTranslation => {
+				const questionGroupTranslation = qg.translations.find((t) => t.language_code === languageCode) ?? null;
+				if (questionGroupTranslation === null) throw new Error(`No translation found for question group ${qg.code} in language ${languageCode}`);
+
+				const questionsWithOneTranslation = qg.questions.map((q): QuestionWithOneTranslation => {
+					const questionTranslation = q.translations.find((t) => t.language_code === languageCode) ?? null;
+					if (questionTranslation === null) throw new Error(`No translation found for question ${q.question_id} in language ${languageCode}`);
+
+					return { question_id: q.question_id, qg_id: q.qg_id, translation: questionTranslation };
+				});
+
+				return { qg_id: qg.qg_id, code: qg.code, translation: questionGroupTranslation, questions: questionsWithOneTranslation };
+			});
 		};
 	}
 
-	@Selector([QuestionState.questionGroupByCode])
-	public static questionGroupTranslationByLanguage(questionGroupByCode: Delegate<Nullable<QuestionGroup>, [string]>): Delegate<Nullable<QuestionGroupTranslation>, [string, string]> {
-		return (code: string, languageCode: string) => {
-			const questionGroup = questionGroupByCode(code);
-			if (!questionGroup) return null;
-
-			return questionGroup.translations.find((t) => t.language_code === languageCode) ?? null;
-		};
+	@Selector([QuestionState.questionGroupsWithOneTranslation, LanguageState.selectedLanguage])
+	public static questionGroupsWithSelectedLanguageTranslation(questionGroupsWithOneTranslation: Delegate<QuestionGroupWithOneTranslation[], [string]>, selectedLanguage: Language): QuestionGroupWithOneTranslation[] {
+		return questionGroupsWithOneTranslation(selectedLanguage.code);
 	}
 
-	@Selector([QuestionState.questionGroupTranslationByLanguage, LanguageState.selectedLanguage])
-	public static questionGroupTranslationBySelectedLanguage(
-		questionGroupTranslationByLanguage: Delegate<Nullable<QuestionGroupTranslation>, [string, string]>,
-		selectedLanguage: Language,
-	): Delegate<Nullable<QuestionGroupTranslation>, [string]> {
-		return (code: string) => {
-			return questionGroupTranslationByLanguage(code, selectedLanguage.code) ?? null;
-		};
-	}
+	@Selector([QuestionState.allQuestionGroups])
+	public static questionGroupWithQuestionByCodeAndQuestionId(questionGroups: QuestionGroup[]): Delegate<QuestionGroupWithQuestion, [string, number]> {
+		return (questionGroupCode: string, questionId: number): QuestionGroupWithQuestion => {
+			const questionGroup = questionGroups.find((qg) => qg.code === questionGroupCode);
+			if (!questionGroup) throw new Error(`Question group not found for code ${questionGroupCode}`);
 
-	@Selector([QuestionState.questionGroupByCode])
-	public static questionsByQuesionGroup(questionGroupByCode: Delegate<Nullable<QuestionGroup>, [string]>): Delegate<Nullable<Question[]>, [string]> {
-		return (code: string) => {
-			const questionGroup = questionGroupByCode(code);
-			if (!questionGroup) return null;
+			const question = questionGroup.questions.find((q) => q.question_id === questionId);
+			if (!question) throw new Error(`Question not found for id ${questionId} in question group ${questionGroupCode}`);
 
-			return questionGroup.questions;
-		};
-	}
-
-	@Selector([QuestionState.questionsByQuesionGroup])
-	public static questionTranslationsByLanguage(questionsByQuesionGroup: Delegate<Nullable<Question[]>, [string]>): Delegate<Nullable<QuestionTranslation>, [string, number, string]> {
-		return (groupCode: string, questionId: number, languageCode: string) => {
-			const questions = questionsByQuesionGroup(groupCode);
-			if (!questions) return null;
-
-			const question = questions.find((q) => q.question_id === questionId);
-			if (!question) return null;
-
-			return question.translations.find((t) => t.language_code === languageCode) ?? null;
-		};
-	}
-
-	@Selector([QuestionState.questionTranslationsByLanguage, LanguageState.selectedLanguage])
-	public static questionTranslationBySelectedLanguage(
-		questionTranslationsByLanguage: Delegate<Nullable<QuestionTranslation>, [string, number, string]>,
-		selectedLanguage: Language,
-	): Delegate<Nullable<QuestionTranslation>, [string, number]> {
-		return (groupCode: string, questionId: number) => {
-			return questionTranslationsByLanguage(groupCode, questionId, selectedLanguage.code);
+			return { question, questionGroup };
 		};
 	}
 

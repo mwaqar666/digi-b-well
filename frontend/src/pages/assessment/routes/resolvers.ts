@@ -35,15 +35,3 @@ export const sectionResolver: ResolveFn<ISection> = (route: ActivatedRouteSnapsh
 
 	return firstSection;
 };
-
-// export const resultResolver: ResolveFn<IResult> = (route: ActivatedRouteSnapshot): MaybeAsync<IResult | RedirectCommand> => {
-// 	const resultId: Nullable<string> = route.paramMap.get("resultId");
-
-// 	const result: Optional<IResult> = AssessmentData.find((result: IResult) => result.resultId === resultId);
-// 	if (result) return result;
-
-// 	const firstResult: Optional<IResult> = AssessmentData[0];
-// 	if (!firstResult) throw new Error("No results found");
-
-// 	return firstResult;
-// };

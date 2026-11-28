@@ -12,8 +12,7 @@ export class ProgressBar {
 	public readonly progressPercent: InputSignal<number> = input.required<number>();
 
 	public readonly clampedPercent: Signal<number> = computed(() => {
-		let progress = Math.round(this.progressPercent());
-		progress = Math.max(0, progress);
+		const progress = Math.max(0, this.progressPercent());
 		return Math.min(100, progress);
 	});
 }

@@ -11,12 +11,4 @@ export default [
 		path: "result",
 		loadComponent: () => import("@/assessment/pages/assessment-result/assessment-result"),
 	},
-	{
-		path: "recommendation",
-		loadComponent: () => import("@/assessment/pages/assessment-recommendation/assessment-recommendation"),
-	},
-	{
-		path: "about-assessment",
-		loadComponent: () => import("@/assessment/pages/about-assessment/about-assessment"),
-	},
 ] satisfies Routes;

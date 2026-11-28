@@ -1,0 +1,16 @@
+<section class="section flex w-full flex-col gap-8 bg-paper px-6 py-8 md:px-12 md:py-14">
+	<div class="mx-auto flex w-full max-w-7xl flex-1">
+		<!-- Section Intro -->
+		@if (sectionStage() === sectionStageEnum.Introduction) {
+			<app-section-intro class="flex w-full" [section]="currentSection()" [sectionIndex]="currentSectionIndex()" (back)="toPreviousSection()" (continue)="toQuestions()" />
+		}
+
+		<!-- Question Groups -->
+		@if (sectionStage() === sectionStageEnum.Questions) {
+			<app-question-group class="flex w-full" [section]="currentSection()" [sectionIndex]="currentSectionIndex()" (back)="toSectionIntro()" (continue)="toNextSection()" />
+		}
+	</div>
+
+	<!-- Assessment Progress Bar -->
+	<app-progress-bar [progressPercent]="assessmentProgress()" />
+</section>

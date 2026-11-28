@@ -12,7 +12,7 @@ import type { Observable } from "rxjs";
 
 import type { CachedFeatureModel } from "@/api/interfaces";
 import type { Language } from "@/store/states/language";
-import type { Delegate, Nullable } from "@/types";
+import type { Delegate } from "@/types";
 import type { Section, SectionResponse, SectionWithOneTranslation } from "./section.models";
 
 export const SectionFeature = createApiFeatureWithCache<SectionResponse, CachedFeatureModel<SectionResponse>, [string], typeof SectionActions.FetchAll>({
@@ -39,20 +39,18 @@ export class SectionState {
 	}
 
 	@Selector([SectionFeature.selectors.data])
-	public static sectionQuestionCount(response: SectionResponse): number {
+	public static questionCount(response: SectionResponse): number {
 		return response.questionsCount;
 	}
 
 	@Selector([SectionState.allSections])
-	public static sectionByCode(sections: Section[]): Delegate<Nullable<Section>, [string]> {
+	public static sectionByCode(sections: Section[]): Delegate<Section, [string]> {
 		return (code: string) => {
-			return sections.find((s) => s.code === code) ?? null;
-		};
-	}
+			const section = sections.find((s) => s.code === code);
+			if (section) return section;
 
-	@Selector([SectionState.allSections])
-	public static firstSection(sections: Section[]): Nullable<Section> {
-		return sections.at(0) ?? null;
+			throw new Error("No section found with code: " + code);
+		};
 	}
 
 	@Selector([SectionState.allSections])

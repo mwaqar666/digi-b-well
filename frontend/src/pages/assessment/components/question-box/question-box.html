@@ -1,24 +1,21 @@
-<div class="flex flex-col">
-	<!-- <p class="font-body text-xl lg:text-2xl font-semibold text-center">{{ question().questionType | questionType }}</p> -->
+<div class="flex flex-col gap-8">
+	<p class="min-h-60 text-rebalance-heading">{{ currentQuestion().translation.body }}</p>
 
-	<div class="flex flex-col">
-		<p class="border-2 border-b-0 border-[#FFFFFF] p-2 font-body text-white lg:p-4 xl:text-xl">{{ question().questionTitle }}</p>
+	<div class="flex flex-col gap-4 lg:flex-row" id="question" name="question">
+		@for (answerOption of answerOptionWithSelectedLanguageTranslationSelector(); track answerOption.ao_id) {
+			@let inputId = `answer-${answerOption.ao_id}`;
+			@let answerOptionSelected = selectedAnswerOption() === answerOption.ao_id;
+			@let selectedAnswerOptionClasses = answerOptionSelected ? "brightness-95 border-evidence-blue" : "border-path-mist";
 
-		<div class="flex flex-col xl:flex-row">
-			@for (answerOption of answerOptions; track answerOptionIndex; let answerOptionIndex = $index) {
-				<button
-					class="flex w-full cursor-pointer items-center justify-center border-2 border-[#FFFFFF] p-2 transition-colors duration-200 hover:bg-white hover:text-[#20B5A4] lg:p-4"
-					[class.bg-white]="selectedAnswer() === answerOption"
-					[class.border-t-0]="answerOptionIndex > 0"
-					[class.text-[#20B5A4]]="selectedAnswer() === answerOption"
-					[class.text-white]="selectedAnswer() !== answerOption"
-					[class.xl:border-l-0]="answerOptionIndex > 0"
-					[class.xl:border-t-2]="answerOptionIndex > 0"
-					(click)="answerSelected.emit(answerOption)"
-				>
-					<p class="font-body transition-colors duration-200 xl:text-xl">{{ answerOption | answerOption }}</p>
-				</button>
-			}
-		</div>
+			<label class="flex flex-1 cursor-pointer rounded-lg border bg-white p-4 transition-colors hover:border-evidence-blue hover:brightness-95 lg:justify-center" [attr.for]="inputId" [class]="selectedAnswerOptionClasses">
+				<div class="flex flex-row items-center gap-4 lg:flex-col">
+					<input #answerInput class="h-auto w-auto lg:h-5 lg:w-5" name="answer-options" type="radio" [attr.id]="inputId" [checked]="answerOptionSelected" [value]="answerOption.ao_id" (change)="setAnswerOption(answerInput.value)" />
+
+					<div class="flex flex-1 items-center justify-center text-center text-rebalance-body">
+						<span>{{ answerOption.translation.body }}</span>
+					</div>
+				</div>
+			</label>
+		}
 	</div>
 </div>

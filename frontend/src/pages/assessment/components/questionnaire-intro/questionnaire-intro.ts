@@ -15,5 +15,5 @@ export class QuestionnaireIntro {
 	public readonly participantType = input.required<ParticipantType>();
 
 	// Outputs
-	public readonly start = output<void>();
+	public readonly continue = output<void>();
 }

@@ -1,0 +1,20 @@
+<div class="flex w-full flex-col justify-between gap-8">
+	<div class="flex flex-col gap-8">
+		<div class="flex flex-col gap-4">
+			<p class="text-rebalance-body font-semibold text-evidence-blue">{{ sectionTitle() }}</p>
+
+			<h1 class="text-rebalance-subheading">{{ currentQuestionGroup().translation.description }}</h1>
+		</div>
+
+		<app-question-box #questionBox [questionGroup]="currentQuestionGroup()" [section]="section()" (back)="toPreviousGroup()" (continue)="toNextGroup()" />
+	</div>
+
+	<!-- Back & Continue Actions -->
+	<div class="flex items-center justify-between gap-4">
+		<button class="back-button" type="button" (click)="questionBox.previousQuestion()">Back</button>
+
+		@let nextButtonDisabled = questionBox.selectedAnswerOption() === null;
+
+		<button class="continue-button" type="button" [disabled]="nextButtonDisabled" (click)="questionBox.nextQuestion()">Continue</button>
+	</div>
+</div>

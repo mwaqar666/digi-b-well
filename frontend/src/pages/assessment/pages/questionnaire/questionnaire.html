@@ -1,11 +1,9 @@
-@if (questionnaireStage() === questionnaireStageEnum.Introduction) {
-	@if (currentParticipantType(); as pt) {
-		<app-questionnaire-intro [participantType]="pt" (start)="startSectionQuestionnaire()" />
+@if (currentParticipantType(); as pt) {
+	@if (questionnaireStage() === questionnaireStageEnum.Introduction) {
+		<app-questionnaire-intro class="flex flex-1" [participantType]="pt" (continue)="toSectionQuestionnaire()" />
 	}
-}
 
-@if (questionnaireStage() === questionnaireStageEnum.Sections) {
-	@if (currentParticipantType(); as pt) {
-		<app-section-component class="flex flex-1" [participantType]="pt" [questionCount]="sectionQuestionCountSelector()" [sections]="allSectionsSelector()" />
+	@if (questionnaireStage() === questionnaireStageEnum.Sections) {
+		<app-questionnaire-section class="flex flex-1" [participantType]="pt" (back)="toQuestionnaireIntro()" />
 	}
 }

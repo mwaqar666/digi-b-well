@@ -1,13 +1,6 @@
-<div class="flex w-full flex-col gap-2">
+<div class="flex w-full flex-col gap-4">
 	<span class="hidden text-xs font-medium text-ink/75 sm:inline">Assessment progress</span>
-	<div
-		aria-label="Assessment progress"
-		aria-valuemax="100"
-		aria-valuemin="0"
-		class="h-1.5 w-full overflow-hidden rounded-full bg-path-mist"
-		role="progressbar"
-		[attr.aria-valuenow]="clampedPercent()"
-	>
+	<div aria-label="Assessment progress" aria-valuemax="100" aria-valuemin="0" class="h-1.5 w-full overflow-hidden rounded-full bg-path-mist" role="progressbar" [attr.aria-valuenow]="clampedPercent()">
 		<div class="h-full rounded-full bg-evidence-blue transition-all duration-300" [style.width.%]="clampedPercent()"></div>
 	</div>
 </div>
