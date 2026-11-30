@@ -1,6 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
 import { Action, Selector, State, StateToken, Store } from "@ngxs/store";
+import { type Observable, tap } from "rxjs";
 
 import { QuestionState } from "@/assessment/states/question";
 import { SectionState } from "@/assessment/states/section";
@@ -9,10 +10,9 @@ import { AnswerOptionState } from "@/store/states/answer-option";
 import { AssessmentActions } from "./assessment.actions";
 
 import type { StateContext } from "@ngxs/store";
-import type { Observable } from "rxjs";
 
 import type { Delegate, Nullable } from "@/types";
-import type { Assessment } from "./assessment.models";
+import type { Assessment, AssessmentResponse } from "./assessment.models";
 
 const AssessmentToken = new StateToken<Assessment>("assessment");
 
@@ -128,6 +128,7 @@ const AssessmentToken = new StateToken<Assessment>("assessment");
 				},
 			},
 		},
+		response: null,
 	},
 })
 @Service({ autoProvided: false })
@@ -155,6 +156,11 @@ export class AssessmentState {
 			.flatMap((questionAnswerMap) => Object.values(questionAnswerMap)).length;
 
 		return (answeredQuestionsLength / questionCount) * 100;
+	}
+
+	@Selector([AssessmentToken])
+	public static response(state: Assessment): Nullable<AssessmentResponse> {
+		return state.response;
 	}
 
 	@Action(AssessmentActions.SetAnswerOption)
@@ -192,9 +198,13 @@ export class AssessmentState {
 	}
 
 	@Action(AssessmentActions.CalculateResult, { cancelUncompleted: true })
-	public calculateResult(context: StateContext<Assessment>): Observable<void> {
+	public calculateResult(context: StateContext<Assessment>): Observable<AssessmentResponse> {
 		const state = context.getState();
 
-		return this.http.post<void>(environment.api.endpoints.assessmentSubmit, state);
+		return this.http.post<AssessmentResponse>(environment.api.endpoints.assessmentSubmit, state).pipe(
+			tap((response: AssessmentResponse) => {
+				context.patchState({ response });
+			}),
+		);
 	}
 }

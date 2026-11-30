@@ -1,3 +1,53 @@
 <section class="section flex w-full flex-col gap-8 bg-paper px-6 py-8 md:px-12 md:py-14">
-	<div class="mx-auto flex w-full max-w-7xl flex-1">//</div>
+	<div class="mx-auto flex w-full max-w-7xl flex-1">
+		@if (assessmentResponse(); as response) {
+			<div class="flex flex-col gap-16">
+				<div class="flex flex-col gap-4">
+					<p class="text-center text-rebalance-heading md:text-start">Your digital well-being results</p>
+
+					<div class="flex flex-col gap-4 rounded-lg border border-path-mist bg-white md:flex-row">
+						<div class="w-70 p-4"><!-- HERE COMES THE REBEING --></div>
+
+						<div class="flex flex-col gap-2 p-4">
+							<p class="text-rebalance-subheading text-evidence-blue">{{ response.total.stress.name }}</p>
+							<p class="text-rebalance-heading">{{ response.description.name }}</p>
+							<p class="text-rebalance-subheading">{{ response.description.title }}</p>
+							<p class="text-rebalance-body">{{ response.description.description }}</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="flex flex-col gap-4">
+					<div class="flex flex-row gap-2 border-b border-b-path-mist">
+						@for (sectionKey of sectionKeys(); track $index) {
+							<button class="cursor-pointer rounded-t-md px-6 py-2" [class]="selectedSectionKey() === sectionKey ? `bg-evidence-blue text-white` : `bg-white`" (click)="selectSectionKey(sectionKey)">
+								{{ sectionKey | titlecase }}
+							</button>
+						}
+					</div>
+
+					@if (selectedSectionResults(); as sectionResults) {
+						<div class="flex flex-col gap-4 rounded-lg border border-path-mist bg-white p-6">
+							<p class="text-rebalance-heading">{{ selectedSectionKey() | titlecase }}</p>
+
+							<p class="text-rebalance-subheading text-evidence-blue">{{ sectionResults.stress.name }}</p>
+
+							<div class="flex flex-row gap-4">
+								<p class="rounded-lg bg-[#E4F2EF] px-6 py-2 text-rebalance-body">
+									<span>Digital Demands &nbsp;</span>
+									<span>{{ sectionResults.stress.name }}</span>
+								</p>
+								<p class="rounded-lg bg-[#E4F2EF] px-6 py-2 text-rebalance-body">
+									<span>Digital Resources &nbsp;</span>
+									<span>{{ sectionResults.stress.name }}</span>
+								</p>
+							</div>
+
+							<p class="text-rebalance-body">{{ sectionResults.content.find((x) => x.language_code === "en")?.body }}</p>
+						</div>
+					}
+				</div>
+			</div>
+		}
+	</div>
 </section>
