@@ -1,0 +1,1 @@
+var t=[{path:``,loadComponent:()=>import(`./chunk-BeTQNvTQ.js`)},{path:`result`,loadComponent:()=>import(`./chunk-CiyvVczo.js`)}];export{t as default};
