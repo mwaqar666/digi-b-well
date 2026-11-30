@@ -3,7 +3,7 @@ import type { AppEnv } from "./environment.type";
 export const environment: AppEnv = {
 	production: true,
 	api: {
-		baseUrl: "https://api.rebalance.dev/api",
+		baseUrl: "https://api.digi-b-well.eu/api",
 		retryPolicy: {
 			maxRetries: 10,
 			delayMs: 1000,
