@@ -1,4 +1,4 @@
-export interface IAssessment {
+export interface Assessment {
 	participantType: string;
 	answers: SectionAnswerMap;
 }

@@ -27,4 +27,9 @@ class ParticipantType extends Model
     {
         return $this->hasMany(Question::class, "pt_id", "pt_id")->orderBy("sort_order");
     }
+
+    public function participantStresses(): HasMany
+    {
+        return $this->hasMany(ParticipantStress::class, "pt_id", "pt_id");
+    }
 }

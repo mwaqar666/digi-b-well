@@ -8,7 +8,6 @@ use App\Models\Question;
 use App\Models\QuestionGroup;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 class SubmitAssessmentRequest extends FormRequest
@@ -29,11 +28,7 @@ class SubmitAssessmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "participantType" => [
-                "required",
-                "string",
-                Rule::exists("participant_types", "code"),
-            ],
+            "participantType" => ["required", "string", "exists:participant_types,code"],
             "answers" => ["required", "array", "min:1"],
             "answers.*" => ["required", "array"],
             "answers.*.*" => ["required", "array"],
@@ -58,7 +53,7 @@ class SubmitAssessmentRequest extends FormRequest
                 $submittedAnswers = $this->input("answers", []);
 
                 /** @var ParticipantType $participantType */
-                $participantType = ParticipantType::firstOrFail("code", $participantCode);
+                $participantType = ParticipantType::where("code", $participantCode)->first();
                 if (! $participantType) {
                     return;
                 }

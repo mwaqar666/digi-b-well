@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             QuestionGroupSeeder::class,
             QuestionSeeder::class,
             AnswerOptionSeeder::class,
+            StressClassSeeder::class,
         ]);
     }
 }

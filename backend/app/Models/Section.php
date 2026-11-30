@@ -50,4 +50,14 @@ class Section extends Model
     {
         return $this->hasOne(SectionTranslation::class, "section_id", "section_id")->where("language_code", $languageCode);
     }
+
+    public function stressClasses(): BelongsToMany
+    {
+        return $this->belongsToMany(StressClass::class, "section_stress_classes", "section_id", "sc_id", "section_id", "sc_id");
+    }
+
+    public function sectionStressClasses(): HasMany
+    {
+        return $this->hasMany(SectionStressClass::class, "section_id", "section_id");
+    }
 }
