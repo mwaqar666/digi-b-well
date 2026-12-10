@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-:root {
+/* :root {
 	--app-icon-size: 24px;
 	--app-icon-weight: 400;
-}
+} */
 
 @theme {
 	--font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
@@ -155,7 +155,7 @@
    Custom Icon Utilities
    ========================================================================== */
 
-@utility app-icon-size-* {
+/* @utility app-icon-size-* {
 	--app-icon-size: calc(--value(integer) * var(--spacing));
 	--app-icon-size: --value([length]);
 }
@@ -166,7 +166,7 @@
 
 @utility app-icon-weight-* {
 	--app-icon-weight: --value(integer);
-}
+} */
 
 .section,
 .questionnaire-intro {
@@ -179,7 +179,7 @@
 	}
 }
 
-.material-icons {
+/* .material-icons {
 	font-size: unset;
 }
 
@@ -188,4 +188,4 @@ mat-icon.mat-icon {
 	width: var(--app-icon-size);
 	font-size: var(--app-icon-size);
 	font-weight: var(--app-icon-weight);
-}
+} */

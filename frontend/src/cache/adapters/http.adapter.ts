@@ -38,6 +38,8 @@ export class HttpAdapter extends AbstractAdapter<HttpAdapterConfig> {
 	private readonly http: HttpClient = inject(HttpClient);
 
 	public get<T = unknown>(key: string): Observable<Nullable<T>> {
+		if (!this.isBrowser) return of(null);
+
 		const storageKey = this.formatKey(key);
 		const params = new HttpParams().set("key", storageKey);
 
@@ -50,6 +52,8 @@ export class HttpAdapter extends AbstractAdapter<HttpAdapterConfig> {
 	}
 
 	public set<T = unknown>(key: string, value: T): Observable<void> {
+		if (!this.isBrowser) return of(void 0);
+
 		const storageKey = this.formatKey(key);
 		const serialized = this.config.parser.stringify(value);
 		const params = new HttpParams().set("key", storageKey).set("value", serialized);
@@ -63,6 +67,8 @@ export class HttpAdapter extends AbstractAdapter<HttpAdapterConfig> {
 	}
 
 	public remove(key: string): Observable<void> {
+		if (!this.isBrowser) return of(void 0);
+
 		const storageKey = this.formatKey(key);
 		const params = new HttpParams().set("key", storageKey);
 
@@ -75,6 +81,8 @@ export class HttpAdapter extends AbstractAdapter<HttpAdapterConfig> {
 	}
 
 	public clear(): Observable<void> {
+		if (!this.isBrowser) return of(void 0);
+
 		return this.handleHttp(this.config.actions.clear.method, this.config.actions.clear.url).pipe(
 			map(() => void 0),
 

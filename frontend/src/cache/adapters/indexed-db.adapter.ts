@@ -3,7 +3,7 @@ import { Service } from "@angular/core";
 import { environment } from "@/environment";
 import { AbstractAdapter } from "./abstract.adapter";
 
-import type { Nullable, Optional } from "@/types";
+import type { Delegate, Nullable, Optional } from "@/types";
 import type { AdapterConfig } from "../interfaces";
 
 export interface IndexedDbAdapterConfig extends AdapterConfig {
@@ -19,6 +19,8 @@ export class IndexedDbAdapter extends AbstractAdapter<IndexedDbAdapterConfig> {
 	protected override readonly config: IndexedDbAdapterConfig = environment.cache.adapters.indexedDb;
 
 	public async get<T = unknown>(key: string): Promise<Nullable<T>> {
+		if (!this.isBrowser) return null;
+
 		const storageKey = this.formatKey(key);
 		const raw = await this.runTransaction<Optional<string>>("readonly", (store) => store.get(storageKey));
 		if (!raw) return null;
@@ -27,6 +29,8 @@ export class IndexedDbAdapter extends AbstractAdapter<IndexedDbAdapterConfig> {
 	}
 
 	public async set<T = unknown>(key: string, value: T): Promise<void> {
+		if (!this.isBrowser) return;
+
 		const storageKey = this.formatKey(key);
 		const serialized = this.config.parser.stringify(value);
 
@@ -34,12 +38,16 @@ export class IndexedDbAdapter extends AbstractAdapter<IndexedDbAdapterConfig> {
 	}
 
 	public async remove(key: string): Promise<void> {
+		if (!this.isBrowser) return;
+
 		const storageKey = this.formatKey(key);
 
 		await this.runTransaction("readwrite", (store) => store.delete(storageKey));
 	}
 
 	public async clear(): Promise<void> {
+		if (!this.isBrowser) return;
+
 		await this.runTransaction("readwrite", (store) => store.clear());
 	}
 
@@ -64,7 +72,7 @@ export class IndexedDbAdapter extends AbstractAdapter<IndexedDbAdapterConfig> {
 		return this.connection;
 	}
 
-	private async runTransaction<T>(mode: IDBTransactionMode, operation: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+	private async runTransaction<T>(mode: IDBTransactionMode, operation: Delegate<IDBRequest<T>, [store: IDBObjectStore]>): Promise<T> {
 		const db = await this.openConnection();
 
 		return new Promise<T>((resolve, reject) => {

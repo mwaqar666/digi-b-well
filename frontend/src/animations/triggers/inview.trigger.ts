@@ -1,4 +1,4 @@
-import { booleanAttribute, Directive, effect, ElementRef, inject, input } from "@angular/core";
+import { afterNextRender, booleanAttribute, Directive, effect, ElementRef, inject, Injector, input } from "@angular/core";
 
 import type { InputSignal, InputSignalWithTransform, OutputRefSubscription } from "@angular/core";
 
@@ -14,16 +14,22 @@ export class InViewTrigger {
 	public readonly threshold: InputSignal<number> = input<number>(0.25);
 
 	private readonly el: ElementRef = inject(ElementRef);
+	private readonly injector: Injector = inject(Injector);
 
 	private observer: Nullable<IntersectionObserver> = null;
 	private finishSubscription: Nullable<OutputRefSubscription> = null;
 	private hasEnteredViewport = false;
 
 	public constructor() {
-		effect((onCleanup) => {
-			this.initializeObserver();
+		afterNextRender(() => {
+			effect(
+				(onCleanup) => {
+					this.initializeObserver();
 
-			onCleanup(() => this.cleanup());
+					onCleanup(() => this.cleanup());
+				},
+				{ injector: this.injector },
+			);
 		});
 	}
 

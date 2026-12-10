@@ -15,6 +15,8 @@ export class WebStorageAdapter extends AbstractAdapter<WebStorageAdapterConfig> 
 	protected override readonly config: WebStorageAdapterConfig = environment.cache.adapters.webStorage;
 
 	public get<T>(key: string): Nullable<T> {
+		if (!this.isBrowser) return null;
+
 		const storageKey = this.formatKey(key);
 		const raw = this.config.storage.getItem(storageKey);
 		if (raw === null) return null;
@@ -23,17 +25,23 @@ export class WebStorageAdapter extends AbstractAdapter<WebStorageAdapterConfig> 
 	}
 
 	public set<T = unknown>(key: string, value: T): void {
+		if (!this.isBrowser) return;
+
 		const storageKey = this.formatKey(key);
 		const serialized = this.config.parser.stringify(value);
 		this.config.storage.setItem(storageKey, serialized);
 	}
 
 	public remove(key: string): void {
+		if (!this.isBrowser) return;
+
 		const storageKey = this.formatKey(key);
 		this.config.storage.removeItem(storageKey);
 	}
 
 	public clear(): void {
+		if (!this.isBrowser) return;
+
 		this.config.storage.clear();
 	}
 }

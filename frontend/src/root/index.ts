@@ -1,4 +1,5 @@
 import { provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from "@angular/core";
+import { provideClientHydration } from "@angular/platform-browser";
 
 import { provideApi } from "@/api";
 import { provideCache } from "@/cache";
@@ -14,6 +15,7 @@ export const rootConfig: ApplicationConfig = {
 		// Application-wide providers go here
 		provideBrowserGlobalErrorListeners(),
 		provideZonelessChangeDetection(),
+		provideClientHydration(),
 		provideCache(),
 		provideAppRouter(),
 		provideApi(),
